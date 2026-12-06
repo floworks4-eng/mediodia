@@ -1,4 +1,4 @@
-# 06 · Branding y landing con video scroll
+# 06 · Branding y animación del logo
 
 > **Estado:** v0.1 · Paleta A (tinta y sol) elegida por el equipo. Nombre: **mediodía** (nombre de trabajo).
 
