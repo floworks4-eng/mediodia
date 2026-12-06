@@ -11,12 +11,17 @@
 
 ## 2. Logo
 
+Isotipo: un sol de línea simple (círculo amarillo con contorno y 8 rayos redondeados), estilo minimalista tipo Notion. Logotipo: el sol a la izquierda y la palabra "mediodía" en minúsculas, tipografía sans geométrica de peso medio.
+
 | Archivo | Uso |
 |---|---|
-| `public/brand/logo.svg` | Encabezado, documentos, portada del pitch |
-| `public/brand/isotipo.svg` | Favicon, icono de app, avatar |
+| `public/brand/logo-claro.png` | Logotipo sobre fondo claro (versión final de referencia) |
+| `public/brand/logo-oscuro.png` | Logotipo sobre fondo oscuro |
+| `public/brand/isotipo.png` | Isotipo final de referencia |
+| `public/brand/isotipo.svg` | Isotipo vectorial: favicon, icono de app, animación |
+| `public/brand/logo.svg` | Logotipo vectorial (el texto usa Inter; el PNG es el exacto) |
 
-Reglas: respetar el espacio libre equivalente al diámetro del punto; no cambiar el color del punto; sobre fondo oscuro, el texto pasa a `--papel`.
+Reglas: respetar un margen libre equivalente al diámetro del sol; no cambiar los colores; sobre fondo oscuro, los rayos pasan a `--sol` y el texto a `--papel`.
 
 ## 3. Colores
 
@@ -71,47 +76,33 @@ Directo y en español boliviano neutro. Verbos primero, frases cortas.
 | "Quedan 3 porciones" | "¡¡Últimas unidades!!" |
 | "Tu pedido está confirmado" | "Operación exitosa" |
 
-## 7. Landing con video scroll
+## 7. Animación del logo para la web
 
 ### Alcance y encaje con SDD
 
-La landing es **pública y estática**; no forma parte del flujo transaccional del MVP. Se agrega como bloque 8 de tareas (ver `docs/04-tareas.md`) y es **opcional**: si falta tiempo, se sustituye por imágenes fijas. Nunca debe retrasar el flujo CA-01 → CA-04.
+La animación es **decorativa** y no forma parte del flujo transaccional del MVP. Se usa en la pantalla de inicio y de carga. Es **opcional**: si falta tiempo, se muestra el logo fijo. Nunca debe retrasar el flujo CA-01 → CA-04.
+
+### Qué se anima
+
+- **Entrada (2 a 3 s):** el sol aparece desde abajo, como al amanecer, sube a su posición, los rayos se dibujan uno a uno y la palabra "mediodía" aparece a su lado.
+- **Reposo (bucle suave):** el sol respira con un brillo muy leve y los rayos giran despacio.
+- **Fondo:** liso `#FAFAF8` para que el logo se funda con la página.
 
 ### Técnica
 
-1. Se prepara un clip corto de video (5–8 s) por escena.
-2. Se extraen los fotogramas con ffmpeg (≈120 imágenes WebP, 1280 px de ancho).
-3. Un `<canvas>` dibuja el fotograma que corresponde a la posición del scroll (GSAP ScrollTrigger o JS propio con `requestAnimationFrame`).
-4. Se precargan los primeros fotogramas y el resto en segundo plano. Con `prefers-reduced-motion` se muestra solo el primer fotograma.
-
-```bash
-ffmpeg -i clip.mp4 -vf "fps=24,scale=1280:-2" -c:v libwebp -quality 70 public/landing/frames/f_%03d.webp
-```
-
-Peso objetivo: menos de 6 MB en total. Sin audio.
-
-### Historia del scroll (3 escenas)
-
-| Escena | Texto en pantalla | Qué se ve |
-|---|---|---|
-| 1. 11:50 | "Son las 11:50. ¿Qué almuerzas?" | Escritorio de oficina, reloj, el sol entra por la ventana |
-| 2. 12:30 | "Tu menú ya está reservado." | El plato llega y se apoya sobre la mesa |
-| 3. Mediodía | "Un pase semanal. Cinco almuerzos. Cero filas." | Plano cenital de la mesa, el sol del mediodía se vuelve el punto del logo |
-
-### Cómo revisar el resultado antes de usarlo
-
-- ¿La cámara se mueve en una sola dirección sin saltos? Si no, regenerar.
-- ¿El plato o los objetos cambian de forma entre cuadros? Si sí, descartar el clip.
-- ¿Pesa menos de 6 MB convertido a fotogramas? Si no, bajar a 960 px o 90 fotogramas.
-- ¿La comida se parece a comida boliviana real? Si no, reemplazar por fotos reales del restaurante piloto.
+1. Se prepara un clip corto (3 a 5 s) con la animación sobre fondo liso.
+2. Se exporta como video WebM/MP4 sin audio y con fondo del mismo color que la página; peso menor a 1 MB.
+3. En la web se usa una etiqueta `<video autoplay muted playsinline>` con la imagen fija `logo-claro.png` como respaldo.
+4. Con `prefers-reduced-motion` se muestra solo la imagen fija.
+5. Alternativa sin video: animar `isotipo.svg` con CSS (rotación de rayos y entrada con `transform` y `opacity`). Pesa casi nada y funciona en cualquier dispositivo.
 
 ## 8. Tareas propuestas (a incorporar en `docs/04-tareas.md`)
 
 | ID | Tarea | Depende de |
 |---|---|---|
 | T80 | Tokens de marca en CSS global, tipografía Inter y favicon | T01 |
-| T81 | Preparar clips de video y extraer fotogramas | — |
-| T82 | Landing con canvas y scroll (GSAP) con respaldo de imagen fija | T80, T81 |
+| T81 | Preparar el clip de animación del logo (o versión CSS del SVG) | — |
+| T82 | Pantalla de inicio con logo animado y respaldo de imagen fija | T80, T81 |
 | T83 | Revisar accesibilidad (contraste, `prefers-reduced-motion`) y peso | T82 |
 
 ## 9. Registro de decisiones
@@ -120,4 +111,5 @@ Peso objetivo: menos de 6 MB en total. Sin audio.
 |---|---|
 | 06-dic-2026 | Nombre se mantiene: mediodía. |
 | 06-dic-2026 | Paleta A (tinta y sol) elegida sobre B (naranja y azul noche) y C (verde y lima). |
-| 06-dic-2026 | Landing con video scroll es opcional y no bloquea el MVP. |
+| 06-dic-2026 | Logo final: sol de línea minimalista con contorno, más "mediodía" en minúsculas. |
+| 06-dic-2026 | Se descarta el video scroll de un plato; se anima el logo. Es opcional y no bloquea el MVP. |
