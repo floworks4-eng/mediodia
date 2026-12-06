@@ -1,0 +1,43 @@
+# Dependencias
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Build y cobertura
+dist/
+build/
+coverage/
+
+# Base de datos local (se regenera con `npm run db:seed`)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+data/
+
+# Pruebas E2E
+playwright-report/
+test-results/
+blob-report/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema y editores
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Configuración local de herramientas de IA (puede contener rutas/credenciales)
+.claude/settings.local.json
