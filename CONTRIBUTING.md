@@ -47,12 +47,10 @@ Ejemplos: `feat(pedidos): crea pedido suelto con idempotencia (T14)` · `test(in
 2. Solo correcciones y documentación en esa rama; ejecutar todas las pruebas y completar `docs/05-validacion.md`.
 3. Merge a `main`, etiqueta `git tag -a v1.0.0 -m "Primera versión estable"` y merge de vuelta a `develop`.
 
-## Uso de agentes de IA
+## Autoría y comprensión
 
-Cada integrante puede usar su agente (Claude Code, Codex, Copilot, Cursor…), pero:
-- Entregarle siempre la especificación, el plan y la tarea concreta.
-- Revisar y entender todo lo que genera; cuestionar sus decisiones.
 - Cada commit lo hace la persona responsable de la tarea, desde **su** cuenta.
+- Cada integrante debe entender y poder explicar todo lo que sube.
 - No subir secretos ni datos reales de terceros.
 
 ## Documentación como proceso

@@ -79,7 +79,7 @@ La landing es **pública y estática**; no forma parte del flujo transaccional d
 
 ### Técnica
 
-1. Se genera un clip corto (5–8 s) con Higgsfield.
+1. Se prepara un clip corto de video (5–8 s) por escena.
 2. Se extraen los fotogramas con ffmpeg (≈120 imágenes WebP, 1280 px de ancho).
 3. Un `<canvas>` dibuja el fotograma que corresponde a la posición del scroll (GSAP ScrollTrigger o JS propio con `requestAnimationFrame`).
 4. Se precargan los primeros fotogramas y el resto en segundo plano. Con `prefers-reduced-motion` se muestra solo el primer fotograma.
@@ -98,41 +98,6 @@ Peso objetivo: menos de 6 MB en total. Sin audio.
 | 2. 12:30 | "Tu menú ya está reservado." | El plato llega y se apoya sobre la mesa |
 | 3. Mediodía | "Un pase semanal. Cinco almuerzos. Cero filas." | Plano cenital de la mesa, el sol del mediodía se vuelve el punto del logo |
 
-### Qué pedirle a Higgsfield
-
-Reglas generales para todos los clips:
-
-- Formato 16:9, 1080p, 24 fps, 5 a 8 segundos. Pide también 9:16 para móvil si el plan lo permite.
-- **Un solo movimiento de cámara continuo y suave** (dolly-in o zoom lento). Sin cortes, sin cámara temblorosa. Eso hace que scrubbear con el scroll se vea limpio.
-- **Sin texto, sin logos, sin personas con la cara en primer plano** (los textos los ponemos nosotros en HTML; los rostros generados fallan en movimiento).
-- Si permite imagen inicial y final, usa una imagen de inicio y otra de final para que los clips encajen entre sí.
-- Iluminación cálida, fondo claro y limpio, paleta dominante blanco hueso, negro y un toque amarillo `#FFB400`.
-- Pide primero una imagen clave por escena y luego conviértela en video; el resultado es más controlable.
-
-**Clip 1: escritorio a las 11:50**
-
-```text
-Slow cinematic dolly-in on a clean modern office desk in La Paz, Bolivia, late morning. Off-white walls, a laptop, a small analog wall clock showing 11:50, warm golden sunlight coming through a window and casting a soft yellow beam on the desk. Minimalist, editorial product photography style, shallow depth of field, soft shadows. No people, no text, no logos. Smooth continuous camera motion, no cuts. 16:9, 24fps.
-```
-
-**Clip 2: llega el almuerzo**
-
-```text
-Top-down to three-quarter slow camera move over a wooden table. A hand-less reveal: a ceramic plate of a Bolivian set lunch (quinoa soup in a bowl, and a main plate of rice, potato and grilled chicken) slides gently into frame and settles in the center. Warm natural light from the left, off-white tablecloth, a single yellow accent from a lemon wedge. Clean minimal editorial food photography, subtle steam rising. No text, no logos, no people. Smooth continuous motion, no cuts. 16:9, 24fps.
-```
-
-**Clip 3: el sol de mediodía**
-
-```text
-Slow vertical camera pull-up from a lunch table to a perfectly top-down shot. The table is minimal off-white with one plate and cutlery; a single circular golden-yellow sunbeam on the table surface (#FFB400) gradually becomes a perfect round yellow dot, like a sun at noon. Flat, graphic, modern, high contrast, soft shadows, calm. No text, no logos, no people. Smooth continuous motion, no cuts. 16:9, 24fps.
-```
-
-Imagen clave para el logo del cierre (opcional):
-
-```text
-Minimal flat illustration, off-white background (#FAFAF8), a single solid yellow circle (#FFB400) centered, generous empty space, no text.
-```
-
 ### Cómo revisar el resultado antes de usarlo
 
 - ¿La cámara se mueve en una sola dirección sin saltos? Si no, regenerar.
@@ -145,7 +110,7 @@ Minimal flat illustration, off-white background (#FAFAF8), a single solid yellow
 | ID | Tarea | Depende de |
 |---|---|---|
 | T80 | Tokens de marca en CSS global, tipografía Inter y favicon | T01 |
-| T81 | Generar clips con Higgsfield y extraer fotogramas | — |
+| T81 | Preparar clips de video y extraer fotogramas | — |
 | T82 | Landing con canvas y scroll (GSAP) con respaldo de imagen fija | T80, T81 |
 | T83 | Revisar accesibilidad (contraste, `prefers-reduced-motion`) y peso | T82 |
 
