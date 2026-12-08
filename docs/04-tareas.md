@@ -49,7 +49,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
 | T00 | Crear repositorio en GitHub, invitar a los otros dos como colaboradores, ramas `main`/`develop`, `.gitignore`, plantilla de PR, subir `docs/` | Proceso | GitHub | — | Los tres clonan y ven `develop` con la carpeta `docs/` | A | S | ☐ |
-| T01 | Inicializar proyecto Next.js + TypeScript, ESLint, Prettier, Vitest, scripts del plan, estructura de carpetas | RNF-03, 09 | Proyecto | T00 | `npm install && npm run dev` abre una página; `npm test` ejecuta una prueba de ejemplo | A | M | ☐ |
+| T01 | Inicializar proyecto Next.js + TypeScript, ESLint, Prettier, Vitest, scripts del plan, estructura de carpetas | RNF-03, 09 | Proyecto | T00 | `npm install && npm run dev` abre una página; `npm test` ejecuta una prueba de ejemplo | A | M | ◐ en revisión |
 | T02 | Esquema SQLite (`schema.sql`), conexión, migración inicial, restricciones UNIQUE/CHECK del plan | RNF-04, RN7, RN8 | `src/db` | T01 | Script crea todas las tablas; prueba verifica UNIQUE y CHECK | B | M | ☐ |
 | T03 | Servicios base: `clock` (real + simulado), formato `Bs`, ids, errores de dominio, tipos compartidos | RNF-07, RN2 | `src/lib`, `src/domain` | T01 | Pruebas: formato `Bs 27,50`; reloj simulado devuelve la hora fijada | C | S | ☐ |
 | T04 | Datos de demostración (`db:seed`): 4 restaurantes, 6 oficinistas, 1 admin, menús de la semana | RF-36, P6 | `src/db/seed` | T02 | `npm run db:seed` deja datos visibles; se puede repetir sin errores | B | M | ☐ |
@@ -128,6 +128,18 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T73 | **Validación y futuro** (2 min) + preparación de preguntas por integrante | Defensa | T64 | Cada uno responde sobre código, tecnología, SDD y GitFlow | todos | S | ☐ |
 | T74 | **Ensayo completo** en 15 min y plan B si falla el demo (video corto o capturas) | Defensa | T70..T73 | Dos ensayos a tiempo | todos | M | ☐ |
 
+### Bloque 8 — Marca y frontend de demostración (v0.1, sin backend)
+
+| ID | Tarea | Req. | Comp. | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
+|---|---|---|---|---|---|---|---|---|
+| T80 | Tokens de marca en CSS global, tipografía Inter, favicon, logo e isotipo como componentes | Marca | `app/globals.css`, `src/components/marca` | T01 | Colores y logo iguales a `docs/06-branding.md` | C | S | ◐ en revisión |
+| T81 | Landing con GSAP: precarga del sol, hero, sección fija del reloj, modelos, pasos horizontales, restaurantes, cierre | Pitch | `src/components/landing` | T80 | Se ve fluida en 360 px y en escritorio; con "reducir movimiento" se ve fija | C | L | ◐ en revisión |
+| T82 | App de demo sin backend: catálogo, detalle (pedido y pases), mis almuerzos, panel del restaurante, modo demo | RF-01..09, 20..25 | `app/(app)`, `src/store`, `src/domain` | T80 | Flujo CA-01 → 02 → 06 → 03 → 11 manual en el navegador; `npm test` pasa | B | L | ◐ en revisión |
+| T83 | Revisión de accesibilidad y rendimiento (contraste, teclado, `prefers-reduced-motion`, peso) | RNF-06 | Todo el frontend | T81, T82 | Lista de verificación en `docs/05-validacion.md` | A | S | ☐ |
+| T84 | Conectar el frontend a la API real cuando exista (reemplazar `src/store` por llamadas a `api/`) | Integración | `src/store` | T14, T31 | Mismas pantallas funcionando con SQLite | B | M | ☐ |
+
+> Esta primera versión se adelantó para validar la experiencia con usuarios antes del backend. La lógica de `src/domain` ya tiene pruebas y la reutilizarán T14, T20 y T31.
+
 ---
 
 ## 5. Dependencias y ruta crítica
@@ -163,4 +175,4 @@ Mientras B construye el núcleo (T20–T33), A avanza el lado restaurante (T12�
 
 | Fecha | Quién | Qué cambió | Tareas |
 |---|---|---|---|
-| | | | |
+| 07-dic-2026 | Leonardo | Base Next.js + TypeScript + Vitest, marca, landing con GSAP y app de demo sin backend con dominio probado (14 pruebas) | T01, T80–T82 |
