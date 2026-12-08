@@ -1,6 +1,6 @@
 # 03 · Plan técnico (PLAN)
 
-> **Estado:** BORRADOR v0.1 — deriva de `02-especificacion.md` v0.2. Debe ser entendido y aprobado por los tres integrantes.
+> **Estado:** BORRADOR v0.2 — deriva de `02-especificacion.md` v0.2. Cambios de v0.2: estilos con CSS Modules, animación con GSAP y una primera versión solo frontend (§1.1). Debe ser entendido y aprobado por los tres integrantes.
 > Principio rector: **la solución más simple que cumpla los criterios de aceptación.** Si algo parece demasiado complejo, se recorta.
 
 ---
@@ -14,11 +14,23 @@
 | Base de datos | **SQLite** vía `better-sqlite3` | Cero instalación, transacciones reales (atómicas), archivo local persistente | Supabase/Postgres (cuentas, internet, configuración) |
 | Acceso a datos | **SQL directo en capa de repositorio** (sin ORM) | Menos magia, el equipo entiende cada consulta; fácil migrar a Postgres | Prisma/Drizzle (más herramientas que aprender) |
 | Validación | **Zod** | Valida entradas en el servidor y comparte tipos | Validación manual |
-| Estilos | **CSS Modules** o Tailwind (a elegir en la tarea de UI) | Rapidez y diseño móvil | Librerías pesadas de componentes |
+| Estilos | **CSS Modules** + variables CSS de la marca (`docs/06-branding.md`) | Sin dependencias extra; cada componente tiene su CSS | Tailwind (otra sintaxis que aprender), librerías pesadas de componentes |
+| Animación | **GSAP** (`gsap` + `@gsap/react`): ScrollTrigger, SplitText, DrawSVG y Flip | Animaciones de scroll y del logo con control fino; plugins gratuitos; `useGSAP` limpia todo al desmontar | Solo CSS (no permite scroll ligado ni secuencias), Framer Motion (más pesado para scroll) |
 | Pruebas | **Vitest** (unitarias/servicios) + **Playwright** (1–2 flujos E2E) | Vitest es rápido; E2E demuestra el escenario de demo | Solo pruebas manuales |
 | Autenticación | Sesión simple por cookie con **usuarios de demo** (sin contraseñas reales) | Cumple RF-37 sin riesgo ni complejidad | OAuth/Auth completo |
 | Tiempo real | **Sondeo corto (polling cada 5 s)** en bandeja y estado del pedido | Suficiente para el demo, mucho más simple que WebSockets | Supabase Realtime / SSE |
 | Tareas programadas | Un **reloj lógico en el servicio** (evalúa vencimientos al consultar + endpoint `/api/tick`) | Evita cron y procesos extra; testeable con reloj simulado | Cron/colas |
+
+### 1.1 Versión 0.1: solo frontend
+
+Para validar la experiencia antes de tener backend, la primera versión corre **solo en el navegador**:
+
+- Los datos de demostración (`src/data/semilla.ts`) se guardan en `localStorage` mediante `src/store/demo.tsx`.
+- Todas las reglas (precios, sobreventa, idempotencia, pases, hora límite, producción) viven en `src/domain/` como **funciones puras** con pruebas en Vitest. El backend las reutilizará sin cambios: solo cambia quién guarda el estado (SQLite en lugar del navegador).
+- Un control "Modo demo" permite cambiar el día, la hora (reloj simulado) y el usuario para mostrar los dos roles en el Demo Day.
+- Dos pestañas abiertas (oficinista y restaurante) se sincronizan con el evento `storage`.
+
+Límite conocido: sin servidor no hay concurrencia real entre dispositivos; la prueba de "la última porción" (CA-04) se cubre a nivel de dominio y se repetirá contra SQLite.
 
 > **Reloj simulado.** Para poder demostrar HLP, vencimientos y semanas sin esperar, el sistema usa un servicio `clock` que en modo demo permite fijar la fecha/hora (panel admin). Es clave para las pruebas y el Demo Day.
 
@@ -49,21 +61,22 @@ prografinal/
 ├─ README.md
 ├─ docs/                      # SDD: 00..06 en Markdown
 ├─ app/                       # Next.js (App Router)
-│  ├─ (cliente)/              # pantallas del oficinista
-│  │   ├─ page.tsx            # catálogo + filtros
-│  │   ├─ restaurante/[id]/   # detalle, pedir, contratar pase
-│  │   ├─ mis-almuerzos/      # calendario, estados, historial
-│  ├─ (restaurante)/panel/    # panel del restaurante
-│  │   ├─ menu/ · bandeja/ · produccion/ · pases/
-│  ├─ admin/                  # reloj demo, reinicio de datos
-│  └─ api/                    # Route Handlers
+│  ├─ page.tsx                # landing con animaciones de scroll
+│  ├─ (app)/                  # pantallas de la app (comparten cabecera y navegación)
+│  │   ├─ menus/              # catálogo + filtros
+│  │   ├─ menus/[id]/         # detalle: pedir hoy, pase semanal, mensual
+│  │   ├─ mis-almuerzos/      # semana del pase, estados de pedidos
+│  │   └─ panel/              # restaurante: bandeja, producción, menú del día
+│  └─ api/                    # Route Handlers (cuando exista backend)
 ├─ src/
 │  ├─ domain/                 # tipos y reglas puras (pricing, cupos, estados)
 │  ├─ services/               # casos de uso: pedidos, pases, pagos, avisos
 │  ├─ repositories/           # SQL por entidad
 │  ├─ db/                     # conexión, migraciones (schema.sql), seed
-│  ├─ lib/                    # clock, ids, formato Bs, errores
-│  └─ components/             # UI reutilizable
+│  ├─ lib/                    # clock, ids, formato Bs, registro de GSAP
+│  ├─ data/                   # semilla de datos de demostración
+│  ├─ store/                  # estado de la demo en el navegador (v0.1)
+│  └─ components/             # marca/ (logo animado), landing/, app/, ui/
 ├─ tests/
 │  ├─ unit/                   # reglas y servicios (Vitest)
 │  └─ e2e/                    # escenario de demo (Playwright)
@@ -153,7 +166,7 @@ Estilo: limpio, botones grandes, colores de estado (pendiente/confirmado/listo/e
 
 ## 7. Dependencias y herramientas
 
-- Node.js ≥ 20, npm. `next`, `react`, `typescript`, `better-sqlite3`, `zod`.
+- Node.js ≥ 20, npm. `next`, `react`, `typescript`, `gsap`, `@gsap/react`; con el backend: `better-sqlite3`, `zod`.
 - Desarrollo: `vitest`, `@playwright/test`, `eslint`, `prettier`.
 - Sin servicios externos. Una variable de entorno opcional: `DATABASE_FILE`.
 - Scripts previstos: `npm run dev` · `npm run build` · `npm test` · `npm run test:e2e` · `npm run db:seed`.

@@ -40,4 +40,13 @@ npm-debug.log*
 *.swp
 
 # Configuración local de herramientas (puede contener rutas/credenciales)
-.claude/settings.local.json
+.claude/
+
+# TypeScript y despliegue
+*.tsbuildinfo
+.vercel
+*.pem
+
+# Archivos locales de herramientas del editor
+AGENTS.md
+CLAUDE.md

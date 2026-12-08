@@ -96,7 +96,7 @@ La animación es **decorativa** y no forma parte del flujo transaccional del MVP
 4. Con `prefers-reduced-motion` se muestra solo la imagen fija.
 5. Alternativa sin video: animar `isotipo.svg` con CSS (rotación de rayos y entrada con `transform` y `opacity`). Pesa casi nada y funciona en cualquier dispositivo.
 
-## 8. Tareas propuestas (a incorporar en `docs/04-tareas.md`)
+## 8. Tareas propuestas (incorporadas como bloque 8 de `docs/04-tareas.md`, con otra numeración)
 
 | ID | Tarea | Depende de |
 |---|---|---|
