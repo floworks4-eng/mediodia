@@ -554,77 +554,6 @@
 }
 
 /* ---------- Precios ---------- */
-.barrasPrecio {
-  display: grid;
-  gap: 14px;
-  margin-top: 56px;
-  padding: clamp(20px, 3vw, 36px);
-  border-radius: 32px;
-  background: var(--blanco);
-  border: 1px solid var(--linea);
-}
-
-.filaPrecio {
-  display: grid;
-  gap: 8px 20px;
-  align-items: center;
-  padding: 10px 0;
-}
-
-@media (min-width: 800px) {
-  .filaPrecio {
-    grid-template-columns: 260px 1fr 110px;
-  }
-}
-
-.filaPrecioTexto {
-  display: grid;
-}
-
-.filaPrecioTexto small {
-  font-size: 13px;
-  color: var(--gris);
-}
-
-.filaNuestra .filaPrecioTexto strong {
-  color: var(--tinta);
-}
-
-.pista {
-  display: flex;
-  height: 22px;
-  border-radius: 8px;
-  background: #f3f1ec;
-  overflow: hidden;
-}
-
-.recibe,
-.comision {
-  display: inline-block;
-  height: 100%;
-}
-
-.recibe {
-  background: #c9c6bd;
-}
-
-.filaNuestra .recibe {
-  background: var(--sol);
-}
-
-.comision {
-  background: repeating-linear-gradient(-45deg, #111 0 4px, #3a3a37 4px 8px);
-}
-
-.monto {
-  font-size: 24px;
-  letter-spacing: -0.03em;
-}
-
-.filaNuestra .monto {
-  color: #8a5a00;
-}
-
 .leyendaPrecio {
   display: flex;
   flex-wrap: wrap;
@@ -641,14 +570,10 @@
   border-radius: 4px;
 }
 
-.leyendaPrecio i.recibe {
-  background: var(--sol);
-}
-
 .razones {
   display: grid;
   gap: 16px;
-  margin-top: 24px;
+  margin-top: 56px;
   perspective: 1200px;
 }
 
