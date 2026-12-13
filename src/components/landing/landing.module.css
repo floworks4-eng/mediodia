@@ -10,6 +10,26 @@
   background: var(--papel);
 }
 
+.precargaSol {
+  position: relative;
+  width: 88px;
+  height: 88px;
+}
+
+/* Disco del sol (24/120 del dibujo): de aquí crece el círculo que cubre la pantalla */
+.cubre {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 35.2px;
+  height: 35.2px;
+  margin: -17.6px 0 0 -17.6px;
+  border-radius: 50%;
+  background: var(--sol);
+  visibility: hidden;
+  will-change: transform;
+}
+
 .precargaTexto {
   display: grid;
   justify-items: center;

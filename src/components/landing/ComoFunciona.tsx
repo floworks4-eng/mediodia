@@ -2,14 +2,14 @@
 
 import { useRef } from "react";
 import { gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
-import { Isotipo } from "@/components/marca/Isotipo";
+import { Isotipo, SOL_CENTRO } from "@/components/marca/Isotipo";
 import styles from "./landing.module.css";
 
 const PASOS = [
   {
     n: "01",
     titulo: "Elige tu restaurante",
-    texto: "Mira los menús de hoy cerca de tu oficina, con precio y porciones disponibles.",
+    texto: "Mira los restaurantes cerca de tu oficina, con su carta, precios y porciones disponibles.",
   },
   {
     n: "02",
@@ -51,7 +51,7 @@ export function ComoFunciona() {
         tl.to(pista, { x: () => -distancia(), ease: "none" }, 0)
           .fromTo("[data-linea]", { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0)
           .fromTo("[data-sol-viaje]", { left: "0%", y: 0 }, { left: "100%", ease: "none" }, 0)
-          .to("[data-sol-viaje] [data-rayos]", { rotation: 540, ease: "none" }, 0);
+          .to("[data-sol-viaje] [data-rayos]", { rotation: 540, svgOrigin: SOL_CENTRO, ease: "none" }, 0);
 
         gsap.utils.toArray<HTMLElement>("[data-paso]").forEach((paso) => {
           gsap.from(paso.querySelectorAll("[data-entra]"), {
@@ -85,7 +85,7 @@ export function ComoFunciona() {
   return (
     <section ref={raiz} id="como-funciona" className={styles.como} aria-labelledby="como-titulo">
       <div className={styles.comoCabecera}>
-        <p className={styles.etiqueta}>Cómo funciona</p>
+        <p className={styles.etiqueta}>04 · Cómo funciona</p>
         <h2 id="como-titulo" className={styles.tituloSeccion}>
           De las 9:00 a las 12:30, sin pensar en el almuerzo.
         </h2>

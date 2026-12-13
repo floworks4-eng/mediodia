@@ -1,9 +1,16 @@
 # 02 · Especificación del producto (SPECIFY)
 
-> **Estado:** BORRADOR v0.2 — pendientes P1–P7 cerrados con valores por defecto; falta la firma de revisión de los tres integrantes (§14).
+> **Estado:** BORRADOR v0.3 — pendientes P1–P7 cerrados con valores por defecto; cambios de alcance de v0.3 en el recuadro de abajo; falta la firma de revisión de los tres integrantes (§14).
 > **Regla SDD:** no se programa hasta aprobar este documento y cerrar los puntos de la §11.
 > Antecedentes: `00-descubrimiento.md` (problema, Canvas de propuesta de valor) y `01-enfoque-canvas-competencia.md` (modelo de negocio y competidores).
 > Decisiones ya cerradas: D1 pedidos dentro de la app · D2 tres modelos de compra · D3 el restaurante es quien paga · D6 Next.js + TypeScript + SQLite · D7 La Paz, Bolivia · D8 pase semanal como modelo central.
+
+> **Cambios de alcance v0.3 (08-dic-2026, decisión del equipo tras ver la primera demo):**
+> 1. **El cliente elige restaurante, no "menú del día".** La app del oficinista muestra restaurantes (con categoría, tiempo, distancia, calificación) y la **carta** de cada uno. Un pedido puede tener **varios platos** (carrito). Los pases semanal y mensual se mantienen igual.
+> 2. **Sistema de gestión para el restaurante.** Además de la bandeja, el restaurante tiene un sistema para el día a día: resumen con métricas (ventas, pedidos, ticket promedio, neto tras comisión, ventas por hora, comparación con la semana anterior a la misma hora, lo más pedido, porciones vendidas), tablero de pedidos por estado, carta y stock editables, clientes y pases, y finanzas con cierre del día descargable en CSV. Es el **valor agregado** que justifica la comisión (RN12).
+> 3. **Datos de demostración ficticios:** 8 restaurantes y sus clientes son inventados.
+> 4. **Aceptar un pedido de varios platos es "todo o nada"** (amplía RN1): o se descuentan las porciones de todos, o el pedido se rechaza por agotado.
+> Los RF afectados (RF-01..04, RF-20..25) se leen con estos cambios; la trazabilidad completa se actualizará con el backend.
 
 ---
 

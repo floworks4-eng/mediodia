@@ -1,0 +1,121 @@
+.demo {
+  position: fixed;
+  z-index: 70;
+  left: 12px;
+  /* Encima de la barra del carrito y de las pestañas en móvil */
+  bottom: calc(150px + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.negocio {
+  bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  background: rgb(17 17 17 / 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--papel);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px -10px rgb(17 17 17 / 0.45);
+}
+
+.punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sol);
+  animation: latir 2s ease-in-out infinite;
+}
+
+@keyframes latir {
+  50% {
+    box-shadow: 0 0 0 5px rgb(255 180 0 / 0.25);
+  }
+}
+
+.panel {
+  width: min(88vw, 320px);
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.96);
+  border: 1px solid var(--linea);
+  box-shadow: 0 24px 60px -20px rgb(17 17 17 / 0.35);
+}
+
+.titulo {
+  font-weight: 600;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.campo select {
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--linea);
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: 14px;
+}
+
+.segmento {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+}
+
+.segmento button {
+  flex: 1;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+
+.segmento button.activo {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.acciones > * {
+  flex: 1;
+}
+
+@media (min-width: 900px) {
+  .demo,
+  .negocio {
+    left: auto;
+    right: 20px;
+    bottom: 20px;
+    justify-items: end;
+  }
+}

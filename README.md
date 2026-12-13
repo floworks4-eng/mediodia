@@ -1,6 +1,6 @@
 # Mediodía
 
-> **Estado:** v0.1 de demostración, **solo frontend** (sin backend). Los datos viven en el navegador; el backend con SQLite llega en los siguientes cortes.
+> **Estado:** v0.3 de demostración, **solo frontend** (sin backend). Los datos viven en el navegador y los restaurantes son ficticios; el backend con SQLite llega en los siguientes cortes.
 > *Nombre de trabajo; puede cambiar.*
 
 Plataforma web para La Paz, Bolivia, donde **pequeños restaurantes publican su menú del día** y los **oficinistas aseguran su almuerzo** con tres formas de compra: **pedido del día**, **pase semanal** (5 almuerzos, lun–vie) y **suscripción mensual** (4 semanas). El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
@@ -26,7 +26,13 @@ npm install
 npm run dev
 ```
 
-Abre http://localhost:3000. La landing está en `/` y la app en `/menus`.
+Abre http://localhost:3000. Hay tres zonas:
+
+| Ruta | Para quién | Qué hay |
+|---|---|---|
+| `/` | Todos | Pitch del proyecto: por qué mediodía, datos con fuente, precios e ingresos |
+| `/app` | Oficinista | Restaurantes, carta, carrito, seguimiento del pedido y pase semanal |
+| `/negocio` | Restaurante | Resumen con métricas, pedidos, carta y stock, clientes y pases, finanzas |
 
 | Comando | Qué hace |
 |---|---|
@@ -37,11 +43,11 @@ Abre http://localhost:3000. La landing está en `/` y la app en `/menus`.
 
 ### Cómo recorrer la demo
 
-1. En `/menus`, elige un restaurante y haz un pedido o contrata un pase semanal.
-2. Abre el botón **Demo** (abajo a la izquierda) y cambia a un usuario restaurante, o abre `/panel` en otra pestaña.
-3. En el panel, acepta el pedido: las porciones se descuentan y suben las de "Cocinar hoy".
-4. Cambia la hora del modo demo a 10:45 para ver cómo se cierra la elección del plato del día.
-5. "Reiniciar datos" vuelve todo al estado inicial.
+1. Abre `/app` en una pestaña y `/negocio/pedidos` en otra (se sincronizan).
+2. En `/app`, entra a un restaurante, agrega platos y confirma el pedido: verás el seguimiento con el sol.
+3. En `/negocio/pedidos`, acepta el pedido: la tarjeta pasa a "En cocina", se descuentan las porciones y el sol del cliente avanza.
+4. En `/negocio`, mira cómo cambian las ventas y las métricas. "Simular pedido" agrega pedidos de clientes ficticios.
+5. El botón **Demo** cambia el día, la hora (prueba 10:45 para ver la hora límite del pase), el oficinista y el restaurante. "Reiniciar" vuelve al estado inicial.
 
 ## Documentación del proceso (SDD)
 
@@ -53,6 +59,7 @@ Abre http://localhost:3000. La landing está en `/` y la app en `/menus`.
 | PLAN — Plan técnico | [`docs/03-plan-tecnico.md`](docs/03-plan-tecnico.md) |
 | TASKS — Tareas y responsables | [`docs/04-tareas.md`](docs/04-tareas.md) |
 | Branding | [`docs/06-branding.md`](docs/06-branding.md) |
+| Pitch: guion, datos y modelo de ingresos | [`docs/07-pitch.md`](docs/07-pitch.md) |
 | VALIDATE — Validación | `docs/05-validacion.md` *(pendiente)* |
 
 ## Flujo de trabajo

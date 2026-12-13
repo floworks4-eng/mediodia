@@ -1,52 +1,99 @@
 // Tipos del dominio de mediodía. No dependen de React ni de Next:
 // los usa el frontend de demo y los reutilizará el backend.
 
-export type Rol = "oficinista" | "restaurante";
-
 export type Dia = 0 | 1 | 2 | 3 | 4; // lunes..viernes
 
 export const DIAS: readonly string[] = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+
+export type Categoria = "casera" | "tipica" | "vegetariana" | "parrilla" | "pollo" | "saludable";
+
+export const CATEGORIAS: { id: Categoria; nombre: string }[] = [
+  { id: "casera", nombre: "Casera" },
+  { id: "tipica", nombre: "Típica paceña" },
+  { id: "pollo", nombre: "Pollo" },
+  { id: "parrilla", nombre: "Parrilla" },
+  { id: "vegetariana", nombre: "Vegetariana" },
+  { id: "saludable", nombre: "Saludable" },
+];
+
+export type Seccion = "Almuerzos completos" | "Segundos" | "Sopas" | "Bebidas";
 
 export interface Plato {
   id: string;
   nombre: string;
   descripcion: string;
+  seccion: Seccion;
   precioBs: number;
   porcionesTotal: number;
   porcionesDisp: number;
   agotado: boolean;
+  popular?: boolean;
+  /** Colores de la ilustración del plato. */
+  colores: string[];
+}
+
+export interface VentaDia {
+  dia: string;
+  ventasBs: number;
+  pedidos: number;
 }
 
 export interface Restaurante {
   id: string;
   nombre: string;
+  categoria: Categoria;
+  etiquetas: string[];
   zona: string;
   direccion: string;
   descripcion: string;
+  rating: number;
+  resenas: number;
+  /** Minutos estimados de preparación [mínimo, máximo]. */
+  tiempoMin: [number, number];
+  distanciaKm: number;
+  costoEntregaBs: number;
+  aceptaRecoger: boolean;
+  aceptaEntrega: boolean;
+  abierto: boolean;
   /** Hora límite para elegir plato del pase (HLP), formato HH:MM. */
   hlp: string;
   cupoPasesDia: number;
-  aceptaRecoger: boolean;
-  aceptaEntrega: boolean;
-  costoEntregaBs: number;
   platoDefectoId: string;
+  /** Degradado de la portada. */
+  colores: [string, string];
   platos: Plato[];
+  /** Ventas de los días anteriores (para métricas del negocio). */
+  historial: VentaDia[];
 }
 
 export type Modalidad = "recoger" | "entrega";
+export type MetodoPago = "qr" | "efectivo";
+export type EstadoPedido = "pendiente" | "confirmado" | "listo" | "entregado" | "rechazado" | "cancelado";
 
-export type EstadoPedido = "pendiente" | "confirmado" | "listo" | "entregado" | "rechazado";
+export interface ItemPedido {
+  platoId: string;
+  cantidad: number;
+  precioBs: number;
+}
 
 export interface Pedido {
   id: string;
+  /** Código corto para recoger, por ejemplo "A-24". */
+  codigo: string;
   usuarioId: string;
+  clienteNombre: string;
   restauranteId: string;
-  platoId: string;
-  cantidad: number;
+  items: ItemPedido[];
   modalidad: Modalidad;
+  /** Hora de recojo o entrega elegida (HH:MM). */
+  hora: string;
+  pago: MetodoPago;
+  subtotalBs: number;
+  entregaBs: number;
   totalBs: number;
   estado: EstadoPedido;
   motivo?: string;
+  /** Hora del reloj de demo en que se creó (HH:MM). */
   creadoEn: string;
   idempotencyKey: string;
 }
@@ -64,6 +111,7 @@ export interface Credito {
 export interface Pase {
   id: string;
   usuarioId: string;
+  clienteNombre: string;
   restauranteId: string;
   tipo: TipoPase;
   /** Precio fijado al contratar (RN0). */
@@ -76,9 +124,7 @@ export interface Pase {
 export interface Usuario {
   id: string;
   nombre: string;
-  rol: Rol;
   detalle: string;
-  restauranteId?: string;
 }
 
 export interface Reloj {
@@ -86,14 +132,30 @@ export interface Reloj {
   hora: string; // HH:MM
 }
 
+export interface LineaCarrito {
+  platoId: string;
+  cantidad: number;
+}
+
+export interface Carrito {
+  restauranteId: string;
+  lineas: LineaCarrito[];
+}
+
 export interface EstadoDemo {
   version: number;
   reloj: Reloj;
+  /** Oficinista que usa la app de clientes. */
   usuarioId: string;
+  /** Restaurante que usa el sistema del negocio. */
+  restauranteActivoId: string;
   usuarios: Usuario[];
   restaurantes: Restaurante[];
   pedidos: Pedido[];
   pases: Pase[];
+  carrito: Carrito | null;
+  /** Número para generar códigos de pedido. */
+  secuencia: number;
 }
 
 export type Resultado<T> = { ok: true; valor: T } | { ok: false; error: string };

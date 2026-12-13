@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 export const metadata: Metadata = {
   title: { default: "mediodía · Tu almuerzo, asegurado", template: "%s · mediodía" },
   description:
-    "Reserva el menú del día de restaurantes de La Paz: pedido del día, pase semanal o suscripción mensual. Sin filas y sin quedarte sin almuerzo.",
+    "Pide en los restaurantes de La Paz cerca de tu oficina: pedido suelto, pase semanal o suscripción mensual. Y un sistema de pedidos y métricas para el restaurante.",
 };
 
 export const viewport: Viewport = {
