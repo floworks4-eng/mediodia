@@ -114,3 +114,25 @@ export function anioDeEquilibrio(anios: AnioProyectado[] = proyectar()): number 
 export function recibeRestaurante(precioBs: number, comision: number): number {
   return Math.round(precioBs * (1 - comision) * 100) / 100;
 }
+
+/** Días de venta al mes (240 días hábiles al año). */
+export const DIAS_HABILES_MES = DIAS_HABILES_ANIO / 12;
+
+/** Comisiones de apps de delivery en otros países de la región (ver DATO_COMISIONES). */
+export const COMISION_APPS = { baja: 0.15, alta: 0.3 } as const;
+
+/** Comisión mensual que paga un restaurante según cuántos almuerzos vende por una app. */
+export function compararComisionMensual(almuerzosDia: number) {
+  const ventasBs = almuerzosDia * PRECIO_ALMUERZO_BS * DIAS_HABILES_MES;
+  const mediodiaBs = redondear(ventasBs * COMISION.suelto);
+  const appBajaBs = redondear(ventasBs * COMISION_APPS.baja);
+  const appAltaBs = redondear(ventasBs * COMISION_APPS.alta);
+  return {
+    ventasBs,
+    mediodiaBs,
+    appBajaBs,
+    appAltaBs,
+    ahorroFrenteBajaBs: appBajaBs - mediodiaBs,
+    ahorroFrenteAltaBs: appAltaBs - mediodiaBs,
+  };
+}

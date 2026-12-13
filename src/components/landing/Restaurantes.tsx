@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { SOFTWARE_RESTAURANTES } from "@/data/pitch";
 import { EASE, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
+import { Calculadora } from "./Calculadora";
 import styles from "./landing.module.css";
 
 const LINEAS = [
@@ -12,6 +14,43 @@ const LINEAS = [
 ];
 const MAXIMO = 25;
 const TOTAL = LINEAS.reduce((s, l) => s + l.sueltos + l.pases, 0);
+
+const GANANCIAS = [
+  {
+    titulo: "Demanda anticipada.",
+    texto: "Los pases muestran cuántas porciones ya están vendidas toda la semana.",
+  },
+  { titulo: "Menos comida botada.", texto: "Cocinas según los pedidos confirmados, no según la corazonada." },
+  { titulo: "Cobro por adelantado.", texto: "El pase semanal y el mensual se pagan antes de cocinar." },
+  {
+    titulo: "Cero sobreventa.",
+    texto: "Cada porción se descuenta una sola vez, aunque dos personas pidan a la vez.",
+  },
+];
+
+const MODULOS = [
+  {
+    href: "/negocio/pedidos",
+    titulo: "Pedidos en vivo",
+    texto: "Aceptar, preparar y entregar desde un tablero.",
+  },
+  {
+    href: "/negocio/carta",
+    titulo: "Carta y stock",
+    texto: "Precios, porciones y platos agotados al instante.",
+  },
+  {
+    href: "/negocio/clientes",
+    titulo: "Clientes y pases",
+    texto: "Quién compra, cuánto gasta y qué pidió hoy.",
+  },
+  {
+    href: "/negocio/finanzas",
+    titulo: "Finanzas y cierre",
+    texto: "Ventas, comisión, neto y cierre del día en CSV.",
+  },
+  { href: "/negocio", titulo: "Métricas", texto: "Ventas por hora, lo más pedido y comparación semanal." },
+];
 
 /** Sección oscura para restaurantes: la tarjeta crece hasta ocupar la pantalla y el panel se "llena". */
 export function Restaurantes() {
@@ -54,6 +93,23 @@ export function Restaurantes() {
           .from("[data-fila]", { x: 30, opacity: 0, stagger: 0.12, duration: 0.6 }, 0.7)
           .from("[data-check]", { scale: 0, rotate: -90, duration: 0.6, ease: EASE.rebote }, 1.3);
 
+        gsap.from("[data-modulo]", {
+          y: 40,
+          opacity: 0,
+          stagger: 0.09,
+          duration: 0.8,
+          ease: EASE.entrada,
+          scrollTrigger: { trigger: "[data-modulos]", start: "top 80%" },
+        });
+        gsap.from("[data-valor]", {
+          y: 40,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.8,
+          ease: EASE.entrada,
+          scrollTrigger: { trigger: "[data-valores]", start: "top 80%" },
+        });
+
         gsap.from("[data-beneficio]", {
           y: 30,
           opacity: 0,
@@ -71,28 +127,19 @@ export function Restaurantes() {
       <div data-lienzo="" className={styles.lienzoOscuro}>
         <div className={styles.restInterior}>
           <div>
-            <p className={`${styles.etiqueta} ${styles.etiquetaOscura}`}>06 · Para restaurantes</p>
+            <p className={`${styles.etiqueta} ${styles.etiquetaOscura}`}>07 · Para restaurantes</p>
             <h2 id="rest-titulo" className={styles.tituloSeccion}>
               Sabe a las 10:30 cuánto cocinar.{" "}
               <span className={styles.gris}>No a las 13:30 cuánto botar.</span>
             </h2>
+            <p className={styles.subtituloRest}>Lo que gana tu restaurante</p>
             <ul data-beneficios="" className={styles.beneficios}>
-              <li data-beneficio="">
-                <strong>Demanda anticipada.</strong> Los pases te dicen cuántas porciones tienes vendidas toda
-                la semana.
-              </li>
-              <li data-beneficio="">
-                <strong>Cero sobreventa.</strong> Cada porción se descuenta una sola vez, aunque dos personas
-                pidan a la vez.
-              </li>
-              <li data-beneficio="">
-                <strong>Un solo panel.</strong> Pedidos, producción del día y menú, desde el celular de la
-                cocina.
-              </li>
+              {GANANCIAS.map((g) => (
+                <li key={g.titulo} data-beneficio="">
+                  <strong>{g.titulo}</strong> {g.texto}
+                </li>
+              ))}
             </ul>
-            <Link href="/negocio" className="btn btn-sol">
-              Probar el sistema para restaurantes
-            </Link>
           </div>
 
           <div data-panel="" className={styles.panelMock} aria-hidden="true">
@@ -151,6 +198,62 @@ export function Restaurantes() {
                   Nuevo
                 </span>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.sistema}>
+          <h3 className={styles.sistemaTitulo}>
+            Y además, un sistema para todo el negocio. <span>Gratis.</span>
+          </h3>
+          <p className={styles.sistemaBajada}>
+            No es una promesa: ya funciona en la demo. Toca cualquier módulo y úsalo.
+          </p>
+
+          <ul data-modulos="" className={styles.modulos}>
+            {MODULOS.map((m) => (
+              <li key={m.href} data-modulo="">
+                <Link href={m.href}>
+                  <strong>{m.titulo}</strong>
+                  <small>{m.texto}</small>
+                  <span aria-hidden="true">Probar →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div data-valores="" className={styles.valores}>
+            <div data-valor="" className={styles.precios}>
+              <h4>Lo que cuesta un sistema aparte</h4>
+              <ul>
+                {SOFTWARE_RESTAURANTES.map((p) => (
+                  <li key={p.nombre}>
+                    <span>
+                      {p.nombre}
+                      <small>{p.plan}</small>
+                    </span>
+                    <strong className="num">Bs {p.precioBs}</strong>
+                    <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Precios de ${p.nombre}`}>
+                      ↗
+                    </a>
+                  </li>
+                ))}
+                <li className={styles.precioNuestro}>
+                  <span>
+                    mediodía
+                    <small>incluido al usar la app</small>
+                  </span>
+                  <strong className="num">Bs 0</strong>
+                </li>
+              </ul>
+              <p className={styles.notaCalculo}>
+                Precios mensuales publicados, leídos en diciembre de 2026. Esos sistemas traen funciones que
+                mediodía todavía no tiene, como facturación SIAT o gestión de mesas.
+              </p>
+            </div>
+
+            <div data-valor="">
+              <Calculadora />
             </div>
           </div>
         </div>

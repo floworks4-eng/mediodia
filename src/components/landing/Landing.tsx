@@ -7,7 +7,6 @@ import { ComoFunciona } from "./ComoFunciona";
 import { DosLados } from "./DosLados";
 import { HeroPitch } from "./HeroPitch";
 import { Ingresos } from "./Ingresos";
-import { Marquesina } from "./Marquesina";
 import { Modelos } from "./Modelos";
 import { NavLanding } from "./NavLanding";
 import { Precarga } from "./Precarga";
@@ -15,6 +14,7 @@ import { PorQueMediodia } from "./PorQueMediodia";
 import { Precios } from "./Precios";
 import { Realidad } from "./Realidad";
 import { Restaurantes } from "./Restaurantes";
+import styles from "./landing.module.css";
 
 export function Landing() {
   const [activo, setActivo] = useState(false);
@@ -39,15 +39,15 @@ export function Landing() {
     <>
       <Precarga alTerminar={() => setActivo(true)} />
       <NavLanding />
-      <main>
+      <main className={styles.principal}>
+        {/* Orden del pitch: gancho, problema, solución, negocio y cierre (docs/07-pitch.md). */}
         <HeroPitch activo={activo} />
-        <Marquesina />
         <PorQueMediodia />
         <Realidad />
         <DosLados />
         <ComoFunciona />
-        <Precios />
         <Modelos />
+        <Precios />
         <Restaurantes />
         <Ingresos />
         <Cierre />

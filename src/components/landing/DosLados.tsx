@@ -80,7 +80,7 @@ export function DosLados() {
 
   return (
     <section ref={raiz} className={styles.seccion} aria-labelledby="lados-titulo">
-      <p className={styles.sobretitulo}>03 · Por qué existe el sistema</p>
+      <p className={styles.sobretitulo}>03 · El problema y la solución</p>
       <h2 id="lados-titulo" className={styles.tituloSeccion}>
         Dos lados del mismo mostrador, con el mismo problema a las 12.
       </h2>

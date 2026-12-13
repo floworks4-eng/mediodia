@@ -96,3 +96,9 @@ export const DATO_COMISIONES = {
   fuente: "Perú Retail y guía de comisiones de PedidosYa (Argentina)",
   url: "https://www.peru-retail.com/el-70-de-cevicherias-contratan-repartidores-propios-por-altas-comisiones-en-apps-de-delivery/",
 };
+
+/** Planes mensuales publicados por sistemas para restaurantes en Bolivia (leídos el 13-dic-2026). */
+export const SOFTWARE_RESTAURANTES = [
+  { nombre: "Nexora", plan: "Básico, 1 sucursal", precioBs: 200, url: "https://www.nexorabolivia.com/" },
+  { nombre: "PagosYa", plan: "RestauranteYa", precioBs: 329, url: "https://www.pagosya.com.bo/" },
+];

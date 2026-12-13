@@ -12,22 +12,24 @@
 | 2 | La realidad | Seis datos con fuente (informalidad, inflación, precio del almuerzo, desperdicio, QR, internet). | Las tarjetas se revelan con máscara, los números cuentan y cada una tiene su mini gráfico. |
 | 3 | Por qué existe el sistema | Dos lados del mostrador: problemas del oficinista y del restaurante, conectados al sol. | Las líneas se dibujan hacia el sol del centro y aparecen las soluciones. |
 | 4 | Cómo funciona | Cuatro pasos de las 9:00 a las 12:30. | Pasos en horizontal con un sol que recorre la línea. |
-| 5 | Por qué estos precios | Cuánto recibe el restaurante de cada almuerzo con una app (15–30 %) y con mediodía (6–10 %), y las razones de cada precio. | Barras que crecen y montos que cuentan. |
-| — | Tres formas de almorzar | Bs 30 suelto, Bs 135 semanal, Bs 510 mensual. | Tarjetas en 3D con conteo. |
-| 6 | Para restaurantes | El sistema de gestión diario. | Panel oscuro que se llena. |
-| 7 | Modelo de negocio | Ingresos desde 2027, equilibrio en 2028, cuándo empieza cada fuente de ingreso. | Barras de ingresos y costos por año; el sol de "punto de equilibrio" cae sobre 2028. |
+| 5 | Tres formas de almorzar | Bs 30 suelto, Bs 135 semanal, Bs 510 mensual. | Tarjetas en 3D con conteo. |
+| 6 | Por qué estos precios | Cuánto recibe el restaurante de cada almuerzo con una app (15–30 %) y con mediodía (6–10 %), y las razones de cada precio. | Barras que crecen y montos que cuentan. |
+| 7 | Para restaurantes | Qué gana el restaurante y un sistema de gestión gratis (incluido al usar la app): módulos que se abren en la demo, precio de sistemas aparte y calculadora de comisiones con sus propios números. | La tarjeta oscura crece, el panel se llena, los módulos y las comparaciones entran escalonados y las cifras cuentan al mover el control. |
+| 8 | Modelo de negocio | Ingresos desde 2027, equilibrio en 2028, cuándo empieza cada fuente de ingreso. | Barras de ingresos y costos por año; el sol de "punto de equilibrio" cae sobre 2028. |
 | — | Cierre | "Mañana a las 12:30, tu almuerzo ya está listo." | Máscara circular amarilla que sube como un amanecer. |
 
 ## 2. Guion sugerido de 2 minutos
 
-> Es una base para ensayar; cada integrante puede decirlo con sus palabras.
+> Sigue el orden de la página: gancho, problema, solución, negocio y cierre. Es una base para ensayar; cada integrante puede decirlo con sus palabras.
 
-1. **(0:00–0:15) Gancho.** "Son las 12:00 en La Paz. En La Paz y El Alto viven 1,64 millones de personas, y a esta hora quien trabaja fuera se hace la misma pregunta: ¿dónde almuerzo hoy?"
-2. **(0:15–0:35) Por qué mediodía.** "Mediodía es el momento en que el sol llega a lo más alto. Por eso nuestro logo es ese sol. El proyecto nació de una contradicción: a la una hay gente haciendo fila por un plato que ya se acabó, y comedores que ese día botan comida porque cocinaron de más."
-3. **(0:35–0:55) Datos.** "No es una impresión: el 82 % del empleo en Bolivia es informal y los comedores venden por WhatsApp sin datos; la inflación de 2025 fue de 20,4 % y el almuerzo popular subió de Bs 25 a Bs 35. Y a la vez, en 2025 se hicieron 891 millones de pagos con QR: el paceño ya resuelve su día con el celular."
-4. **(0:55–1:20) Solución.** "mediodía conecta a los dos lados antes de las 12. El oficinista reserva su almuerzo, por día, por semana o por mes, y el restaurante sabe a las 10:30 cuántas porciones cocinar, sin sobreventa, con un panel de ventas y métricas."
-5. **(1:20–1:40) Precios.** "Un almuerzo cuesta Bs 30. Con un pase semanal paga Bs 27. Nosotros cobramos 6 a 10 %, no 15 a 30 % como una app de delivery, porque no tenemos repartidores: de cada almuerzo, al restaurante le quedan Bs 27."
-6. **(1:40–2:00) Negocio y cierre.** "Con un piloto de 20 restaurantes en 2027 ya facturamos, y con los supuestos de nuestro modelo llegamos al equilibrio en 2028. Mañana a las 12:30, tu almuerzo ya está listo."
+1. **(0:00–0:10) Gancho.** "Son las 12:00 en La Paz, y miles de personas que trabajan fuera se preguntan lo mismo: ¿dónde almuerzo hoy?"
+2. **(0:10–0:25) El nombre.** "Mediodía es cuando el sol llega a lo más alto: la hora del almuerzo. Nació de una contradicción: gente haciendo fila por un plato que se acabó y comedores que botan comida porque cocinaron de más."
+3. **(0:25–0:40) La realidad.** "El 82 % del empleo en Bolivia es informal, la inflación de 2025 fue de 20,4 % y el almuerzo popular subió de Bs 25 a Bs 35. A la vez, en 2025 hubo 891 millones de pagos con QR: el paceño ya resuelve su día con el celular."
+4. **(0:40–0:55) Problema y solución.** "El oficinista no sabe si le alcanzará; el restaurante no sabe cuánto cocinar. mediodía los conecta antes de las 12."
+5. **(0:55–1:15) Cómo funciona.** "Eliges restaurante, reservas antes de las 10:30 y recoges sin fila. Por día, con un pase semanal o con una suscripción mensual."
+6. **(1:15–1:30) Precios.** "Un almuerzo cuesta Bs 30 y con pase semanal Bs 27. Cobramos 6 a 10 % y no 15 a 30 % como una app de delivery, porque no pagamos repartidores."
+7. **(1:30–1:45) Restaurante.** "Además el restaurante recibe gratis el sistema para sus pedidos, stock, clientes y finanzas. Miren." *(abrir un módulo de la demo)*
+8. **(1:45–2:00) Negocio y cierre.** "Con un piloto de 20 restaurantes en 2027 ya facturamos y, con nuestros supuestos, llegamos al equilibrio en 2028. Mañana a las 12:30, tu almuerzo ya está listo."
 
 ## 3. Datos y fuentes
 
@@ -41,6 +43,7 @@
 | Internet móvil | 11,13 millones de líneas (92,5 % de las líneas móviles), 2024 | [ATT](https://www.att.gob.bo/sites/default/files/archivos_listados_pdf/2025-10-28/Estado%20de%20situacion%20de%20las%20telecomunicaciones%20en%20Bolivia%202024.pdf) |
 | Población La Paz + El Alto | 1,64 millones (755.732 + 885.035), conteo preliminar | INE, Censo 2024, vía [eju.tv](https://eju.tv/?p=4315280). Las alcaldías cuestionan las cifras. |
 | Mercado de comida a domicilio en Latinoamérica | USD 6,51 mil millones (2025), +9,8 % anual estimado | [Informes de Expertos](https://informesdeexpertos.com/informes/mercado-latinoamericano-de-comida-a-domicilio-online) (consultora; otras fuentes dan cifras distintas) |
+| Planes de software para restaurantes en Bolivia | Bs 200 al mes ([Nexora](https://www.nexorabolivia.com/), Básico) y Bs 329 ([PagosYa](https://www.pagosya.com.bo/), RestauranteYa), leídos el 13-dic-2026. Hay planes más baratos en otros proveedores; no es un mínimo del mercado. Incluyen funciones que no tenemos (SIAT, mesas). | Sitios de los proveedores |
 | Comisiones de apps de delivery | 15–30 % por pedido (otros países; en Bolivia no es público) | [Perú Retail](https://www.peru-retail.com/el-70-de-cevicherias-contratan-repartidores-propios-por-altas-comisiones-en-apps-de-delivery/) |
 | Pase semanal de almuerzo en La Paz | No encontrado | Búsqueda del equipo, dic. 2026 (ver `01-enfoque-canvas-competencia.md`) |
 
@@ -54,7 +57,7 @@
 |---|---|---|
 | Comisión por pedido suelto | 2027 | 10 % del pedido |
 | Pases semanal y mensual | 2027 | 8 % y 6 %, cobrados por adelantado |
-| Plan Negocio Pro | 2028 | Bs 99 al mes por restaurante (métricas avanzadas, varios locales) |
+| Plan Negocio Pro | 2028 | Bs 99 al mes por restaurante, opcional (varios locales, reportes avanzados). El sistema de gestión básico va incluido gratis al usar la app. |
 | Convenios con empresas | 2028 | Bs 1.500 al mes por empresa que paga el almuerzo de su personal |
 | Nuevas ciudades | 2029 | El Alto y Santa Cruz con el mismo modelo |
 
@@ -83,3 +86,5 @@ Constantes: almuerzo promedio Bs 30; 240 días hábiles; mezcla 50 % suelto, 35 
 ## 5. Imágenes
 
 Todas las animaciones son SVG y código (GSAP): no hay fotos ni imágenes generadas, así que no hay derechos de imagen que cuidar. Si el equipo quiere sumar fotos reales para el pitch, lo ideal son fotos propias de un restaurante del piloto.
+
+> **Pendiente de validar en entrevistas:** con qué gestiona hoy un restaurante (no afirmamos que "casi ninguno" tenga sistema: no encontramos un dato que lo pruebe).

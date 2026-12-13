@@ -23,7 +23,7 @@ const FUENTES_INGRESO = [
   {
     anio: 2028,
     nombre: "Plan Negocio Pro",
-    detalle: `${bs(PLAN_PRO_BS_MES)} al mes: métricas avanzadas y varios locales`,
+    detalle: `${bs(PLAN_PRO_BS_MES)} al mes, opcional: varios locales y reportes avanzados`,
   },
   { anio: 2028, nombre: "Convenios con empresas", detalle: "La empresa paga el almuerzo de su personal" },
   { anio: 2029, nombre: "Nuevas ciudades", detalle: "El Alto y Santa Cruz con el mismo modelo" },
@@ -85,7 +85,7 @@ export function Ingresos() {
 
   return (
     <section ref={raiz} id="ingresos" className={styles.seccion} aria-labelledby="ingresos-titulo">
-      <p className={styles.sobretitulo}>07 · Modelo de negocio</p>
+      <p className={styles.sobretitulo}>08 · Modelo de negocio</p>
       <h2 id="ingresos-titulo" className={styles.tituloSeccion}>
         Ingresos desde el primer año. Rentable en {EQUILIBRIO}.
       </h2>
