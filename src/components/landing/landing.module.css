@@ -308,31 +308,6 @@
   }
 }
 
-/* ---------- Marquesina ---------- */
-.marquesina {
-  overflow: hidden;
-  padding: 26px 0;
-  border-block: 1px solid var(--linea);
-  background: var(--blanco);
-}
-
-.cinta {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-.cintaItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  font-size: clamp(28px, 4vw, 52px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-}
-
 /* ---------- Comunes de sección ---------- */
 .seccion {
   max-width: var(--ancho);
@@ -911,4 +886,239 @@
   gap: 16px;
   color: var(--gris-claro);
   font-size: 13px;
+}
+
+/* ---------- Sistema del restaurante ---------- */
+.subtituloRest {
+  margin: 36px 0 -18px;
+  color: var(--sol);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.sistema {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 var(--pad) clamp(96px, 12vw, 160px);
+}
+
+.sistemaTitulo {
+  max-width: 22ch;
+  font-size: clamp(30px, 4vw, 52px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.sistemaTitulo span {
+  color: var(--sol);
+}
+
+.sistemaBajada {
+  max-width: 56ch;
+  margin-top: 16px;
+  color: var(--gris-claro);
+  font-size: 17px;
+}
+
+.modulos {
+  display: grid;
+  gap: 14px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.modulos a {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  border-radius: 18px;
+  background: #1b1b1a;
+  border: 1px solid #2c2c2a;
+  border-top: 4px solid var(--sol);
+  color: var(--papel);
+  transition:
+    transform var(--t-base) var(--curva),
+    border-color var(--t-base);
+}
+
+.modulos a:hover {
+  transform: translateY(-4px);
+  border-color: var(--sol);
+}
+
+.modulos strong {
+  font-size: 17px;
+}
+
+.modulos small {
+  color: var(--gris-claro);
+  font-size: 13px;
+}
+
+.modulos span {
+  margin-top: auto;
+  color: var(--sol);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.valores {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+@media (min-width: 900px) {
+  .valores {
+    grid-template-columns: 1fr 1.25fr;
+  }
+}
+
+.precios,
+.calculadora {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  height: 100%;
+  padding: 26px;
+  border-radius: var(--radio-g);
+  background: #1b1b1a;
+  border: 1px solid #2c2c2a;
+}
+
+.precios h4,
+.calculadora h4 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.precios ul,
+.comisiones {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.precios li {
+  display: grid;
+  grid-template-columns: 1fr auto 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #242422;
+}
+
+.precios li small {
+  display: block;
+  color: var(--gris-claro);
+  font-size: 12px;
+}
+
+.precios li strong {
+  font-size: 22px;
+}
+
+.precios li a {
+  color: var(--gris-claro);
+}
+
+.precios .precioNuestro {
+  grid-template-columns: 1fr auto;
+  padding-right: 48px;
+  background: var(--sol);
+  color: var(--tinta);
+}
+
+.precios .precioNuestro small {
+  color: var(--tinta);
+}
+
+.deslizador {
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.deslizador strong {
+  color: var(--sol);
+  font-size: 20px;
+}
+
+.deslizador input {
+  width: 100%;
+  accent-color: var(--sol);
+}
+
+.comisiones li {
+  display: grid;
+  grid-template-columns: minmax(130px, 170px) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--gris-claro);
+}
+
+.comisionPista {
+  display: block;
+  height: 10px;
+  border-radius: 99px;
+  background: #2c2c2a;
+  overflow: hidden;
+}
+
+.comisionPista span {
+  display: block;
+  height: 100%;
+  background: #6f6e66;
+  transform-origin: left center;
+  transition: transform var(--t-base) var(--curva);
+}
+
+.comisiones .comisionNuestra {
+  color: var(--papel);
+  font-weight: 600;
+}
+
+.comisionNuestra .comisionPista span {
+  background: var(--sol);
+}
+
+.ahorro {
+  color: var(--sol);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.notaCalculo {
+  color: var(--gris-claro);
+  font-size: 12px;
+}
+
+.notaCalculo a {
+  text-decoration: underline;
+}
+
+/* Las entradas laterales (GSAP) no deben ensanchar la página en el celular. */
+.principal {
+  overflow-x: clip;
+}
+
+@media (max-width: 600px) {
+  .comisiones li {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+
+  .comisionPista {
+    order: 3;
+    grid-column: 1 / -1;
+  }
 }

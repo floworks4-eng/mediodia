@@ -33,6 +33,7 @@ export function NavLanding() {
           <a href="#por-que">Por qué</a>
           <a href="#datos">Datos</a>
           <a href="#precios">Precios</a>
+          <a href="#restaurantes">Restaurantes</a>
           <a href="#ingresos">Ingresos</a>
         </nav>
         <Link href="/app" className="btn btn-primario btn-chico">

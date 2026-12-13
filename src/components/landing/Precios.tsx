@@ -106,7 +106,7 @@ export function Precios() {
 
   return (
     <section ref={raiz} id="precios" className={styles.seccion} aria-labelledby="precios-titulo">
-      <p className={styles.sobretitulo}>05 · Por qué estos precios</p>
+      <p className={styles.sobretitulo}>06 · Por qué estos precios</p>
       <h2 id="precios-titulo" className={styles.tituloSeccion}>
         De cada almuerzo, ¿cuánto le queda al restaurante?
       </h2>

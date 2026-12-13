@@ -125,7 +125,7 @@ export function Modelos() {
 
   return (
     <section ref={raiz} id="modelos" className={styles.seccion} aria-labelledby="modelos-titulo">
-      <p className={styles.etiqueta}>Tres formas de almorzar</p>
+      <p className={styles.etiqueta}>05 · Tres formas de almorzar</p>
       <h2 id="modelos-titulo" data-titulo-modelos="" className={styles.tituloSeccion}>
         Paga por día. Ahorra por semana. Congela el precio del mes.
       </h2>
