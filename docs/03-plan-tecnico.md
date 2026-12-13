@@ -27,7 +27,8 @@ Para validar la experiencia antes de tener backend, la primera versión corre **
 
 - Los datos de demostración (`src/data/semilla.ts`) se guardan en `localStorage` mediante `src/store/demo.tsx`.
 - Todas las reglas (precios, sobreventa, idempotencia, pases, hora límite, producción) viven en `src/domain/` como **funciones puras** con pruebas en Vitest. El backend las reutilizará sin cambios: solo cambia quién guarda el estado (SQLite en lugar del navegador).
-- Un control "Modo demo" permite cambiar el día, la hora (reloj simulado) y el usuario para mostrar los dos roles en el Demo Day.
+- Un control "Modo demo" permite cambiar el día, la hora (reloj simulado), el oficinista y el restaurante, y **simular pedidos entrantes** para mostrar el sistema del restaurante en movimiento.
+- La app tiene dos zonas: `/app` (oficinista, estilo *liquid glass*: vidrio translúcido sobre luces cálidas) y `/negocio` (restaurante, herramienta de trabajo con barra lateral). Las métricas del negocio salen de `src/domain/metricas.ts`, calculadas siempre desde los pedidos reales del estado.
 - Dos pestañas abiertas (oficinista y restaurante) se sincronizan con el evento `storage`.
 
 Límite conocido: sin servidor no hay concurrencia real entre dispositivos; la prueba de "la última porción" (CA-04) se cubre a nivel de dominio y se repetirá contra SQLite.
@@ -62,11 +63,8 @@ prografinal/
 ├─ docs/                      # SDD: 00..06 en Markdown
 ├─ app/                       # Next.js (App Router)
 │  ├─ page.tsx                # landing con animaciones de scroll
-│  ├─ (app)/                  # pantallas de la app (comparten cabecera y navegación)
-│  │   ├─ menus/              # catálogo + filtros
-│  │   ├─ menus/[id]/         # detalle: pedir hoy, pase semanal, mensual
-│  │   ├─ mis-almuerzos/      # semana del pase, estados de pedidos
-│  │   └─ panel/              # restaurante: bandeja, producción, menú del día
+│  ├─ app/                    # oficinista: inicio, restaurante/[id], pedidos/[id], pase
+│  ├─ negocio/                # restaurante: resumen, pedidos, carta, clientes, finanzas
 │  └─ api/                    # Route Handlers (cuando exista backend)
 ├─ src/
 │  ├─ domain/                 # tipos y reglas puras (pricing, cupos, estados)
@@ -76,7 +74,7 @@ prografinal/
 │  ├─ lib/                    # clock, ids, formato Bs, registro de GSAP
 │  ├─ data/                   # semilla de datos de demostración
 │  ├─ store/                  # estado de la demo en el navegador (v0.1)
-│  └─ components/             # marca/ (logo animado), landing/, app/, ui/
+│  └─ components/             # marca/, landing/, cliente/, negocio/, ui/
 ├─ tests/
 │  ├─ unit/                   # reglas y servicios (Vitest)
 │  └─ e2e/                    # escenario de demo (Playwright)

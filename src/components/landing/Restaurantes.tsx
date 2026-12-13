@@ -71,7 +71,7 @@ export function Restaurantes() {
       <div data-lienzo="" className={styles.lienzoOscuro}>
         <div className={styles.restInterior}>
           <div>
-            <p className={`${styles.etiqueta} ${styles.etiquetaOscura}`}>Para restaurantes</p>
+            <p className={`${styles.etiqueta} ${styles.etiquetaOscura}`}>06 · Para restaurantes</p>
             <h2 id="rest-titulo" className={styles.tituloSeccion}>
               Sabe a las 10:30 cuánto cocinar.{" "}
               <span className={styles.gris}>No a las 13:30 cuánto botar.</span>
@@ -90,8 +90,8 @@ export function Restaurantes() {
                 cocina.
               </li>
             </ul>
-            <Link href="/panel" className="btn btn-sol">
-              Ver el panel del restaurante
+            <Link href="/negocio" className="btn btn-sol">
+              Probar el sistema para restaurantes
             </Link>
           </div>
 

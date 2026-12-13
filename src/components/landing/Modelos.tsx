@@ -12,7 +12,7 @@ const BASE = 30;
 const MODELOS = [
   {
     id: "dia",
-    nombre: "Pedido del día",
+    nombre: "Pedido suelto",
     precio: BASE,
     unidad: "por almuerzo",
     detalle: "Para el día que decides a último momento.",
@@ -124,7 +124,7 @@ export function Modelos() {
   );
 
   return (
-    <section ref={raiz} id="precios" className={styles.seccion} aria-labelledby="modelos-titulo">
+    <section ref={raiz} id="modelos" className={styles.seccion} aria-labelledby="modelos-titulo">
       <p className={styles.etiqueta}>Tres formas de almorzar</p>
       <h2 id="modelos-titulo" data-titulo-modelos="" className={styles.tituloSeccion}>
         Paga por día. Ahorra por semana. Congela el precio del mes.
@@ -155,7 +155,7 @@ export function Modelos() {
                 <li key={p}>{p}</li>
               ))}
             </ul>
-            <Link href="/menus" className={`btn ${m.destacado ? "btn-primario" : "btn-borde"}`}>
+            <Link href="/app" className={`btn ${m.destacado ? "btn-primario" : "btn-borde"}`}>
               {m.id === "dia" ? "Pedir hoy" : "Elegir restaurante"}
             </Link>
           </article>

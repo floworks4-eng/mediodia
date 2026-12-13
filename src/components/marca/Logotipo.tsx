@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { EASE, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
-import { Isotipo } from "./Isotipo";
+import { Isotipo, SOL_CENTRO } from "./Isotipo";
 import styles from "./Logotipo.module.css";
 
 interface Props {
@@ -34,17 +34,22 @@ export function Logotipo({
         if (animacion === "intro") {
           const tl = gsap.timeline({ delay: retraso });
           tl.from("[data-sol]", { yPercent: 70, opacity: 0, duration: 1.2 })
-            .from("[data-disco]", { scale: 0.35, duration: 1, ease: EASE.rebote }, "<0.1")
+            .from(
+              "[data-disco]",
+              { scale: 0.35, svgOrigin: SOL_CENTRO, duration: 1, ease: EASE.rebote },
+              "<0.1",
+            )
             .from("[data-contorno]", { drawSVG: "0%", duration: 0.7, ease: "power2.inOut" }, "<0.25")
             .from("[data-rayo]", { drawSVG: "50% 50%", opacity: 0, duration: 0.5, stagger: 0.06 }, "<0.15")
             .from("[data-letra]", { yPercent: 110, opacity: 0, duration: 0.8, stagger: 0.035 }, "<0.2")
-            .to(rayos, { rotation: 360, duration: 60, ease: "none", repeat: -1 });
+            .to(rayos, { rotation: 360, svgOrigin: SOL_CENTRO, duration: 60, ease: "none", repeat: -1 });
         }
 
         if (animacion === "nav") {
           // Los rayos giran según el avance del scroll: el sol "acompaña" la lectura.
           gsap.to(rayos, {
             rotation: 360,
+            svgOrigin: SOL_CENTRO,
             ease: "none",
             scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.6 },
           });
@@ -54,11 +59,17 @@ export function Logotipo({
       // Microinteracción al pasar el mouse: los rayos dan media vuelta y el disco rebota.
       const el = raiz.current!;
       const entrar = () => {
-        gsap.to(el.querySelector("[data-sol]"), { rotation: "+=90", duration: 0.8, ease: EASE.rebote });
+        gsap.to(el.querySelector("[data-giro]"), {
+          rotation: "+=45",
+          svgOrigin: SOL_CENTRO,
+          duration: 0.8,
+          ease: EASE.rebote,
+          overwrite: "auto",
+        });
         gsap.fromTo(
           el.querySelector("[data-disco]"),
-          { scale: 0.85 },
-          { scale: 1, duration: 0.6, ease: EASE.rebote },
+          { scale: 0.85, svgOrigin: SOL_CENTRO },
+          { scale: 1, svgOrigin: SOL_CENTRO, duration: 0.6, ease: EASE.rebote, overwrite: "auto" },
         );
       };
       el.addEventListener("mouseenter", entrar);

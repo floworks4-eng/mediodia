@@ -30,11 +30,12 @@ export function NavLanding() {
           <Logotipo animacion="nav" />
         </Link>
         <nav className={styles.navLinks} aria-label="Secciones">
-          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#por-que">Por qué</a>
+          <a href="#datos">Datos</a>
           <a href="#precios">Precios</a>
-          <a href="#restaurantes">Restaurantes</a>
+          <a href="#ingresos">Ingresos</a>
         </nav>
-        <Link href="/menus" className="btn btn-primario btn-chico">
+        <Link href="/app" className="btn btn-primario btn-chico">
           Abrir la app
         </Link>
       </div>

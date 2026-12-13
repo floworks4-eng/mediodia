@@ -1,7 +1,16 @@
 import type { CSSProperties } from "react";
 
 // Sol de la marca: disco amarillo con contorno y 8 rayos redondeados.
-// Las partes llevan atributos data-* para que GSAP las anime.
+//
+// Cada movimiento vive en su propia capa para que las animaciones no se pisen:
+//   [data-sol]    entrada (subir, aparecer)
+//   [data-giro]   giro corto al pasar el mouse
+//   [data-rayos]  giro continuo o ligado al scroll
+//   [data-disco]  escala del disco
+// Todas las rotaciones y escalas usan `svgOrigin: "60 60"` (ver SOL_CENTRO),
+// el centro exacto del dibujo, en lugar de transform-origin de CSS.
+
+export const SOL_CENTRO = "60 60";
 
 const CENTRO = 60;
 const RAYOS = Array.from({ length: 8 }, (_, i) => {
@@ -34,27 +43,15 @@ export function Isotipo({ tamano = 40, tono = "claro", titulo, className, style 
       aria-label={titulo}
       data-isotipo=""
     >
-      <g data-sol="" style={{ transformOrigin: "60px 60px", transformBox: "view-box" }}>
-        <g
-          data-rayos=""
-          stroke={trazo}
-          strokeWidth="6.5"
-          strokeLinecap="round"
-          fill="none"
-          style={{ transformOrigin: "60px 60px", transformBox: "view-box" }}
-        >
-          {RAYOS.map((d, i) => (
-            <path key={i} d={d} data-rayo="" />
-          ))}
+      <g data-sol="">
+        <g data-giro="">
+          <g data-rayos="" stroke={trazo} strokeWidth="6.5" strokeLinecap="round" fill="none">
+            {RAYOS.map((d, i) => (
+              <path key={i} d={d} data-rayo="" />
+            ))}
+          </g>
         </g>
-        <circle
-          data-disco=""
-          cx="60"
-          cy="60"
-          r="24"
-          fill="var(--sol)"
-          style={{ transformOrigin: "60px 60px", transformBox: "view-box" }}
-        />
+        <circle data-disco="" cx="60" cy="60" r="24" fill="var(--sol)" />
         {tono === "claro" && (
           <circle data-contorno="" cx="60" cy="60" r="24" fill="none" stroke={trazo} strokeWidth="3.5" />
         )}

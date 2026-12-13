@@ -134,7 +134,10 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 |---|---|---|---|---|---|---|---|---|
 | T80 | Tokens de marca en CSS global, tipografía Inter, favicon, logo e isotipo como componentes | Marca | `app/globals.css`, `src/components/marca` | T01 | Colores y logo iguales a `docs/06-branding.md` | C | S | ◐ en revisión |
 | T81 | Landing con GSAP: precarga del sol, hero, sección fija del reloj, modelos, pasos horizontales, restaurantes, cierre | Pitch | `src/components/landing` | T80 | Se ve fluida en 360 px y en escritorio; con "reducir movimiento" se ve fija | C | L | ◐ en revisión |
-| T82 | App de demo sin backend: catálogo, detalle (pedido y pases), mis almuerzos, panel del restaurante, modo demo | RF-01..09, 20..25 | `app/(app)`, `src/store`, `src/domain` | T80 | Flujo CA-01 → 02 → 06 → 03 → 11 manual en el navegador; `npm test` pasa | B | L | ◐ en revisión |
+| T82 | App del oficinista sin backend (v0.3): restaurantes, carta, carrito con hoja inferior, seguimiento con el sol, pedidos y pase; estilo *liquid glass* | RF-01..09 | `app/app`, `src/components/cliente`, `src/store`, `src/domain` | T80 | Pedir 2 platos, confirmar y ver el seguimiento en 360 px; `npm test` pasa | C | L | ◐ en revisión |
+| T85 | Sistema del restaurante (v0.3): resumen con métricas, tablero de pedidos con Flip, carta y stock, clientes y pases, finanzas con CSV | RF-20..25, RF-35 | `app/negocio`, `src/components/negocio`, `src/domain/metricas.ts` | T82 | Aceptar un pedido del cliente y ver cómo cambian las métricas; cierre CSV cuadra con las ventas (prueba) | A | L | ◐ en revisión |
+| T86 | Datos ficticios (8 restaurantes) y pedidos simulados con las reglas del dominio | RF-36 | `src/data/semilla.ts`, `src/domain/simulacion.ts` | T82 | Prueba: la semilla nunca deja porciones negativas | B | M | ◐ en revisión |
+| T87 | Página principal como pitch: por qué mediodía, datos con fuente, por qué de los precios y modelo de ingresos con GSAP | Defensa | `src/components/landing`, `src/data/pitch.ts`, `src/domain/proyeccion.ts`, `docs/07-pitch.md` | T81 | Cada cifra tiene fuente; la proyección tiene pruebas; se recorre en 2 minutos | A (lidera), todos | L | ◐ en revisión |
 | T83 | Revisión de accesibilidad y rendimiento (contraste, teclado, `prefers-reduced-motion`, peso) | RNF-06 | Todo el frontend | T81, T82 | Lista de verificación en `docs/05-validacion.md` | A | S | ☐ |
 | T84 | Conectar el frontend a la API real cuando exista (reemplazar `src/store` por llamadas a `api/`) | Integración | `src/store` | T14, T31 | Mismas pantallas funcionando con SQLite | B | M | ☐ |
 
@@ -176,3 +179,5 @@ Mientras B construye el núcleo (T20–T33), A avanza el lado restaurante (T12�
 | Fecha | Quién | Qué cambió | Tareas |
 |---|---|---|---|
 | 07-dic-2026 | Leonardo | Base Next.js + TypeScript + Vitest, marca, landing con GSAP y app de demo sin backend con dominio probado (14 pruebas) | T01, T80–T82 |
+| 08-dic-2026 | Leonardo | Cambio de alcance v0.3: el cliente elige restaurante y carta (carrito), sistema de gestión para el restaurante, restaurantes ficticios; corrección de las animaciones del sol (22 pruebas) | T82, T85, T86 |
+| 13-dic-2026 | Leonardo | Página principal convertida en pitch con datos de Bolivia y Latinoamérica, por qué de los precios y proyección de ingresos 2027–2030 (25 pruebas) | T87 |

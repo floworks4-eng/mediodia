@@ -13,12 +13,22 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { semilla } from "@/data/semilla";
+import { semilla, VERSION_DATOS } from "@/data/semilla";
 import * as op from "@/domain/operaciones";
-import type { Dia, EstadoDemo, Modalidad, TipoPase, Usuario } from "@/domain/tipos";
+import { pedidoEntrante } from "@/domain/simulacion";
+import type {
+  Dia,
+  EstadoDemo,
+  MetodoPago,
+  Modalidad,
+  Pedido,
+  Plato,
+  TipoPase,
+  Usuario,
+} from "@/domain/tipos";
 import { nuevoId } from "@/lib/formato";
 
-const CLAVE = "mediodia-demo-v1";
+const CLAVE = "mediodia-demo";
 
 export type TipoAviso = "ok" | "error" | "info";
 export interface Aviso {
@@ -35,28 +45,42 @@ interface DemoApi {
   avisar: (texto: string, tipo?: TipoAviso) => void;
   cerrarAviso: (id: string) => void;
   cambiarUsuario: (id: string) => void;
+  cambiarRestauranteActivo: (id: string) => void;
   cambiarReloj: (dia: Dia, hora: string) => void;
   reiniciar: () => void;
-  pedir: (datos: {
-    restauranteId: string;
-    platoId: string;
-    cantidad: number;
+  // Cliente
+  agregarAlCarrito: (restauranteId: string, platoId: string) => boolean;
+  cambiarCantidad: (platoId: string, cantidad: number) => void;
+  vaciarCarrito: () => void;
+  confirmarPedido: (datos: {
     modalidad: Modalidad;
+    hora: string;
+    pago: MetodoPago;
     idempotencyKey: string;
-  }) => boolean;
-  aceptar: (pedidoId: string) => void;
-  rechazar: (pedidoId: string) => void;
-  avanzar: (pedidoId: string) => void;
+  }) => Pedido | null;
+  cancelar: (pedidoId: string) => void;
   contratar: (restauranteId: string, tipo: TipoPase) => boolean;
   elegir: (paseId: string, dia: Dia, platoId: string) => void;
   saltar: (paseId: string, dia: Dia) => void;
-  cambiarPorciones: (restauranteId: string, platoId: string, porciones: number) => void;
-  marcarAgotado: (restauranteId: string, platoId: string, agotado: boolean) => void;
+  // Negocio
+  aceptar: (pedidoId: string) => void;
+  rechazar: (pedidoId: string) => void;
+  avanzar: (pedidoId: string) => void;
+  simularPedido: () => void;
+  actualizarPlato: (
+    platoId: string,
+    cambios: Partial<Pick<Plato, "precioBs" | "porcionesTotal" | "agotado">>,
+  ) => void;
+  agregarPlato: (datos: {
+    nombre: string;
+    precioBs: number;
+    porciones: number;
+    seccion: Plato["seccion"];
+  }) => boolean;
+  alternarAbierto: () => void;
 }
 
 const Contexto = createContext<DemoApi | null>(null);
-
-const ahora = () => new Date().toISOString();
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [estado, setEstado] = useState<EstadoDemo>(semilla);
@@ -75,7 +99,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       const guardado = localStorage.getItem(CLAVE);
       if (guardado) {
         const datos = JSON.parse(guardado) as EstadoDemo;
-        if (datos.version === semilla().version) setEstado(datos);
+        if (datos.version === VERSION_DATOS) setEstado(datos);
       }
     } catch {
       localStorage.removeItem(CLAVE);
@@ -88,7 +112,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     if (listo) localStorage.setItem(CLAVE, JSON.stringify(estado));
   }, [estado, listo]);
 
-  // Sincroniza pestañas abiertas (por ejemplo, oficinista y restaurante lado a lado).
+  // Sincroniza pestañas abiertas (la app del cliente y el sistema del restaurante lado a lado).
   useEffect(() => {
     const alCambiar = (e: StorageEvent) => {
       if (e.key === CLAVE && e.newValue) setEstado(JSON.parse(e.newValue));
@@ -110,6 +134,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       setEstado(nuevo);
     };
     const actual = () => estadoRef.current;
+    const negocio = () => actual().restauranteActivoId;
 
     return {
       estado,
@@ -118,33 +143,76 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       avisos,
       avisar,
       cerrarAviso: (id) => setAvisos((a) => a.filter((x) => x.id !== id)),
-      cambiarUsuario: (id) => aplicar({ ...actual(), usuarioId: id }),
+      cambiarUsuario: (id) => aplicar({ ...actual(), usuarioId: id, carrito: null }),
+      cambiarRestauranteActivo: (id) => aplicar({ ...actual(), restauranteActivoId: id }),
       cambiarReloj: (dia, hora) => aplicar({ ...actual(), reloj: { dia, hora } }),
       reiniciar: () => {
-        aplicar({ ...semilla(), usuarioId: actual().usuarioId });
+        aplicar(semilla());
         avisar("Datos de demo reiniciados", "info");
       },
-      pedir: (datos) => {
-        const r = op.crearPedido(actual(), { ...datos, usuarioId: usuario.id, ahora: ahora() });
-        if (!r.ok) {
-          avisar(r.error, "error");
+
+      agregarAlCarrito: (restauranteId, platoId) => {
+        const e = actual();
+        const r = op.buscarRestaurante(e, restauranteId);
+        const plato = r && op.buscarPlato(r, platoId);
+        if (!r || !plato || !op.disponible(plato)) {
+          avisar("Ese plato ya no está disponible", "error");
           return false;
         }
-        aplicar(r.valor.estado);
+        const mismo = e.carrito?.restauranteId === restauranteId ? e.carrito : null;
+        if (e.carrito && !mismo) avisar(`Empezaste un pedido nuevo en ${r.nombre}`, "info");
+        const lineas = mismo?.lineas ?? [];
+        const linea = lineas.find((l) => l.platoId === platoId);
+        if ((linea?.cantidad ?? 0) + 1 > plato.porcionesDisp) {
+          avisar(`Solo quedan ${plato.porcionesDisp} porciones de ${plato.nombre}`, "error");
+          return false;
+        }
+        const nuevas = linea
+          ? lineas.map((l) => (l.platoId === platoId ? { ...l, cantidad: l.cantidad + 1 } : l))
+          : [...lineas, { platoId, cantidad: 1 }];
+        aplicar({ ...e, carrito: { restauranteId, lineas: nuevas } });
         return true;
       },
-      aceptar: (pedidoId) => {
-        const r = op.aceptarPedido(actual(), pedidoId);
-        aplicar(r.estado);
-        avisar(r.error ?? "Pedido confirmado: porciones descontadas", r.error ? "error" : "ok");
+      cambiarCantidad: (platoId, cantidad) => {
+        const e = actual();
+        if (!e.carrito) return;
+        const lineas = e.carrito.lineas
+          .map((l) => (l.platoId === platoId ? { ...l, cantidad: Math.max(0, Math.min(10, cantidad)) } : l))
+          .filter((l) => l.cantidad > 0);
+        aplicar({ ...e, carrito: lineas.length ? { ...e.carrito, lineas } : null });
       },
-      rechazar: (pedidoId) => {
-        aplicar(op.rechazarPedido(actual(), pedidoId));
-        avisar("Pedido rechazado", "info");
+      vaciarCarrito: () => aplicar({ ...actual(), carrito: null }),
+      confirmarPedido: (datos) => {
+        const e = actual();
+        if (!e.carrito) return null;
+        const r = op.crearPedido(e, {
+          ...datos,
+          usuarioId: usuario.id,
+          clienteNombre: usuario.nombre,
+          restauranteId: e.carrito.restauranteId,
+          lineas: e.carrito.lineas,
+        });
+        if (!r.ok) {
+          avisar(r.error, "error");
+          return null;
+        }
+        aplicar({ ...r.valor.estado, carrito: null });
+        return r.valor.pedido;
       },
-      avanzar: (pedidoId) => aplicar(op.avanzarPedido(actual(), pedidoId)),
+      cancelar: (pedidoId) => {
+        const r = op.cancelarPedido(actual(), pedidoId);
+        if (!r.ok) return avisar(r.error, "error");
+        aplicar(r.valor);
+        avisar("Pedido cancelado. No se te cobró nada.", "info");
+      },
       contratar: (restauranteId, tipo) => {
-        const r = op.contratarPase(actual(), { usuarioId: usuario.id, restauranteId, tipo, ahora: ahora() });
+        const r = op.contratarPase(actual(), {
+          usuarioId: usuario.id,
+          clienteNombre: usuario.nombre,
+          restauranteId,
+          tipo,
+          ahora: actual().reloj.hora,
+        });
         if (!r.ok) {
           avisar(r.error, "error");
           return false;
@@ -162,42 +230,46 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         const r = op.saltarDia(actual(), paseId, dia);
         if (!r.ok) return avisar(r.error, "error");
         aplicar(r.valor);
-        avisar("Día saltado. Ese almuerzo no se cocinará", "info");
+        avisar("Día saltado. Ese almuerzo no se cocinará.", "info");
       },
-      cambiarPorciones: (restauranteId, platoId, porciones) => {
+
+      aceptar: (pedidoId) => {
+        const r = op.aceptarPedido(actual(), pedidoId);
+        aplicar(r.estado);
+        if (r.error) avisar(r.error, "error");
+      },
+      rechazar: (pedidoId) => {
+        aplicar(op.rechazarPedido(actual(), pedidoId));
+        avisar("Pedido rechazado", "info");
+      },
+      avanzar: (pedidoId) => aplicar(op.avanzarPedido(actual(), pedidoId)),
+      simularPedido: () => {
+        const r = pedidoEntrante(actual(), negocio());
+        if (!r.ok) return avisar(r.error, "error");
+        aplicar(r.valor.estado);
+        avisar(`Nuevo pedido ${r.valor.pedido.codigo} de ${r.valor.pedido.clienteNombre}`);
+      },
+      actualizarPlato: (platoId, cambios) =>
+        aplicar(op.actualizarPlato(actual(), negocio(), platoId, cambios)),
+      agregarPlato: (datos) => {
+        const r = op.agregarPlato(actual(), negocio(), datos);
+        if (!r.ok) {
+          avisar(r.error, "error");
+          return false;
+        }
+        aplicar(r.valor);
+        avisar(`${datos.nombre} agregado a la carta`);
+        return true;
+      },
+      alternarAbierto: () => {
         const e = actual();
+        const r = op.buscarRestaurante(e, negocio());
+        if (!r) return;
         aplicar({
           ...e,
-          restaurantes: e.restaurantes.map((r) =>
-            r.id !== restauranteId
-              ? r
-              : {
-                  ...r,
-                  platos: r.platos.map((p) => {
-                    if (p.id !== platoId) return p;
-                    const vendidas = p.porcionesTotal - p.porcionesDisp;
-                    const total = Math.max(vendidas, Math.min(200, porciones));
-                    return {
-                      ...p,
-                      porcionesTotal: total,
-                      porcionesDisp: total - vendidas,
-                      agotado: total - vendidas === 0,
-                    };
-                  }),
-                },
-          ),
+          restaurantes: e.restaurantes.map((x) => (x.id === r.id ? { ...x, abierto: !x.abierto } : x)),
         });
-      },
-      marcarAgotado: (restauranteId, platoId, agotado) => {
-        const e = actual();
-        aplicar({
-          ...e,
-          restaurantes: e.restaurantes.map((r) =>
-            r.id !== restauranteId
-              ? r
-              : { ...r, platos: r.platos.map((p) => (p.id === platoId ? { ...p, agotado } : p)) },
-          ),
-        });
+        avisar(r.abierto ? "Pausaste los pedidos" : "Vuelves a recibir pedidos", "info");
       },
     };
   }, [estado, listo, avisos, avisar]);

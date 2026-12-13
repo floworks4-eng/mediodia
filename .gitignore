@@ -16,7 +16,7 @@ coverage/
 *.db-journal
 *.sqlite
 *.sqlite3
-data/
+/data/
 
 # Pruebas E2E
 playwright-report/

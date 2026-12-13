@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, MOVIMIENTO_COMPLETO, SplitText, useGSAP } from "@/lib/gsap";
-import { Isotipo } from "@/components/marca/Isotipo";
+import { Isotipo, SOL_CENTRO } from "@/components/marca/Isotipo";
 import { Logotipo } from "@/components/marca/Logotipo";
 import styles from "./landing.module.css";
 
@@ -26,6 +26,7 @@ export function Cierre() {
         );
         gsap.to("[data-sol-cierre] [data-rayos]", {
           rotation: 180,
+          svgOrigin: SOL_CENTRO,
           ease: "none",
           scrollTrigger: { trigger: raiz.current, start: "top bottom", end: "bottom bottom", scrub: true },
         });
@@ -52,10 +53,10 @@ export function Cierre() {
           Mañana a las 12:30, tu almuerzo ya está listo.
         </h2>
         <div className={styles.ctas}>
-          <Link href="/menus" className="btn btn-primario">
+          <Link href="/app" className="btn btn-primario">
             Reservar mi almuerzo
           </Link>
-          <Link href="/panel" className="btn btn-borde">
+          <Link href="/negocio" className="btn btn-borde">
             Registrar mi restaurante
           </Link>
         </div>
