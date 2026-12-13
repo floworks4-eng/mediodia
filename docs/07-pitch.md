@@ -13,7 +13,7 @@
 | 3 | Por qué existe el sistema | Dos lados del mostrador: problemas del oficinista y del restaurante, conectados al sol. | Las líneas se dibujan hacia el sol del centro y aparecen las soluciones. |
 | 4 | Cómo funciona | Cuatro pasos de las 9:00 a las 12:30. | Pasos en horizontal con un sol que recorre la línea. |
 | 5 | Tres formas de almorzar | Bs 30 suelto, Bs 135 semanal, Bs 510 mensual. | Tarjetas en 3D con conteo. |
-| 6 | Por qué estos precios | Cuánto recibe el restaurante de cada almuerzo con una app (15–30 %) y con mediodía (6–10 %), y las razones de cada precio. | Barras que crecen y montos que cuentan. |
+| 6 | Por qué estos precios | Las cuatro razones: Bs 30 es lo que ya se paga, el pase semanal (−10 %) y el mensual (−15 %), y una comisión de 6 a 10 % porque no hay repartidores. La comparación de comisiones se muestra en la calculadora de la sección 7. | Las cuatro tarjetas entran en 3D, escalonadas. |
 | 7 | Para restaurantes | Qué gana el restaurante y un sistema de gestión gratis (incluido al usar la app): módulos que se abren en la demo, precio de sistemas aparte y calculadora de comisiones con sus propios números. | La tarjeta oscura crece, el panel se llena, los módulos y las comparaciones entran escalonados y las cifras cuentan al mover el control. |
 | 8 | Modelo de negocio | Ingresos desde 2027, equilibrio en 2028, cuándo empieza cada fuente de ingreso. | Barras de ingresos y costos por año; el sol de "punto de equilibrio" cae sobre 2028. |
 | — | Cierre | "Mañana a las 12:30, tu almuerzo ya está listo." | Máscara circular amarilla que sube como un amanecer. |

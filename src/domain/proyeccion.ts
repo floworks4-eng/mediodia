@@ -110,11 +110,6 @@ export function anioDeEquilibrio(anios: AnioProyectado[] = proyectar()): number 
   return anios.find((a) => a.resultadoBs >= 0)?.anio ?? null;
 }
 
-/** Cuánto recibe el restaurante de un almuerzo de Bs 30 según quién lo vende. */
-export function recibeRestaurante(precioBs: number, comision: number): number {
-  return Math.round(precioBs * (1 - comision) * 100) / 100;
-}
-
 /** Días de venta al mes (240 días hábiles al año). */
 export const DIAS_HABILES_MES = DIAS_HABILES_ANIO / 12;
 

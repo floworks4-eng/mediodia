@@ -16,13 +16,7 @@ import {
 } from "@/domain/operaciones";
 import { precioPase, precioPorAlmuerzo, totalPedido } from "@/domain/precios";
 import { pedidoEntrante } from "@/domain/simulacion";
-import {
-  anioDeEquilibrio,
-  COMISION_PROMEDIO,
-  compararComisionMensual,
-  proyectar,
-  recibeRestaurante,
-} from "@/domain/proyeccion";
+import { anioDeEquilibrio, COMISION_PROMEDIO, compararComisionMensual, proyectar } from "@/domain/proyeccion";
 import type { EstadoDemo, LineaCarrito } from "@/domain/tipos";
 import { bs } from "@/lib/formato";
 
@@ -269,10 +263,6 @@ describe("proyección de ingresos (supuestos del pitch)", () => {
     const anios = proyectar();
     expect(anios[0].resultadoBs).toBeLessThan(0);
     expect(anioDeEquilibrio(anios)).toBe(2028);
-  });
-  it("de un almuerzo de Bs 30 el restaurante recibe Bs 27 con mediodía y Bs 21 con una app al 30 %", () => {
-    expect(recibeRestaurante(30, 0.1)).toBe(27);
-    expect(recibeRestaurante(30, 0.3)).toBe(21);
   });
 });
 
