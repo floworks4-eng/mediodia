@@ -3,17 +3,17 @@
 > **Versión visual, con la rama y el mensaje de commit de cada tarea:** [guia-equipo.pdf](guia-equipo.pdf).
 >
 > Leo, Julia y Vale: lean este documento completo y marquen cada casilla al terminar (`[x]`), en su propio commit.
-> Estado al 13-dic-2026: hay una demo solo frontend (sin backend) en `feature/T01-frontend-demo`, sin PR abierto. Todos los commits son de una sola persona.
+> Estado al 13-dic-2026: hay una demo solo frontend (sin backend) en `feature/T01-frontend-demo`, sin PR abierto. La base de datos ya está creada en Supabase. Todos los commits son de una sola persona.
 
 ## Quién hace qué
 
 | Persona | GitHub | Letra en `04-tareas.md` | Responsabilidad |
 |---|---|---|---|
-| Leo | `floworks4-eng` | B | Todo lo técnico: base de datos, backend, programación y release |
+| Leo | `floworks4-eng` | B | El código difícil: base de datos, API, pedidos, pases, pagos y conexión de la app |
 | Julia | `juliapm-prog` | A | Lado restaurante: entrevistas, investigación, especificación, pruebas y pitch |
 | Vale | `valevaldeza1707-del` | C | Lado cliente: entrevistas, investigación, especificación, pruebas y pitch |
 
-> **Importante para la nota:** la rúbrica pide aportes reales y que cada persona pueda explicar cualquier parte del proyecto. Por eso Julia y Vale tienen una tarea pequeña de código, y las tres personas deben entender la demo completa.
+> **Importante para la nota:** la rúbrica pide aportes reales y que cada persona pueda explicar cualquier parte del proyecto. Por eso Julia y Vale tienen tareas de código (J6, V6 y cuatro técnicas cada una), y las tres personas deben entender la demo completa.
 
 ## Orden (no saltar el paso 1)
 
@@ -21,19 +21,77 @@
 2. Recién entonces Julia y Vale crean sus ramas desde `develop`. Así todas las ramas tienen los documentos actuales.
 3. Cada tarea es una rama y un PR. Lo revisa otra persona.
 
-## Leo (técnico)
+## Tareas de código
 
-- [ ] Abrir el PR a `develop` y conseguir una revisión.
-- [ ] Base de datos SQLite: esquema, restricciones y datos de demo (T02, T04).
-- [ ] Servicios base y sesión por rol (T03, T05).
-- [ ] API de catálogo, carta, pedidos y bandeja (T10, T12, T14, T15).
-- [ ] Sin sobreventa, sin doble pedido y vencimiento a los 10 min (T16, T20, T21).
-- [ ] Pases: contratar, elegir, saltar y reprogramar (T30–T33).
-- [ ] Producción, pagos simulados, comisión y mensual (T40–T44, T50).
-- [ ] Permisos por rol y validación de entradas (T52).
-- [ ] Conectar las pantallas a la API (T84).
-- [ ] Panel de demo y prueba E2E (T60, T61).
-- [ ] Release `v1.0.0` (T66).
+Leo toma las difíciles; Julia y Vale, cuatro cada una. Si alguien no sabe cómo hacer la suya, se sienta con Leo, pero escribe en su computadora y el commit sale de su cuenta.
+
+La base de datos (T02) ya está creada en Supabase: ver `supabase/migrations/`.
+
+**Orden:**
+
+1. La base ya está creada. Leo abre el PR de la demo (T01) y una de las dos lo aprueba. Vale: T03.
+2. Con el PR unido. Julia: T04 · Vale: T52 · Leo: T05 y la API.
+3. Con la API lista. Julia: T40 y T42 · Leo: pedidos seguros y pases.
+4. Con la app conectada (T84). Vale: T60 y T61 · Leo: pagos, permisos y T84.
+5. Todo unido y probado. Julia y Leo: T66.
+
+Antes de cada PR: `npm run lint` y `npm test` deben pasar. PR hacia `develop` y revisión de Leo.
+
+### Leo (las difíciles)
+
+- [ ] **T05 · Sesión por rol.** Saber si entra un oficinista o un restaurante. Commit: `feat(sesion): agrega sesión por rol (T05)`
+- [ ] **T10 · T12 · T14 · T15 · API principal.** Catálogo, carta, pedidos y bandeja hablando con la base. Commit: `feat(api): agrega catálogo, carta y pedidos (T10, T12, T14, T15)`
+- [ ] **T16 · T20 · T21 · Pedidos seguros.** Que no se venda dos veces la última porción ni se duplique un pedido. Commit: `feat(pedidos): evita sobreventa y duplicados (T16, T20, T21)`
+- [ ] **T30 a T33 · Pase semanal.** Contratar, elegir plato, saltar un día y respetar la hora límite. Commit: `feat(pases): implementa pase semanal (T30-T33)`
+- [ ] **T41 · T43 · T44 · T50 · Pagos y mensual.** Pagos simulados, precios del restaurante y suscripción mensual. Commit: `feat(pagos): agrega pagos, precios y mensual (T41, T43, T44, T50)`
+- [ ] **T52 · Permisos.** Que nadie vea los pedidos de otra persona o de otro restaurante. Commit: `feat(seguridad): aísla los datos por rol (T52)`
+- [ ] **T84 · Conectar la app.** Que las pantallas usen la base en lugar del navegador. Commit: `feat(frontend): conecta las pantallas a la API (T84)`
+
+### Julia
+
+- [ ] **T04 · Llenar la base de datos.** Meter en la base los restaurantes y platos que ya se ven en la demo.
+  - `npm install @supabase/supabase-js` y `npm install -D tsx`. Copia `.env.example` como `.env.local`; pide a Leo la clave secreta por privado.
+  - Crea `src/db/seed.ts`: lee `src/data/semilla.ts` y guarda con `upsert`.
+  - En `package.json`: `"db:seed": "tsx --env-file=.env.local src/db/seed.ts"`. Córrelo dos veces.
+  - Antes: PR de la demo unido (la base ya está creada). Rama: `feature/T04-datos-demo`. Commit: `feat(datos): carga datos de demostración en la base (T04)`
+- [ ] **T40 · Cocinar hoy.** Calcular cuántas porciones de cada plato debe preparar el restaurante.
+  - La cuenta ya existe: `produccion()` en `src/domain/operaciones.ts`.
+  - Crea la dirección `app/api/produccion/route.ts` que la use con la base.
+  - Agrega una prueba: pedidos + pases = total.
+  - Antes: Leo termina la API (T14, T15). Rama: `feature/T40-produccion`. Commit: `feat(negocio): agrega la producción del día (T40)`
+- [ ] **T42 · Comisión de mediodía.** Guardar cuánto gana la plataforma cuando un pedido se entrega.
+  - La fórmula ya existe: `comision()` en `src/domain/precios.ts`.
+  - Al marcar “entregado”, guarda la comisión en la base.
+  - Prueba: pase semanal de Bs 27 → Bs 2,16.
+  - Antes: Leo termina la API (T15). Rama: `feature/T42-comision`. Commit: `feat(negocio): registra la comisión al entregar (T42)`
+- [ ] **T66 · Publicar la versión 1.0.0.** Sacar la versión final que se presenta. Hazlo sentada con Leo.
+  - Rama `release/v1.0.0` desde `develop`.
+  - Corre `npm test` y `npm run build`; PR hacia `main`.
+  - Después de unir: etiqueta `v1.0.0` y une también a `develop`.
+  - Antes: Todo lo demás unido. Rama: `release/v1.0.0`. Commit: `chore(release): publica v1.0.0 (T66)`
+
+### Vale
+
+- [ ] **T03 · Piezas base.** Dos piezas pequeñas que usa todo el sistema: el reloj y los mensajes de error.
+  - Crea `src/lib/reloj.ts`: da la hora real o una simulada para la demo.
+  - Crea `src/lib/errores.ts`: errores con un mensaje claro.
+  - Prueba en `tests/unit/base.test.ts`. El formato Bs ya existe.
+  - Antes: PR de la demo unido. Rama: `feature/T03-piezas-base`. Commit: `feat(base): agrega reloj y errores del sistema (T03)`
+- [ ] **T52 · Revisar los datos que llegan.** Que el sistema rechace datos mal escritos (por ejemplo, 0 porciones).
+  - Instala `npm install zod`.
+  - Crea `src/lib/validacion.ts`: pedido (1 a 10 porciones, recoger o entrega) y plato (nombre y precio).
+  - Prueba con datos malos: deben fallar.
+  - Antes: T03. Rama: `feature/T52-validacion`. Commit: `feat(seguridad): valida los datos de entrada (T52)`
+- [ ] **T60 · Botón de demo con la base.** Que “Reiniciar” y el cambio de hora funcionen con la base de datos.
+  - El botón ya existe: `src/components/ui/DemoControl.tsx`.
+  - Crea `app/api/demo/route.ts` para reiniciar y cambiar la hora.
+  - Prueba: reiniciar deja los datos como al inicio.
+  - Antes: Leo termina T84. Rama: `feature/T60-panel-demo`. Commit: `feat(demo): reinicia datos y cambia la hora desde la API (T60)`
+- [ ] **T61 · Grabar la prueba completa.** Una prueba que repite sola los clics de la demo. Se graba, casi sin escribir.
+  - `npm install -D @playwright/test` y `npx playwright install chromium`.
+  - Con la app encendida: `npx playwright codegen localhost:3000/app`. Haz el recorrido.
+  - Pega lo grabado en `tests/e2e/demo.spec.ts` y corre `npx playwright test tests/e2e`.
+  - Antes: Leo termina T84. Rama: `feature/T61-prueba-demo`. Commit: `test(e2e): cubre el escenario de la demo (T61)`
 
 ## Julia (restaurante)
 

@@ -35,7 +35,7 @@
 
 | Dato | Cifra | Fuente |
 |---|---|---|
-| Informalidad laboral en Bolivia | 82,2 % (2025) | OIT, citado por [eju.tv](https://eju.tv/?p=5051089). Otras estimaciones: 80,8–90 %. ⚠️ Verificar en ILOSTAT. |
+| Informalidad laboral en Bolivia | 82,2 % (2025) | OIT, citado por [eju.tv](https://eju.tv/?p=5051089). Otras estimaciones: 80,8–90 %. Por revisar: Verificar en ILOSTAT. |
 | Inflación acumulada 2025 | 20,4 % | [CERES Bolivia](https://ceresbolivia.org/wp-content/uploads/2026/05/INFLACION-CANASTA-FAMILIAR-Y-CONFLICTIVIDAD-SOCIAL-EN-BOLIVIA-2026-CERES-PABLO-CUBA.pdf) |
 | Almuerzo popular en La Paz | De Bs 25 a Bs 35 (+40 %), junio 2026 | [Correo del Sur](https://correodelsur.com/economia/20260603/precios-de-alimentos-se-quintuplicaron-en-la-paz.html) |
 | Desperdicio de alimentos de servicios de comida | 28 % del total mundial; 1.050 millones de toneladas en 2022 | [PNUMA, Índice de Desperdicio de Alimentos 2024](https://wedocs.unep.org/bitstream/handle/20.500.11822/45275/Food-Waste-Index-2024-key-messages_SP.pdf) |

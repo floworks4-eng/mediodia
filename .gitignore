@@ -39,14 +39,8 @@ npm-debug.log*
 !.vscode/extensions.json
 *.swp
 
-# Configuración local de herramientas (puede contener rutas/credenciales)
-.claude/
 
 # TypeScript y despliegue
 *.tsbuildinfo
 .vercel
 *.pem
-
-# Archivos locales de herramientas del editor
-AGENTS.md
-CLAUDE.md
