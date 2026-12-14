@@ -1,6 +1,6 @@
 # Mediodía
 
-> **Estado:** en desarrollo (fase de documentación SDD completada hasta *TASKS*; la aplicación aún no está implementada).
+> **Estado:** v0.3 de demostración, **solo frontend** (sin backend). Los datos viven en el navegador y los restaurantes son ficticios; la base de datos ya está creada en Supabase y el backend llega en los siguientes cortes.
 > *Nombre de trabajo; puede cambiar.*
 
 Plataforma web para La Paz, Bolivia, donde **pequeños restaurantes publican su menú del día** y los **oficinistas aseguran su almuerzo** con tres formas de compra: **pedido del día**, **pase semanal** (5 almuerzos, lun–vie) y **suscripción mensual** (4 semanas). El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
@@ -15,17 +15,39 @@ Plataforma web para La Paz, Bolivia, donde **pequeños restaurantes publican su 
 
 ## Tecnologías (ver justificación en `docs/03-plan-tecnico.md`)
 
-Next.js · TypeScript · SQLite (`better-sqlite3`) · Zod · Vitest · Playwright
+Next.js · TypeScript · CSS Modules · GSAP · Vitest — Supabase (Postgres); próximamente Zod y Playwright
 
 ## Instalación y ejecución
 
-> Se completará cuando exista la aplicación (tareas T01, T04 y T63). Objetivo: tres comandos.
+Requisitos: Node.js 20 o superior.
 
 ```bash
 npm install
-npm run db:seed
 npm run dev
 ```
+
+Abre http://localhost:3000. Hay tres zonas:
+
+| Ruta | Para quién | Qué hay |
+|---|---|---|
+| `/` | Todos | Pitch del proyecto: por qué mediodía, datos con fuente, precios e ingresos |
+| `/app` | Oficinista | Restaurantes, carta, carrito, seguimiento del pedido y pase semanal |
+| `/negocio` | Restaurante | Resumen con métricas, pedidos, carta y stock, clientes y pases, finanzas |
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm test` | Pruebas del dominio (Vitest) |
+| `npm run lint` | Revisión de código (ESLint) |
+| `npm run build` | Compilación de producción |
+
+### Cómo recorrer la demo
+
+1. Abre `/app` en una pestaña y `/negocio/pedidos` en otra (se sincronizan).
+2. En `/app`, entra a un restaurante, agrega platos y confirma el pedido: verás el seguimiento con el sol.
+3. En `/negocio/pedidos`, acepta el pedido: la tarjeta pasa a "En cocina", se descuentan las porciones y el sol del cliente avanza.
+4. En `/negocio`, mira cómo cambian las ventas y las métricas. "Simular pedido" agrega pedidos de clientes ficticios.
+5. El botón **Demo** cambia el día, la hora (prueba 10:45 para ver la hora límite del pase), el oficinista y el restaurante. "Reiniciar" vuelve al estado inicial.
 
 ## Documentación del proceso (SDD)
 
@@ -36,7 +58,11 @@ npm run dev
 | SPECIFY — Especificación | [`docs/02-especificacion.md`](docs/02-especificacion.md) |
 | PLAN — Plan técnico | [`docs/03-plan-tecnico.md`](docs/03-plan-tecnico.md) |
 | TASKS — Tareas y responsables | [`docs/04-tareas.md`](docs/04-tareas.md) |
-| VALIDATE — Validación | `docs/05-validacion.md` *(pendiente)* |
+| Branding | [`docs/06-branding.md`](docs/06-branding.md) |
+| Pitch: guion, datos y modelo de ingresos | [`docs/07-pitch.md`](docs/07-pitch.md) |
+| VALIDATE — Validación | [`docs/05-validacion.md`](docs/05-validacion.md) *(por completar)* |
+| Entrevistas | [`docs/entrevistas.md`](docs/entrevistas.md) *(por completar)* |
+| Reparto de lo que falta | [`docs/08-reparto.md`](docs/08-reparto.md) |
 
 ## Flujo de trabajo
 
