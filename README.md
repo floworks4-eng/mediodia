@@ -1,6 +1,6 @@
 # Mediodía
 
-> **Estado:** v0.3 de demostración, **solo frontend** (sin backend). Los datos viven en el navegador y los restaurantes son ficticios; el backend con SQLite llega en los siguientes cortes.
+> **Estado:** v0.3 de demostración, **solo frontend** (sin backend). Los datos viven en el navegador y los restaurantes son ficticios; la base de datos ya está creada en Supabase y el backend llega en los siguientes cortes.
 > *Nombre de trabajo; puede cambiar.*
 
 Plataforma web para La Paz, Bolivia, donde **pequeños restaurantes publican su menú del día** y los **oficinistas aseguran su almuerzo** con tres formas de compra: **pedido del día**, **pase semanal** (5 almuerzos, lun–vie) y **suscripción mensual** (4 semanas). El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
@@ -15,7 +15,7 @@ Plataforma web para La Paz, Bolivia, donde **pequeños restaurantes publican su 
 
 ## Tecnologías (ver justificación en `docs/03-plan-tecnico.md`)
 
-Next.js · TypeScript · CSS Modules · GSAP · Vitest — próximamente SQLite (`better-sqlite3`), Zod y Playwright
+Next.js · TypeScript · CSS Modules · GSAP · Vitest — Supabase (Postgres); próximamente Zod y Playwright
 
 ## Instalación y ejecución
 

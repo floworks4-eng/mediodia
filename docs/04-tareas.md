@@ -2,6 +2,7 @@
 
 > **Estado:** BORRADOR v0.1 — deriva de `02-especificacion.md` y `03-plan-tecnico.md`.
 > **Responsables:** se usan **Integrante A, B y C**. Al arrancar, cada persona reemplaza su letra por su nombre y su usuario de GitHub.
+> **Reparto vigente (13-dic-2026):** quién hace cada tarea pendiente está en [08-reparto.md](08-reparto.md); si difiere de la columna "Resp.", vale el reparto.
 > **Actualizar este archivo cuando cambie el estado de una tarea** (parte del proceso SDD real, no al final).
 
 ---
@@ -49,8 +50,8 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
 | T00 | Crear repositorio en GitHub, invitar a los otros dos como colaboradores, ramas `main`/`develop`, `.gitignore`, plantilla de PR, subir `docs/` | Proceso | GitHub | — | Los tres clonan y ven `develop` con la carpeta `docs/` | A | S | ☐ |
-| T01 | Inicializar proyecto Next.js + TypeScript, ESLint, Prettier, Vitest, scripts del plan, estructura de carpetas | RNF-03, 09 | Proyecto | T00 | `npm install && npm run dev` abre una página; `npm test` ejecuta una prueba de ejemplo | A | M | ◐ en revisión |
-| T02 | Esquema SQLite (`schema.sql`), conexión, migración inicial, restricciones UNIQUE/CHECK del plan | RNF-04, RN7, RN8 | `src/db` | T01 | Script crea todas las tablas; prueba verifica UNIQUE y CHECK | B | M | ☐ |
+| T01 | Inicializar proyecto Next.js + TypeScript, ESLint, Prettier, Vitest, scripts del plan, estructura de carpetas | RNF-03, 09 | Proyecto | T00 | `npm install && npm run dev` abre una página; `npm test` ejecuta una prueba de ejemplo | A | M | en revisión |
+| T02 | Tablas en Supabase (Postgres) con restricciones y seguridad por fila | RNF-04, RN7, RN8 | `supabase/migrations` | T01 | Las 11 tablas existen en el proyecto y todas tienen seguridad activada | B | M | hecho |
 | T03 | Servicios base: `clock` (real + simulado), formato `Bs`, ids, errores de dominio, tipos compartidos | RNF-07, RN2 | `src/lib`, `src/domain` | T01 | Pruebas: formato `Bs 27,50`; reloj simulado devuelve la hora fijada | C | S | ☐ |
 | T04 | Datos de demostración (`db:seed`): 4 restaurantes, 6 oficinistas, 1 admin, menús de la semana | RF-36, P6 | `src/db/seed` | T02 | `npm run db:seed` deja datos visibles; se puede repetir sin errores | B | M | ☐ |
 | T05 | Sesión simple por rol (usuarios de demo), layout base y navegación por rol | RF-37, RNF-06 | `app/`, `src/lib/session` | T03, T04 | Entrar como oficinista o restaurante muestra su menú; ruta ajena responde "no autorizado" | C | M | ☐ |
@@ -72,7 +73,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T20 | **Inventario atómico** (`BEGIN IMMEDIATE`): descontar al aceptar, devolver al cancelar/rechazar/saltar | RF-30, RN1, RNF-05 | `services/inventario` | T14 | Prueba de concurrencia: dos aceptaciones por 1 porción → una sola (CA-04) | B | L | ☐ |
+| T20 | **Inventario atómico** (función de Postgres): descontar al aceptar, devolver al cancelar/rechazar/saltar | RF-30, RN1, RNF-05 | `services/inventario` | T14 | Prueba de concurrencia: dos aceptaciones por 1 porción → una sola (CA-04) | B | L | ☐ |
 | T21 | **Idempotencia** de pedidos y pagos por `idempotency_key` | RF-33, RN8 | `services/pedidos`, `pagos` | T14 | Prueba: doble envío = un pedido (CA-13) | B | S | ☐ |
 | T22 | UI: botón con bloqueo contra doble toque + mensaje "agotado" claro | RF-30, 33 | `app/(cliente)` | T11, T20, T21 | Manual: doble toque no duplica; "agotado" se muestra | C | S | ☐ |
 
@@ -132,12 +133,12 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 
 | ID | Tarea | Req. | Comp. | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T80 | Tokens de marca en CSS global, tipografía Inter, favicon, logo e isotipo como componentes | Marca | `app/globals.css`, `src/components/marca` | T01 | Colores y logo iguales a `docs/06-branding.md` | C | S | ◐ en revisión |
-| T81 | Landing con GSAP: precarga del sol, hero, sección fija del reloj, modelos, pasos horizontales, restaurantes, cierre | Pitch | `src/components/landing` | T80 | Se ve fluida en 360 px y en escritorio; con "reducir movimiento" se ve fija | C | L | ◐ en revisión |
-| T82 | App del oficinista sin backend (v0.3): restaurantes, carta, carrito con hoja inferior, seguimiento con el sol, pedidos y pase; estilo *liquid glass* | RF-01..09 | `app/app`, `src/components/cliente`, `src/store`, `src/domain` | T80 | Pedir 2 platos, confirmar y ver el seguimiento en 360 px; `npm test` pasa | C | L | ◐ en revisión |
-| T85 | Sistema del restaurante (v0.3): resumen con métricas, tablero de pedidos con Flip, carta y stock, clientes y pases, finanzas con CSV | RF-20..25, RF-35 | `app/negocio`, `src/components/negocio`, `src/domain/metricas.ts` | T82 | Aceptar un pedido del cliente y ver cómo cambian las métricas; cierre CSV cuadra con las ventas (prueba) | A | L | ◐ en revisión |
-| T86 | Datos ficticios (8 restaurantes) y pedidos simulados con las reglas del dominio | RF-36 | `src/data/semilla.ts`, `src/domain/simulacion.ts` | T82 | Prueba: la semilla nunca deja porciones negativas | B | M | ◐ en revisión |
-| T87 | Página principal como pitch: por qué mediodía, datos con fuente, por qué de los precios y modelo de ingresos con GSAP | Defensa | `src/components/landing`, `src/data/pitch.ts`, `src/domain/proyeccion.ts`, `docs/07-pitch.md` | T81 | Cada cifra tiene fuente; la proyección tiene pruebas; se recorre en 2 minutos | A (lidera), todos | L | ◐ en revisión |
+| T80 | Tokens de marca en CSS global, tipografía Inter, favicon, logo e isotipo como componentes | Marca | `app/globals.css`, `src/components/marca` | T01 | Colores y logo iguales a `docs/06-branding.md` | C | S | en revisión |
+| T81 | Landing con GSAP: precarga del sol, hero, sección fija del reloj, modelos, pasos horizontales, restaurantes, cierre | Pitch | `src/components/landing` | T80 | Se ve fluida en 360 px y en escritorio; con "reducir movimiento" se ve fija | C | L | en revisión |
+| T82 | App del oficinista sin backend (v0.3): restaurantes, carta, carrito con hoja inferior, seguimiento con el sol, pedidos y pase; estilo *liquid glass* | RF-01..09 | `app/app`, `src/components/cliente`, `src/store`, `src/domain` | T80 | Pedir 2 platos, confirmar y ver el seguimiento en 360 px; `npm test` pasa | C | L | en revisión |
+| T85 | Sistema del restaurante (v0.3): resumen con métricas, tablero de pedidos con Flip, carta y stock, clientes y pases, finanzas con CSV | RF-20..25, RF-35 | `app/negocio`, `src/components/negocio`, `src/domain/metricas.ts` | T82 | Aceptar un pedido del cliente y ver cómo cambian las métricas; cierre CSV cuadra con las ventas (prueba) | A | L | en revisión |
+| T86 | Datos ficticios (8 restaurantes) y pedidos simulados con las reglas del dominio | RF-36 | `src/data/semilla.ts`, `src/domain/simulacion.ts` | T82 | Prueba: la semilla nunca deja porciones negativas | B | M | en revisión |
+| T87 | Página principal como pitch: por qué mediodía, datos con fuente, por qué de los precios y modelo de ingresos con GSAP | Defensa | `src/components/landing`, `src/data/pitch.ts`, `src/domain/proyeccion.ts`, `docs/07-pitch.md` | T81 | Cada cifra tiene fuente; la proyección tiene pruebas; se recorre en 2 minutos | A (lidera), todos | L | en revisión |
 | T83 | Revisión de accesibilidad y rendimiento (contraste, teclado, `prefers-reduced-motion`, peso) | RNF-06 | Todo el frontend | T81, T82 | Lista de verificación en `docs/05-validacion.md` | A | S | ☐ |
 | T84 | Conectar el frontend a la API real cuando exista (reemplazar `src/store` por llamadas a `api/`) | Integración | `src/store` | T14, T31 | Mismas pantallas funcionando con SQLite | B | M | ☐ |
 

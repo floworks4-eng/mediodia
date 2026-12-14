@@ -11,7 +11,7 @@
 |---|---|---|---|
 | Tipo de app | Web responsive (móvil primero) | Se comparte por enlace/QR; una sola app para ambos roles | App nativa (instalación, distribución) |
 | Framework | **Next.js (App Router) + TypeScript** | Frontend y backend en un proyecto; tipado ayuda a las reglas de negocio | Express + React separados (2 proyectos que mantener) |
-| Base de datos | **SQLite** vía `better-sqlite3` | Cero instalación, transacciones reales (atómicas), archivo local persistente | Supabase/Postgres (cuentas, internet, configuración) |
+| Base de datos | **Supabase (Postgres)** | Las tres personas trabajan contra la misma base, hay transacciones reales y seguridad por fila | SQLite (un archivo local en cada computadora, no se comparte) |
 | Acceso a datos | **SQL directo en capa de repositorio** (sin ORM) | Menos magia, el equipo entiende cada consulta; fácil migrar a Postgres | Prisma/Drizzle (más herramientas que aprender) |
 | Validación | **Zod** | Valida entradas en el servidor y comparte tipos | Validación manual |
 | Estilos | **CSS Modules** + variables CSS de la marca (`docs/06-branding.md`) | Sin dependencias extra; cada componente tiene su CSS | Tailwind (otra sintaxis que aprender), librerías pesadas de componentes |
@@ -31,7 +31,7 @@ Para validar la experiencia antes de tener backend, la primera versión corre **
 - La app tiene dos zonas: `/app` (oficinista, estilo *liquid glass*: vidrio translúcido sobre luces cálidas) y `/negocio` (restaurante, herramienta de trabajo con barra lateral). Las métricas del negocio salen de `src/domain/metricas.ts`, calculadas siempre desde los pedidos reales del estado.
 - Dos pestañas abiertas (oficinista y restaurante) se sincronizan con el evento `storage`.
 
-Límite conocido: sin servidor no hay concurrencia real entre dispositivos; la prueba de "la última porción" (CA-04) se cubre a nivel de dominio y se repetirá contra SQLite.
+Límite conocido: sin servidor no hay concurrencia real entre dispositivos; la prueba de "la última porción" (CA-04) se cubre a nivel de dominio y se repetirá contra Postgres.
 
 > **Reloj simulado.** Para poder demostrar HLP, vencimientos y semanas sin esperar, el sistema usa un servicio `clock` que en modo demo permite fijar la fecha/hora (panel admin). Es clave para las pruebas y el Demo Day.
 
@@ -46,9 +46,9 @@ Monolito modular en capas, con dependencias **solo hacia abajo**:
         │  llama a
  Servicios de dominio (reglas de negocio puras: RN0–RN14)
         │  usa
- Repositorios (SQL sobre SQLite, transacciones)
+ Repositorios (Supabase)
         │
-     SQLite (archivo local)
+     Postgres en Supabase
 ```
 
 - **Servicios de dominio:** sin dependencia de Next ni de la base; reciben datos y el `clock`. Aquí viven las reglas (cupo, sobreventa, precios, estados). Son lo más probado.
@@ -82,7 +82,9 @@ prografinal/
 ├─ .gitignore · package.json · tsconfig.json
 ```
 
-## 4. Modelo de datos (SQLite)
+## 4. Modelo de datos (Postgres)
+
+La estructura vigente está en `supabase/migrations/`. Todas las tablas tienen seguridad por fila: solo la carta (restaurantes y platos) se puede leer sin la clave secreta del servidor.
 
 ```
 usuario(id, nombre, rol[oficinista|restaurante|admin], restaurante_id?, ...)
@@ -124,18 +126,16 @@ config_demo(id, fecha_simulada?)   # reloj
 
 ### 5.1 Algoritmo anti-sobreventa (RN1, RNF-05)
 
-Una sola transacción SQLite (`BEGIN IMMEDIATE`) por operación crítica:
+Una función de Postgres por operación crítica (una sola transacción):
 
-```
-BEGIN IMMEDIATE
-  UPDATE plato SET porciones_disp = porciones_disp - :n
-   WHERE id = :plato AND porciones_disp >= :n AND agotado = 0
-  si filas_afectadas = 0 → ROLLBACK, error "agotado"
-  UPDATE pedido SET estado = 'confirmado' WHERE id = :pedido AND estado = 'pendiente'
-COMMIT
+```sql
+update plato set porciones_disp = porciones_disp - :n
+ where id = :plato and porciones_disp >= :n and not agotado;
+-- si no cambió ninguna fila: cancelar todo y responder "agotado"
+update pedido set estado = 'confirmado' where id = :pedido and estado = 'pendiente';
 ```
 
-SQLite serializa escrituras, por lo que dos aceptaciones simultáneas no pueden descontar la misma última porción. Se prueba con dos llamadas concurrentes (CA-04).
+La condición del `update` bloquea la fila, así que dos aceptaciones simultáneas no pueden descontar la misma última porción. Se prueba con dos llamadas concurrentes (CA-04).
 
 ### 5.2 Cupos de pases (RN10)
 
@@ -164,7 +164,7 @@ Estilo: limpio, botones grandes, colores de estado (pendiente/confirmado/listo/e
 
 ## 7. Dependencias y herramientas
 
-- Node.js ≥ 20, npm. `next`, `react`, `typescript`, `gsap`, `@gsap/react`; con el backend: `better-sqlite3`, `zod`.
+- Node.js ≥ 20, npm. `next`, `react`, `typescript`, `gsap`, `@gsap/react`; con el backend: `@supabase/supabase-js`, `zod`.
 - Desarrollo: `vitest`, `@playwright/test`, `eslint`, `prettier`.
 - Sin servicios externos. Una variable de entorno opcional: `DATABASE_FILE`.
 - Scripts previstos: `npm run dev` · `npm run build` · `npm test` · `npm run test:e2e` · `npm run db:seed`.
@@ -190,7 +190,7 @@ Se construye por **cortes verticales** (cada uno deja algo funcionando y demostr
 | Nivel | Qué se prueba | Herramienta | Criterios |
 |---|---|---|---|
 | Unitarias (dominio) | Cálculo de total/descuentos, cupos, transiciones de estado, plato por defecto, vencimientos, comisión | Vitest + reloj simulado | CA-02, 05, 06, 08, 09, 15, 16 |
-| Servicio + BD en memoria | Atomicidad, idempotencia, UNIQUE de RN7, caducidad/reprogramación | Vitest + SQLite `:memory:` | CA-04, 07, 10, 12, 13, 14 |
+| Servicio + BD en memoria | Atomicidad, idempotencia, UNIQUE de RN7, caducidad/reprogramación | Vitest + proyecto de Supabase de pruebas | CA-04, 07, 10, 12, 13, 14 |
 | API | Validación de entradas, permisos por rol, aislamiento | Vitest + pruebas de rutas | CA-17 |
 | E2E | Escenario de demo completo | Playwright (móvil 360 px) | CA-01..04, 06, 10, 11, 19 |
 | Manual | Usabilidad con 1–2 usuarios reales, instalación en limpio | Lista de verificación | CA-18, 19 |
@@ -203,7 +203,7 @@ Cada corrida deja evidencia (salida de consola y capturas) en `docs/05-validacio
 |---|---|
 | Complejidad de pases/créditos/semanas | Implementar `pases` después del pedido suelto; reglas puras con muchas pruebas |
 | Fechas y huso horario (UTC−4) | Todo pasa por `clock`; guardar fechas como `YYYY-MM-DD` y horas locales de La Paz |
-| `better-sqlite3` requiere compilar en algunos equipos | Documentar Node LTS; alternativa `node:sqlite` si falla |
+| La clave secreta de Supabase no puede subirse a GitHub | Va solo en `.env.local`; se comparte por privado |
 | Demo en vivo falla por estado sucio | `db:seed` y botón de reinicio; ensayo del guion |
 | Tres personas editando los mismos archivos | Dividir por módulo (ver tareas), contratos de tipos acordados en el corte 0 |
 
@@ -214,7 +214,7 @@ Cada corrida deja evidencia (salida de consola y capturas) en `docs/05-validacio
 | T1 | ¿Tailwind o CSS Modules? | CSS Modules (menos configuración) |
 | T2 | ¿Playwright en el MVP o solo pruebas de servicio? | 1 flujo E2E del demo; el resto en Vitest |
 | T3 | ¿Polling de 5 s o actualización manual? | Polling de 5 s |
-| T4 | ¿`better-sqlite3` o `node:sqlite` nativo? | `better-sqlite3` |
+| T4 | ¿SQLite local o Supabase? | Supabase (13-dic-2026) |
 
 ## 12. Aprobación
 
