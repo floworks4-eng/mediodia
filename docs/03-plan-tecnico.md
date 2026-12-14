@@ -221,7 +221,7 @@ Cada corrida deja evidencia (salida de consola y capturas) en `docs/05-validacio
 | Integrante | Revisó y comprende | Fecha |
 |---|---|---|
 | Integrante 1 | ☐ | |
-| Integrante 2 | ☐ | |
+| Vale | ☑ | 14/12/2026 |
 | Integrante 3 | ☐ | |
 
 > Al aprobar: se escribe `04-tareas.md` (tareas pequeñas con responsable, dependencias y criterio de terminado) y se configura el repositorio GitFlow.
