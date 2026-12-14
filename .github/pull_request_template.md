@@ -18,7 +18,7 @@
 - [ ] `npm run lint`, `npm test` y `npm run build` pasan
 - [ ] Actualicé el estado en `docs/04-tareas.md`
 - [ ] Si cambió el alcance, actualicé la especificación o el plan
-- [ ] Entiendo y puedo explicar este código (incluso si lo generó una IA)
+- [ ] Entiendo y puedo explicar este código
 
 ## Revisión cruzada
 Revisor asignado: @<!-- usuario -->

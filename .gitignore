@@ -16,7 +16,7 @@ coverage/
 *.db-journal
 *.sqlite
 *.sqlite3
-data/
+/data/
 
 # Pruebas E2E
 playwright-report/
@@ -39,5 +39,8 @@ npm-debug.log*
 !.vscode/extensions.json
 *.swp
 
-# Configuración local de herramientas de IA (puede contener rutas/credenciales)
-.claude/settings.local.json
+
+# TypeScript y despliegue
+*.tsbuildinfo
+.vercel
+*.pem
