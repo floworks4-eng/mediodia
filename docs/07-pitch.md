@@ -88,3 +88,27 @@ Constantes: almuerzo promedio Bs 30; 240 días hábiles; mezcla 50 % suelto, 35 
 Todas las animaciones son SVG y código (GSAP): no hay fotos ni imágenes generadas, así que no hay derechos de imagen que cuidar. Si el equipo quiere sumar fotos reales para el pitch, lo ideal son fotos propias de un restaurante del piloto.
 
 > **Pendiente de validar en entrevistas:** con qué gestiona hoy un restaurante (no afirmamos que "casi ninguno" tenga sistema: no encontramos un dato que lo pruebe).
+
+## 6. Parte de Julia (secciones 06, 07 y 08)
+
+**Qué voy a decir:**
+
+- (escribir)
+
+**Preguntas posibles y respuestas:**
+
+- (escribir)
+
+## 7. Parte de Vale (apertura y secciones 01 a 05)
+
+**Qué voy a decir:**
+
+- (escribir)
+
+**Guion de la demo en vivo:**
+
+- (escribir)
+
+**Preguntas posibles y respuestas:**
+
+- (escribir)
