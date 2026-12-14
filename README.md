@@ -11,7 +11,7 @@ Plataforma web para La Paz, Bolivia, donde **pequeños restaurantes publican su 
 |---|---|---|
 | _Integrante A_ | _@usuario_ | Lado restaurante |
 | _Integrante B_ | _@usuario_ | Núcleo transaccional |
-| _Integrante C_ | _@usuario_ | Lado cliente |
+| Vale | @valevaldeza1707-del | Lado cliente |
 
 ## Tecnologías (ver justificación en `docs/03-plan-tecnico.md`)
 
