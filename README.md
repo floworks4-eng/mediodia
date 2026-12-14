@@ -60,7 +60,9 @@ Abre http://localhost:3000. Hay tres zonas:
 | TASKS — Tareas y responsables | [`docs/04-tareas.md`](docs/04-tareas.md) |
 | Branding | [`docs/06-branding.md`](docs/06-branding.md) |
 | Pitch: guion, datos y modelo de ingresos | [`docs/07-pitch.md`](docs/07-pitch.md) |
-| VALIDATE — Validación | `docs/05-validacion.md` *(pendiente)* |
+| VALIDATE — Validación | [`docs/05-validacion.md`](docs/05-validacion.md) *(por completar)* |
+| Entrevistas | [`docs/entrevistas.md`](docs/entrevistas.md) *(por completar)* |
+| Reparto de lo que falta | [`docs/08-reparto.md`](docs/08-reparto.md) |
 
 ## Flujo de trabajo
 
