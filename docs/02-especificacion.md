@@ -215,7 +215,7 @@ Formato *Dado / Cuando / Entonces*. Cada criterio será una prueba (automática 
 | Integrante | Revisó | Fecha | Comentarios |
 |---|---|---|---|
 | Integrante 1 | ☐ | | |
-| Integrante 2 | ☐ | | |
+| Vale | ☑ | 14/12/2026 | |
 | Integrante 3 | ☐ | | |
 
 > Al aprobar: se cierran los pendientes P1–P7 (o se dejan con el valor por defecto) y se pasa a `03-plan-tecnico.md`.
