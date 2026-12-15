@@ -19,7 +19,7 @@ import { useDemo } from "@/store/demo";
 import styles from "./cliente.module.css";
 
 export function MiPase() {
-  const { estado, usuario, elegir, saltar, fallarPago } = useDemo();
+  const { estado, usuario, elegir, saltar, reprogramar, fallarPago } = useDemo();
   const raiz = useRef<HTMLDivElement>(null);
   const pases = estado.pases.filter((p) => p.usuarioId === usuario.id);
 
@@ -71,7 +71,7 @@ export function MiPase() {
       {pases.map((pase) => {
         const r = buscarRestaurante(estado, pase.restauranteId)!;
         const defecto = buscarPlato(r, r.platoDefectoId)!;
-        const usados = pase.creditos.filter((c) => c.estado !== "saltado").length;
+        const usados = pase.creditos.filter((c) => c.estado !== "saltado" || c.movidoA !== undefined).length;
         const suspendido = pase.estado === "suspendido";
         const pagos = estado.pagos.filter((p) => p.paseId === pase.id);
         const pagados = pagos.filter((p) => p.estado === "pagado").length;
@@ -119,7 +119,13 @@ export function MiPase() {
                   c.estado !== "saltado" &&
                   c.estado !== "consumido" &&
                   antesDeHlp(estado, r, dia);
-                const puedeSaltar = antesDeHlp(estado, { ...r, hlp: r.hls ?? HORA_PARA_SALTAR }, dia);
+                const recibidos = pase.creditos.filter((x) => x.movidoA === dia).length;
+                const destinos = pase.creditos.filter(
+                  (x) =>
+                    x.estado !== "saltado" && x.estado !== "consumido" && antesDeHlp(estado, r, x.dia as Dia),
+                );
+                const puedeSaltar =
+                  !recibidos && antesDeHlp(estado, { ...r, hlp: r.hls ?? HORA_PARA_SALTAR }, dia);
                 const plato = c.platoId ? buscarPlato(r, c.platoId) : defecto;
                 const hoy = dia === estado.reloj.dia;
                 return (
@@ -133,13 +139,43 @@ export function MiPase() {
                       {hoy && <span className={styles.hoy}>Hoy</span>}
                     </header>
                     {c.estado === "saltado" ? (
-                      <p className={styles.diaPlato}>Sin almuerzo</p>
+                      <>
+                        <p className={styles.diaPlato}>Sin almuerzo</p>
+                        {c.movidoA !== undefined ? (
+                          <small className={styles.meta}>Pasó al {DIAS[c.movidoA]}</small>
+                        ) : (
+                          !suspendido &&
+                          dia >= estado.reloj.dia &&
+                          destinos.length > 0 && (
+                            <div className={styles.diaAcciones}>
+                              <label className="sr-only" htmlFor={`${pase.id}-${dia}-mover`}>
+                                Reprogramar el almuerzo del {DIAS[dia]}
+                              </label>
+                              <select
+                                id={`${pase.id}-${dia}-mover`}
+                                value=""
+                                onChange={(e) =>
+                                  e.target.value && reprogramar(pase.id, dia, Number(e.target.value) as Dia)
+                                }
+                              >
+                                <option value="">Reprogramar a…</option>
+                                {destinos.map((x) => (
+                                  <option key={x.dia} value={x.dia}>
+                                    {DIAS[x.dia]}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          )
+                        )}
+                      </>
                     ) : (
                       <>
                         {plato && <IlustracionPlato colores={plato.colores} semilla={plato.id} tamano={64} />}
                         <p className={styles.diaPlato}>{plato?.nombre}</p>
                         <small className={styles.meta}>
                           {c.platoId ? "Elegido por ti" : "Plato por defecto"}
+                          {recibidos > 0 && ` · +${recibidos} reprogramado`}
                         </small>
                       </>
                     )}

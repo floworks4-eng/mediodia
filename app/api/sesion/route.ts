@@ -1,12 +1,14 @@
 import { leer } from "@/server/datos";
 import { fallo, sinBase } from "@/server/respuestas";
-import { abrirSesion, esRol } from "@/server/sesion";
+import { abrirSesion } from "@/server/sesion";
 import { configurada, rpc } from "@/server/supabase";
+import { validarSesion } from "@/server/validacion";
 
 export async function POST(req: Request) {
   if (!configurada) return sinBase();
-  const { rol, id } = await req.json().catch(() => ({}));
-  if (!esRol(rol)) return fallo(400, "Rol inválido");
+  const cuerpo = validarSesion(await req.json().catch(() => null));
+  if (!cuerpo) return fallo(400, "Petición inválida");
+  const { rol, id } = cuerpo;
   const actual = await leer(rpc);
   if (!actual) return sinBase();
   const lista = rol === "oficinista" ? actual.estado.usuarios : actual.estado.restaurantes;

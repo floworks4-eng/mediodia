@@ -34,7 +34,9 @@ Es una solución pensada para el tamaño de la demo: lee y escribe todo el estad
 ## Decisiones y límites conocidos
 
 - El pedido suelto no tiene hora límite (se pide a la hora del almuerzo); la hora límite rige para elegir y saltar en los pases.
-- Saltar un día funciona; **reprogramarlo no**, porque el pase ya cubre de lunes a viernes.
+- Un día saltado se puede **reprogramar** a otro día de la semana con cupo (ese día lleva dos almuerzos), siempre que el día saltado no haya pasado.
+- La comisión se registra al entregar: el pedido suelto al pasar a «entregado» y el pase con «Entregar hoy».
+- Zod comprueba la forma de lo que llega a `/api/acciones` y `/api/sesion`; las reglas de negocio se comprueban después.
 - La demo tiene una sola semana: no hay feriados ni contratación para la semana siguiente, y la mensual muestra la primera semana de cuatro.
 - El cobro de un pedido se registra cuando el restaurante lo acepta.
 
