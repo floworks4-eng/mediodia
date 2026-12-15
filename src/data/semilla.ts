@@ -105,7 +105,7 @@ const RESTAURANTES: Restaurante[] = [
     [
       [
         "Silpancho completo",
-        "Sopa de maní, silpancho con arroz, papa, huevo y ensalada.",
+        "Entrada de sopa de maní y silpancho con arroz, papa, huevo y ensalada.",
         "Almuerzos completos",
         32,
         40,
@@ -122,7 +122,7 @@ const RESTAURANTES: Restaurante[] = [
       ],
       [
         "Pollo al horno",
-        "Sopa de verduras, pollo al horno con arroz y ensalada.",
+        "Incluye sopa de verduras y pollo al horno acompañado de arroz y ensalada.",
         "Almuerzos completos",
         30,
         28,
