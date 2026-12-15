@@ -86,9 +86,9 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T30 | Reglas puras de **pase semanal**: fechas lun–vie, feriados, precio pactado, descuento (RN0, 6, 13, 14) | RF-05, RN0, 6, 13, 14 | `src/domain/pases` | T03 | Pruebas: CA-06 (Bs 135, 5 créditos) | B | M | ◐ sin feriados |
 | T31 | **Contratar pase** (transacción): validar RN7, RN10 (cupo), crear créditos, reservar porciones, registrar pago simulado | RF-05, RN7, 9, 10 | `services/pases`, `api` | T30, T20 | Pruebas: CA-06, CA-07, CA-12 | B | L | ☑ |
 | T32 | **Calendario** del cliente: elegir plato, **plato por defecto** a la HLP, estados de crédito | RF-07, 08, 32, RN3 | `services/calendario` | T31 | Pruebas: CA-08, CA-09 | B | M | ☑ |
-| T33 | **Saltar y reprogramar** (HLS, cupo, caducidad semanal) | RF-09, RN4 | `services/calendario` | T32 | Pruebas: CA-10 y caducidad (P2) | B | M | ◐ sin reprogramar |
+| T33 | **Saltar y reprogramar** (HLS, cupo, caducidad semanal) | RF-09, RN4 | `services/calendario` | T32 | Pruebas: CA-10 y caducidad (P2) | B | M | ☑ |
 | T34 | UI **contratar pase** (detalle del restaurante) | RF-05 | `app/(cliente)/restaurante/[id]` | T31, T11 | Manual: pasa de detalle → pase contratado → calendario | C | M | ☑ |
-| T35 | UI **Mis almuerzos**: calendario lun–vie, elegir/saltar/reprogramar, pedidos y estados | RF-07..10 | `app/(cliente)/mis-almuerzos` | T32, T33, T17 | Manual: CA-09, CA-10 visibles en pantalla | C | L | ☐ |
+| T35 | UI **Mis almuerzos**: calendario lun–vie, elegir/saltar/reprogramar, pedidos y estados | RF-07..10 | `app/(cliente)/mis-almuerzos` | T32, T33, T17 | Manual: CA-09, CA-10 visibles en pantalla | C | L | ☑ |
 
 ### Bloque 4 — Producción, pagos y comisión (Corte 4)
 
@@ -96,7 +96,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 |---|---|---|---|---|---|---|---|---|
 | T40 | **Vista de producción**: servicio + pantalla (sueltos confirmados + créditos por plato) | RF-25 | `services/produccion`, `app/(restaurante)/panel/produccion` | T15, T32 | Prueba: 6 + 12 = 18 desglosado (CA-11) | A | M | ☑ |
 | T41 | **Pagos simulados** (QR/transferencia/efectivo), estados y registro; fallo suspende la semana siguiente | RF-34, RN9 | `services/pagos` | T31 | Prueba: CA-14 | B | M | ☑ |
-| T42 | **Comisión** al entregar: cálculo por tipo de compra y registro | RF-35, RN12 | `services/comisiones` | T15, T31 | Prueba: Bs 27 × 8 % = Bs 2,16 (CA-16) | A | S | 🔄 |
+| T42 | **Comisión** al entregar: cálculo por tipo de compra y registro | RF-35, RN12 | `services/comisiones` | T15, T31 | Prueba: Bs 27 × 8 % = Bs 2,16 (CA-16) | A | S | ☑ |
 | T43 | Panel del restaurante: **pases activos e ingreso comprometido** y resumen de comisión | RF-27 (D), 35 | `app/(restaurante)/panel/pases` | T40, T42 | Manual: coincide con los datos de demo | A | M | ☑ |
 | T44 | **Precios del restaurante** (pase/mensual, descuentos) con efecto solo en contrataciones futuras | RF-26, RN0 | `services/menu`, UI panel | T31 | Prueba: cambio de precio no altera un pase vigente | A | M | ☑ |
 
@@ -105,7 +105,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
 | T50 | **Suscripción mensual** (4 semanas), pago único o en 4 cuotas semanales, precio pactado y revisión al renovar | RF-06, RN0, 9 | `services/pases` | T31, T41, T44 | Pruebas: CA-15, cuota fallida suspende la semana siguiente | B | L | ☑ |
-| T51 | UI **contratar mensual** y ver renovación/precio | RF-06 | `app/(cliente)` | T50, T34 | Manual: se muestra precio pactado y nuevo precio al renovar | C | M | ☐ |
+| T51 | UI **contratar mensual** y ver renovación/precio | RF-06 | `app/(cliente)` | T50, T34 | Manual: se muestra precio pactado y nuevo precio al renovar | C | M | ☑ |
 | T52 | **Aislamiento y permisos** por rol en API y páginas; validación Zod de todas las entradas | RNF-06 | `api`, `lib/session` | T05, T15, T31 | Pruebas: CA-17 (nadie ve datos ajenos) | A | M | ☑ |
 | T53 | Historial de pedidos y gasto acumulado del cliente *(deseable)* | RF-11 | `app/(cliente)` | T35 | Manual | C | S | ☐ |
 

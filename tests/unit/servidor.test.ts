@@ -49,6 +49,19 @@ describe("base de datos", () => {
     expect(r.platos.at(-1)).toMatchObject({ nombre: "Charquekan", porcionesDisp: 8 });
   });
 
+  it("guarda la reprogramación y la comisión de las entregas", async () => {
+    const { rpc } = await basePrueba();
+    const hacer = (actor: Actor, accion: Accion) => cambiar(rpc, (e) => ejecutar(e, actor, accion));
+    await hacer(ana, { tipo: "contratar", restauranteId: "casa-illimani", pase: "semanal", cuotas: 1 });
+    const paseId = (await leer(rpc))!.estado.pases[0].id;
+    await hacer(ana, { tipo: "saltar", paseId, dia: 2 });
+    await hacer(ana, { tipo: "reprogramar", paseId, dia: 2, destino: 3 });
+    await hacer(casa, { tipo: "entregarPase", paseId });
+    const { estado } = (await leer(rpc))!;
+    expect(estado.pases[0].creditos[2]).toMatchObject({ estado: "saltado", movidoA: 3 });
+    expect(estado.comisiones).toMatchObject([{ paseId, tasa: 0.08 }]);
+  });
+
   it("no guarda sobre datos que cambiaron mientras tanto", async () => {
     const { rpc } = await basePrueba();
     const viejo = (await leer(rpc))!;

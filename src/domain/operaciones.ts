@@ -2,7 +2,7 @@
 // estado actual y devuelve uno nuevo (o un error con un mensaje claro).
 
 import { descontarPorciones } from "./inventario";
-import { ALMUERZOS, DESCUENTO, precioPase, totalPedido } from "./precios";
+import { ALMUERZOS, DESCUENTO, precioPase, totalPedido, COMISION, comision } from "./precios";
 import { DIAS } from "./tipos";
 import type {
   Credito,
@@ -20,6 +20,7 @@ import type {
   Restaurante,
   Resultado,
   TipoPase,
+  Comision,
 } from "./tipos";
 
 const error = (mensaje: string): { ok: false; error: string } => ({ ok: false, error: mensaje });
@@ -217,10 +218,17 @@ export function avanzarPedido(estado: EstadoDemo, pedidoId: string): EstadoDemo 
   const avanzado = reemplazarPedido(estado, { ...pedido, estado: siguiente });
   if (siguiente !== "entregado") return avanzado;
   // El efectivo se cobra al entregar.
-  return {
+  const cobrado: EstadoDemo = {
     ...avanzado,
     pagos: avanzado.pagos.map((x) => (x.pedidoId === pedido.id ? { ...x, estado: "pagado" } : x)),
   };
+  const datos = {
+    id: `com-${pedido.id}`,
+    pedidoId: pedido.id,
+    dia: estado.reloj.dia,
+    baseBs: pedido.totalBs,
+  };
+  return registrarComision(cobrado, datos, "suelto");
 }
 
 // ---------- Carta del restaurante ----------
@@ -290,12 +298,16 @@ export function paseActivo(estado: EstadoDemo, usuarioId: string, restauranteId:
 }
 
 export function pasesDelDia(estado: EstadoDemo, restauranteId: string, dia: Dia): number {
-  return estado.pases.filter(
-    (p) =>
-      activo(p) &&
-      p.restauranteId === restauranteId &&
-      p.creditos.some((c) => c.dia === dia && c.estado !== "saltado"),
-  ).length;
+  return estado.pases
+    .filter((p) => activo(p) && p.restauranteId === restauranteId)
+    .reduce((s, p) => s + almuerzosDelDia(p, dia), 0);
+}
+
+/** Almuerzos de un pase en un día: el propio más los reprogramados hacia ese día. */
+export function almuerzosDelDia(p: Pase, dia: Dia): number {
+  const credito = p.creditos.find((c) => c.dia === dia);
+  if (!credito || credito.estado === "saltado") return 0;
+  return 1 + p.creditos.filter((c) => c.movidoA === dia).length;
 }
 
 export interface NuevoPase {
@@ -446,6 +458,10 @@ export const HORA_PARA_SALTAR = "09:00";
 
 /** Saltar un día: el crédito caduca (decisión P2 de la especificación). */
 export function saltarDia(estado: EstadoDemo, paseId: string, dia: Dia): Resultado<EstadoDemo> {
+  const pase = estado.pases.find((p) => p.id === paseId);
+  if (pase?.creditos.some((c) => c.movidoA === dia)) {
+    return error("Ese día tiene un almuerzo reprogramado y no se puede saltar");
+  }
   return actualizarCredito(
     estado,
     paseId,
@@ -453,6 +469,67 @@ export function saltarDia(estado: EstadoDemo, paseId: string, dia: Dia): Resulta
     (c) => ({ ...c, estado: "saltado" }),
     (r) => r.hls ?? HORA_PARA_SALTAR,
   );
+}
+
+/** Pasa el almuerzo de un día saltado a otro día de la misma semana con cupo (RN4). */
+export function reprogramarDia(
+  estado: EstadoDemo,
+  paseId: string,
+  dia: Dia,
+  destino: Dia,
+): Resultado<EstadoDemo> {
+  const pase = estado.pases.find((p) => p.id === paseId);
+  if (!pase) return error("Pase no encontrado");
+  if (!activo(pase)) return error("Tu pase está suspendido por un pago fallido");
+  const r = buscarRestaurante(estado, pase.restauranteId)!;
+  const origen = pase.creditos.find((c) => c.dia === dia);
+  if (!origen || origen.estado !== "saltado" || origen.movidoA !== undefined || dia < estado.reloj.dia) {
+    return error("Ese día no se puede reprogramar");
+  }
+  const llegada = pase.creditos.find((c) => c.dia === destino);
+  if (!llegada || llegada.estado === "saltado" || llegada.estado === "consumido") {
+    return error("Elige un día con almuerzo reservado");
+  }
+  if (!antesDeHlp(estado, r, destino)) return error(`Pasó la hora límite (${r.hlp})`);
+  if (pasesDelDia(estado, r.id, destino) >= r.cupoPasesDia) {
+    return error(`No hay cupo el ${DIAS[destino].toLowerCase()}`);
+  }
+  const creditos = pase.creditos.map((c) => (c.dia === dia ? { ...c, movidoA: destino } : c));
+  return {
+    ok: true,
+    valor: { ...estado, pases: estado.pases.map((p) => (p.id === paseId ? { ...p, creditos } : p)) },
+  };
+}
+
+/** El restaurante entrega los almuerzos del día de un pase y se registra la comisión (CA-16). */
+export function entregarPase(estado: EstadoDemo, paseId: string): Resultado<EstadoDemo> {
+  const pase = estado.pases.find((p) => p.id === paseId);
+  if (!pase || !activo(pase)) return error("Ese pase no está activo");
+  const dia = estado.reloj.dia;
+  const credito = pase.creditos.find((c) => c.dia === dia);
+  if (!credito || credito.estado === "saltado") return error("Ese pase no tiene almuerzo hoy");
+  if (credito.estado === "consumido") return error("Ese almuerzo ya se entregó");
+  const creditos = pase.creditos.map((c) => (c.dia === dia ? { ...c, estado: "consumido" as const } : c));
+  const baseBs = Math.round((pase.precioPactadoBs / pase.almuerzos) * almuerzosDelDia(pase, dia) * 100) / 100;
+  const conEntrega = {
+    ...estado,
+    pases: estado.pases.map((p) => (p.id === paseId ? { ...p, creditos } : p)),
+  };
+  return {
+    ok: true,
+    valor: registrarComision(conEntrega, { id: `com-${paseId}-${dia}`, paseId, dia, baseBs }, pase.tipo),
+  };
+}
+
+/** Una sola comisión por entrega. */
+function registrarComision(
+  estado: EstadoDemo,
+  datos: Pick<Comision, "id" | "pedidoId" | "paseId" | "dia" | "baseBs">,
+  modelo: keyof typeof COMISION,
+): EstadoDemo {
+  if (estado.comisiones.some((c) => c.id === datos.id)) return estado;
+  const nueva = { ...datos, tasa: COMISION[modelo], montoBs: comision(datos.baseBs, modelo) };
+  return { ...estado, comisiones: [...estado.comisiones, nueva] };
 }
 
 // ---------- Producción ----------
@@ -478,10 +555,10 @@ export function produccion(estado: EstadoDemo, restauranteId: string, dia: Dia):
       .reduce((s, i) => s + i.cantidad, 0);
     const pases = estado.pases
       .filter((p) => activo(p) && p.restauranteId === r.id)
-      .flatMap((p) => p.creditos)
-      .filter(
-        (c) => c.dia === dia && c.estado !== "saltado" && (c.platoId ?? r.platoDefectoId) === plato.id,
-      ).length;
+      .reduce((s, p) => {
+        const c = p.creditos.find((x) => x.dia === dia);
+        return (c?.platoId ?? r.platoDefectoId) === plato.id ? s + almuerzosDelDia(p, dia) : s;
+      }, 0);
     return { plato, sueltos, pases, total: sueltos + pases };
   });
 }

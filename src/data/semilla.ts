@@ -5,7 +5,7 @@ import { pedidoEntrante } from "@/domain/simulacion";
 import type { Categoria, EstadoDemo, Plato, Restaurante, Seccion, VentaDia } from "@/domain/tipos";
 import { generador, hash } from "@/lib/aleatorio";
 
-export const VERSION_DATOS = 4;
+export const VERSION_DATOS = 5;
 
 // Paleta de ingredientes para las ilustraciones de platos.
 const C = {
@@ -516,6 +516,7 @@ export function semilla(): EstadoDemo {
     pedidos: [],
     pases: [],
     pagos: [],
+    comisiones: [],
     carrito: null,
     secuencia: 11,
   };

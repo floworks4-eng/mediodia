@@ -18,6 +18,12 @@ export function Finanzas() {
   const r = buscarRestaurante(estado, estado.restauranteActivoId)!;
   const m = metricas(estado, r.id)!;
   const raiz = useRef<HTMLDivElement>(null);
+  const entregadas = estado.comisiones.filter((c) =>
+    c.paseId
+      ? estado.pases.some((p) => p.id === c.paseId && p.restauranteId === r.id)
+      : estado.pedidos.some((p) => p.id === c.pedidoId && p.restauranteId === r.id),
+  );
+  const registrada = entregadas.reduce((s, c) => s + c.montoBs, 0);
   const semana = m.semana.reduce((s, d) => s + d.ventasBs, 0);
 
   useGSAP(
@@ -63,7 +69,8 @@ export function Finanzas() {
           </dd>
         </dl>
         <p className={styles.nota}>
-          Pagos simulados. Con pases la comisión baja al 8 % (semanal) y 6 % (mensual), porque la demanda está
+          Comisión ya registrada por entregas: <strong className="num">{bs(registrada)}</strong>. Pagos
+          simulados. Con pases la comisión baja al 8 % (semanal) y 6 % (mensual), porque la demanda está
           asegurada.
         </p>
       </section>

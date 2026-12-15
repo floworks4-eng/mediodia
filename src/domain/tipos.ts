@@ -113,6 +113,8 @@ export interface Credito {
   dia: Dia;
   platoId: string | null; // null = plato por defecto
   estado: EstadoCredito;
+  /** Día saltado que se reprogramó: a qué día pasó su almuerzo (RN4). */
+  movidoA?: Dia;
 }
 
 export interface Pase {
@@ -164,7 +166,19 @@ export interface Carrito {
   lineas: LineaCarrito[];
 }
 
+/** Comisión de plataforma registrada por almuerzos entregados (RN12). */
+export interface Comision {
+  id: string;
+  pedidoId?: string;
+  paseId?: string;
+  dia: Dia;
+  baseBs: number;
+  tasa: number;
+  montoBs: number;
+}
+
 export interface EstadoDemo {
+  comisiones: Comision[];
   version: number;
   reloj: Reloj;
   /** Oficinista que usa la app de clientes. */

@@ -1,6 +1,6 @@
 # 05 · Validación (VALIDATE)
 
-> Resultado: **Pasa**, **Falla** o **No implementado**. Desde el 15-dic-2026 la app guarda en Postgres (Supabase) y tiene reglas probadas en servidor; los criterios que aún dicen «No implementado» esperan las tareas de código de Julia y Vale. Los criterios están en `02-especificacion.md`, sección 12.
+> Resultado: **Pasa**, **Falla** o **No implementado**. Desde el 15-dic-2026 la app guarda en Postgres (Supabase) y tiene reglas probadas en servidor; la reprogramación y la comisión de pases necesitan la migración `20261215120000_reprogramar_y_comision.sql`, probada con Postgres en memoria y aún sin comprobar en Supabase. Los criterios están en `02-especificacion.md`, sección 12.
 
 ## Matriz de criterios de aceptación
 
@@ -15,13 +15,13 @@
 | CA-07 pase duplicado | Vale | Prueba automática del contrato de pase, 15-dic-2026 | Pasa | `tests/unit/acciones.test.ts` («CA-06 y CA-07»): un solo pago, cinco créditos y no se crea un segundo pase igual. |
 | CA-08 plato por defecto | Leo | Prueba automática con reloj simulado, 15-dic-2026 | Pasa | `tests/unit/acciones.test.ts` («CA-08»): sin elección, a la hora límite se cocina el plato por defecto y ya no se puede cambiar. |
 | CA-09 hora límite | Vale | Revisión del reloj demo y prueba automática con reloj simulado, 15-dic-2026 | Pasa | `tests/unit/acciones.test.ts` («CA-09»): antes de la hora se cambia el plato, después no. |
-| CA-10 saltar y reprogramar | Vale | Recorrido visual de `/app/pase` | No implementado | Vista preparada; falta regla transaccional. |
+| CA-10 saltar y reprogramar | Leo | Pruebas de dominio y base de datos, y recorrido en `/app/pase` (saltar miércoles, pasarlo al jueves), 15-dic-2026 | Pasa | `tests/unit/acciones.test.ts` («CA-10») y `servidor.test.ts`: libera la porción, respeta el cupo y se guarda. |
 | CA-11 producción del día | Leo | Prueba de 6 pedidos y 12 créditos, y revisión de «Porciones de hoy» en `/negocio`, 15-dic-2026 | Pasa | `tests/unit/restaurante.test.ts` da 18 porciones por plato; el resumen muestra cada plato con sueltas y de pases. |
 | CA-12 cupo de pases | Leo | Prueba automática, 14-dic-2026 | Pasa | Rechaza el pase completo e indica el día sin cupo. |
 | CA-13 doble toque | Leo | Prueba automática, 14-dic-2026 | Pasa | Un solo pedido con la misma clave. |
 | CA-14 pago fallido | Leo | Prueba automática, 14-dic-2026 | Pasa | Pase suspendido y sin cupo. |
-| CA-15 precio mensual fijo | Julia | Contratar a Bs 510 y subir el plato de Bs 30 a 35 en la prueba de dominio. | No implementado | Se mantienen Bs 510 y el nuevo precio calculado es Bs 595. Falta la renovación en pantalla. |
-| CA-16 comisión | Julia | Calcular la comisión semanal sobre Bs 27 y revisar cómo se registra la entrega. | No implementado | La función devuelve Bs 2,16. Falta guardar esa comisión al entregar. |
+| CA-15 precio mensual fijo | Leo | Contratar a Bs 544, subir el plato de Bs 32 a Bs 40 en `/negocio/carta` y revisar `/app/pase`, 15-dic-2026 | Pasa | El pase conserva Bs 544 y «Renovación hoy» muestra Bs 680. Prueba: `tests/unit/acciones.test.ts` («CA-15»). |
+| CA-16 comisión | Leo | Prueba de dominio y botón «Entregar hoy» en `/negocio/clientes`, 15-dic-2026 | Pasa | Un almuerzo semanal de Bs 27 registra Bs 2,16 una sola vez; Finanzas muestra lo registrado. |
 | CA-17 aislamiento | Leo | Prueba automática, 14-dic-2026 | Pasa | Nadie ve ni modifica lo ajeno. |
 | CA-18 instalación limpia | Julia | Instalar desde una copia limpia con npm install y npm run dev en el puerto 3115. Cerrar la pestaña, reabrir el seguimiento y recargar. | Pasa | Aparecieron 8 restaurantes y se conservó B-00 entregado en el mismo navegador. Se reinició la vista, no el servidor. |
 | CA-19 flujo en 360 px | Vale | Chromium 360×800 en `/app` y `/app/restaurante/[id]`, 14-dic-2026 | Pasa | `scrollWidth = 360`, `clientWidth = 360` en catálogo y detalle; navegación completa visible. |

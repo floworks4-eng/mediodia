@@ -79,6 +79,8 @@ interface DemoApi {
   fallarPago: (paseId: string) => void;
   elegir: (paseId: string, dia: Dia, platoId: string) => void;
   saltar: (paseId: string, dia: Dia) => void;
+  reprogramar: (paseId: string, dia: Dia, destino: Dia) => void;
+  entregarPase: (paseId: string) => void;
   // Negocio
   aceptar: (pedidoId: string) => void;
   rechazar: (pedidoId: string) => void;
@@ -343,6 +345,14 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       saltar: async (paseId, dia) => {
         const r = await hacer({ tipo: "saltar", paseId, dia });
         if (!r.error) avisar("Día saltado. Ese almuerzo no se cocinará.", "info");
+      },
+      reprogramar: async (paseId, dia, destino) => {
+        const r = await hacer({ tipo: "reprogramar", paseId, dia, destino });
+        if (!r.error) avisar("Almuerzo reprogramado");
+      },
+      entregarPase: async (paseId) => {
+        const r = await hacer({ tipo: "entregarPase", paseId });
+        if (!r.error) avisar("Entrega registrada");
       },
       fallarPago: async (paseId) => {
         const r = await hacer({ tipo: "fallarPago", paseId });
