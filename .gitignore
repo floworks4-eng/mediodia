@@ -44,3 +44,6 @@ npm-debug.log*
 *.tsbuildinfo
 .vercel
 *.pem
+
+# comprimidos: el código se sube como archivos, no en zip
+*.zip
