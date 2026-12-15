@@ -220,7 +220,7 @@ Cada corrida deja evidencia (salida de consola y capturas) en `docs/05-validacio
 
 | Integrante | Revisó y comprende | Fecha |
 |---|---|---|
-| Integrante 1 | ☐ | |
+| Julia | ☑ | 2026-12-14 |
 | Integrante 2 | ☐ | |
 | Integrante 3 | ☐ | |
 

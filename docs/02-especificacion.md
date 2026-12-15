@@ -214,7 +214,7 @@ Formato *Dado / Cuando / Entonces*. Cada criterio será una prueba (automática 
 
 | Integrante | Revisó | Fecha | Comentarios |
 |---|---|---|---|
-| Integrante 1 | ☐ | | |
+| Julia | ☑ | 2026-12-14 | |
 | Integrante 2 | ☐ | | |
 | Integrante 3 | ☐ | | |
 

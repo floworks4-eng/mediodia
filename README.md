@@ -9,7 +9,7 @@ Plataforma web para La Paz, Bolivia, donde **pequeños restaurantes publican su 
 
 | Integrante | Usuario de GitHub | Área principal |
 |---|---|---|
-| _Integrante A_ | _@usuario_ | Lado restaurante |
+| Julia | @juliapm-prog | Lado restaurante |
 | _Integrante B_ | _@usuario_ | Núcleo transaccional |
 | Vale | @valevaldeza1707-del | Lado cliente |
 
