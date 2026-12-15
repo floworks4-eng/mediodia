@@ -79,7 +79,7 @@ export function metricas(estado: EstadoDemo, restauranteId: string): Metricas | 
     .sort((a, b) => b.cantidad - a.cantidad);
 
   const ayer = r.historial[r.historial.length - 1];
-  const pases = estado.pases.filter((p) => p.restauranteId === r.id);
+  const pases = estado.pases.filter((p) => p.restauranteId === r.id && p.estado !== "suspendido");
 
   return {
     ventasBs,

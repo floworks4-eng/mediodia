@@ -95,7 +95,7 @@ export function Seguimiento({ id }: { id: string }) {
 
   const r = buscarRestaurante(estado, pedido.restauranteId)!;
   const indice = PASOS.findIndex((p) => p.estado === pedido.estado);
-  const terminado = pedido.estado === "rechazado" || pedido.estado === "cancelado";
+  const terminado = ["rechazado", "cancelado", "vencido"].includes(pedido.estado);
 
   return (
     <div ref={raiz} className={styles.pagina}>

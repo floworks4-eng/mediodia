@@ -57,6 +57,10 @@ export interface Restaurante {
   abierto: boolean;
   /** Hora límite para elegir plato del pase (HLP), formato HH:MM. */
   hlp: string;
+  /** Hora límite para saltar un día (HLS). Por defecto 09:00. */
+  hls?: string;
+  /** Descuento del pase sobre el almuerzo suelto (0 a 0,25). */
+  descuentos?: Record<TipoPase, number>;
   cupoPasesDia: number;
   platoDefectoId: string;
   /** Degradado de la portada. */
@@ -68,7 +72,8 @@ export interface Restaurante {
 
 export type Modalidad = "recoger" | "entrega";
 export type MetodoPago = "qr" | "efectivo";
-export type EstadoPedido = "pendiente" | "confirmado" | "listo" | "entregado" | "rechazado" | "cancelado";
+export type EstadoPedido =
+  "pendiente" | "confirmado" | "listo" | "entregado" | "rechazado" | "cancelado" | "vencido";
 
 export interface ItemPedido {
   platoId: string;
@@ -93,6 +98,8 @@ export interface Pedido {
   totalBs: number;
   estado: EstadoPedido;
   motivo?: string;
+  /** Día del reloj de demo en que se creó. */
+  creadoDia?: Dia;
   /** Hora del reloj de demo en que se creó (HH:MM). */
   creadoEn: string;
   idempotencyKey: string;
@@ -119,6 +126,21 @@ export interface Pase {
   almuerzos: number;
   creditos: Credito[];
   creadoEn: string;
+  /** "suspendido": falló un pago y deja de reservar cupo (RN9). */
+  estado?: "activo" | "suspendido";
+  /** 1 = pago único; 4 = mensual en cuotas semanales. */
+  cuotas?: 1 | 4;
+}
+
+export interface Pago {
+  id: string;
+  usuarioId: string;
+  pedidoId?: string;
+  paseId?: string;
+  cuota?: number;
+  montoBs: number;
+  metodo: MetodoPago;
+  estado: "pendiente" | "pagado" | "fallido";
 }
 
 export interface Usuario {
@@ -153,6 +175,7 @@ export interface EstadoDemo {
   restaurantes: Restaurante[];
   pedidos: Pedido[];
   pases: Pase[];
+  pagos: Pago[];
   carrito: Carrito | null;
   /** Número para generar códigos de pedido. */
   secuencia: number;

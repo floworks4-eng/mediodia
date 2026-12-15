@@ -5,7 +5,7 @@ import { pedidoEntrante } from "@/domain/simulacion";
 import type { Categoria, EstadoDemo, Plato, Restaurante, Seccion, VentaDia } from "@/domain/tipos";
 import { generador, hash } from "@/lib/aleatorio";
 
-export const VERSION_DATOS = 3;
+export const VERSION_DATOS = 4;
 
 // Paleta de ingredientes para las ilustraciones de platos.
 const C = {
@@ -474,13 +474,15 @@ function simularManana(base: EstadoDemo): EstadoDemo {
     const rnd = generador(hash(`${r.id}-hoy`));
     for (let i = 0; i < total; i++) {
       const minuto = 11 * 60 + Math.round((i / total) * 75) + rnd.entero(0, 3); // 11:00 a 12:18
-      const hora = `${String(Math.floor(minuto / 60)).padStart(2, "0")}:${String(minuto % 60).padStart(2, "0")}`;
+      const quedan = total - i; // los últimos quedan más atrás en el flujo
+      // Los pendientes llegaron hace poco, para que no estén ya vencidos.
+      const m = quedan <= 2 ? 12 * 60 + 19 - quedan * 2 : minuto;
+      const hora = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
       estado = { ...estado, reloj: { ...estado.reloj, hora } };
       const r1 = pedidoEntrante(estado, r.id);
       if (!r1.ok) break;
       estado = r1.valor.estado;
       const id = r1.valor.pedido.id;
-      const quedan = total - i; // los últimos quedan más atrás en el flujo
       if (quedan <= 2) continue; // pendientes
       if (rnd.siguiente() < 0.05) {
         estado = rechazarPedido(estado, id, "Sin gas en cocina");
@@ -513,6 +515,7 @@ export function semilla(): EstadoDemo {
     restaurantes: RESTAURANTES.map((r) => ({ ...r, platos: r.platos.map((p) => ({ ...p })) })),
     pedidos: [],
     pases: [],
+    pagos: [],
     carrito: null,
     secuencia: 11,
   };
