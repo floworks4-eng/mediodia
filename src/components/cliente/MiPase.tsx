@@ -5,7 +5,13 @@ import { useRef } from "react";
 import { Isotipo } from "@/components/marca/Isotipo";
 import { Icono } from "@/components/ui/Icono";
 import { IlustracionPlato } from "@/components/ui/IlustracionPlato";
-import { antesDeHlp, buscarPlato, buscarRestaurante } from "@/domain/operaciones";
+import {
+  antesDeHlp,
+  buscarPlato,
+  buscarRestaurante,
+  HORA_PARA_SALTAR,
+  precioVigente,
+} from "@/domain/operaciones";
 import { DIAS, type Dia } from "@/domain/tipos";
 import { bs } from "@/lib/formato";
 import { EASE, entrar, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
@@ -13,7 +19,7 @@ import { useDemo } from "@/store/demo";
 import styles from "./cliente.module.css";
 
 export function MiPase() {
-  const { estado, usuario, elegir, saltar } = useDemo();
+  const { estado, usuario, elegir, saltar, fallarPago } = useDemo();
   const raiz = useRef<HTMLDivElement>(null);
   const pases = estado.pases.filter((p) => p.usuarioId === usuario.id);
 
@@ -66,6 +72,9 @@ export function MiPase() {
         const r = buscarRestaurante(estado, pase.restauranteId)!;
         const defecto = buscarPlato(r, r.platoDefectoId)!;
         const usados = pase.creditos.filter((c) => c.estado !== "saltado").length;
+        const suspendido = pase.estado === "suspendido";
+        const pagos = estado.pagos.filter((p) => p.paseId === pase.id);
+        const pagados = pagos.filter((p) => p.estado === "pagado").length;
         return (
           <section key={pase.id} data-entra="" className={`${styles.bloquePase} vidrio`}>
             <header className={styles.bloquePaseCabecera}>
@@ -84,13 +93,33 @@ export function MiPase() {
                   Precio fijado <strong className="num">{bs(pase.precioPactadoBs)}</strong> · {usados}{" "}
                   almuerzos esta semana · elige hasta las {r.hlp}
                 </p>
+                <p className={styles.meta}>
+                  {suspendido
+                    ? "Suspendido por un pago fallido. No se reserva tu porción."
+                    : `Pagos: ${pagados} de ${pagos.length}`}
+                  {pase.tipo === "mensual" && (
+                    <>
+                      {" "}
+                      · Renovación hoy: <span className="num">{bs(precioVigente(r, "mensual"))}</span>
+                    </>
+                  )}
+                </p>
+                {!suspendido && (
+                  <button className={styles.enlaceBoton} onClick={() => fallarPago(pase.id)}>
+                    Simular pago fallido
+                  </button>
+                )}
               </div>
             </header>
             <div className={styles.semanaGrilla}>
               {pase.creditos.map((c) => {
                 const dia = c.dia as Dia;
                 const abierto =
-                  c.estado !== "saltado" && c.estado !== "consumido" && antesDeHlp(estado, r, dia);
+                  !suspendido &&
+                  c.estado !== "saltado" &&
+                  c.estado !== "consumido" &&
+                  antesDeHlp(estado, r, dia);
+                const puedeSaltar = antesDeHlp(estado, { ...r, hlp: r.hls ?? HORA_PARA_SALTAR }, dia);
                 const plato = c.platoId ? buscarPlato(r, c.platoId) : defecto;
                 const hoy = dia === estado.reloj.dia;
                 return (
@@ -133,9 +162,11 @@ export function MiPase() {
                               </option>
                             ))}
                         </select>
-                        <button className={styles.enlaceBoton} onClick={() => saltar(pase.id, dia)}>
-                          Saltar este día
-                        </button>
+                        {puedeSaltar && (
+                          <button className={styles.enlaceBoton} onClick={() => saltar(pase.id, dia)}>
+                            Saltar este día
+                          </button>
+                        )}
                       </div>
                     ) : (
                       c.estado !== "saltado" && (

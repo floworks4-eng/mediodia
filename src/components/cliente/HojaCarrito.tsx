@@ -62,8 +62,8 @@ export function HojaCarrito({ alCerrar }: { alCerrar: () => void }) {
   const subtotal = lineas.reduce((s, l) => s + l.plato.precioBs * l.cantidad, 0);
   const entrega = modalidad === "entrega" ? r.costoEntregaBs : 0;
 
-  const confirmar = () => {
-    const pedido = demo.confirmarPedido({ modalidad, hora, pago, idempotencyKey: intento });
+  const confirmar = async () => {
+    const pedido = await demo.confirmarPedido({ modalidad, hora, pago, idempotencyKey: intento });
     if (pedido) {
       alCerrar();
       router.push(`/app/pedidos/${pedido.id}?nuevo=1`);

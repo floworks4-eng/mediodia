@@ -5,7 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Icono } from "@/components/ui/Icono";
 import { IlustracionPlato } from "@/components/ui/IlustracionPlato";
-import { buscarPlato, buscarRestaurante, disponible, paseActivo, pasesDelDia } from "@/domain/operaciones";
+import {
+  buscarPlato,
+  buscarRestaurante,
+  descuentoDe,
+  disponible,
+  paseActivo,
+  pasesDelDia,
+} from "@/domain/operaciones";
 import { ahorro, ALMUERZOS, precioPase, precioPorAlmuerzo } from "@/domain/precios";
 import type { Plato, Seccion, TipoPase } from "@/domain/tipos";
 import { bs } from "@/lib/formato";
@@ -52,6 +59,7 @@ export function VistaRestaurante({ id }: { id: string }) {
   const r = buscarRestaurante(estado, id);
   const [pestana, setPestana] = useState<Pestana>(params.get("pase") ? "semanal" : "carta");
   const [contratado, setContratado] = useState<TipoPase | null>(null);
+  const [cuotas, setCuotas] = useState<1 | 4>(1);
   const raiz = useRef<HTMLDivElement>(null);
   const segmento = useRef<HTMLDivElement>(null);
   const indicador = useRef<HTMLSpanElement>(null);
@@ -136,9 +144,11 @@ export function VistaRestaurante({ id }: { id: string }) {
     }
   };
 
-  const contratar = (tipo: TipoPase) => {
-    if (demo.contratar(r.id, tipo)) setContratado(tipo);
+  const contratar = async (tipo: TipoPase) => {
+    if (await demo.contratar(r.id, tipo, tipo === "mensual" ? cuotas : 1)) setContratado(tipo);
   };
+  const precio = (tipo: TipoPase) => precioPase(base, tipo, descuentoDe(r, tipo));
+  const primerPago = (tipo: TipoPase) => precio(tipo) / (tipo === "mensual" ? cuotas : 1);
 
   return (
     <div ref={raiz} className={styles.restaurante}>
@@ -281,10 +291,11 @@ export function VistaRestaurante({ id }: { id: string }) {
               <span className={styles.promoEtiqueta}>
                 {pestana === "semanal" ? "Pase semanal" : "Suscripción mensual"}
               </span>
-              <p className={styles.precioPase}>{bs(precioPase(base, pestana))}</p>
+              <p className={styles.precioPase}>{bs(precio(pestana))}</p>
               <p>
-                {ALMUERZOS[pestana]} almuerzos · {bs(precioPorAlmuerzo(base, pestana))} cada uno · ahorras{" "}
-                {bs(ahorro(base, pestana))}
+                {ALMUERZOS[pestana]} almuerzos ·{" "}
+                {bs(precioPorAlmuerzo(base, pestana, descuentoDe(r, pestana)))} cada uno · ahorras{" "}
+                {bs(ahorro(base, pestana, descuentoDe(r, pestana)))}
               </p>
               <div className={styles.semanaPase}>
                 {["L", "M", "M", "J", "V"].map((d, i) => (
@@ -310,6 +321,19 @@ export function VistaRestaurante({ id }: { id: string }) {
             </ul>
             <div data-entra="" className={styles.accionPase}>
               <span className={styles.meta}>{Math.max(cupoLibre, 0)} cupos libres esta semana</span>
+              {pestana === "mensual" && !pase && (
+                <div className={styles.segmento}>
+                  {([1, 4] as const).map((n) => (
+                    <button
+                      key={n}
+                      className={cuotas === n ? styles.segActivo : undefined}
+                      onClick={() => setCuotas(n)}
+                    >
+                      {n === 1 ? "Un solo pago" : "4 pagos semanales"}
+                    </button>
+                  ))}
+                </div>
+              )}
               {pase ? (
                 <Link href="/app/pase" className="btn btn-sol">
                   Ya tienes un pase aquí · Ver mi semana
@@ -320,7 +344,8 @@ export function VistaRestaurante({ id }: { id: string }) {
                   disabled={cupoLibre <= 0 || !r.abierto}
                   onClick={() => contratar(pestana)}
                 >
-                  Contratar por {bs(precioPase(base, pestana))}
+                  Contratar por {bs(primerPago(pestana))}
+                  {pestana === "mensual" && cuotas === 4 ? " por semana" : ""}
                 </button>
               )}
             </div>
@@ -337,7 +362,7 @@ export function VistaRestaurante({ id }: { id: string }) {
               {contratado === "semanal" ? "Tu semana está asegurada" : "Tu mes está asegurado"}
             </h2>
             <p>
-              Pagaste {bs(precioPase(base, contratado))} (pago simulado). {r.nombre} ya cuenta con tu porción.
+              Pagaste {bs(primerPago(contratado))} (pago simulado). {r.nombre} ya cuenta con tu porción.
             </p>
             <div className={styles.modalAcciones}>
               <Link href="/app/pase" className="btn btn-primario">

@@ -31,7 +31,9 @@ export function DemoControl({ modo }: { modo: "cliente" | "negocio" }) {
     <div className={`${styles.demo} ${modo === "negocio" ? styles.negocio : ""}`}>
       {abierto && (
         <div ref={panel} className={styles.panel} role="dialog" aria-label="Controles de la demo">
-          <p className={styles.titulo}>Modo demo</p>
+          <p className={styles.titulo}>
+            Modo demo · datos {demo.conBase ? "en la base" : "en este navegador"}
+          </p>
 
           <label className={styles.campo}>
             <span>Día</span>

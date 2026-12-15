@@ -5,7 +5,7 @@ import { Contador } from "@/components/ui/Contador";
 import { Icono } from "@/components/ui/Icono";
 import { IlustracionPlato } from "@/components/ui/IlustracionPlato";
 import { metricas } from "@/domain/metricas";
-import { buscarRestaurante } from "@/domain/operaciones";
+import { buscarRestaurante, descuentoDe } from "@/domain/operaciones";
 import type { Seccion } from "@/domain/tipos";
 import { bs } from "@/lib/formato";
 import { EASE, entrar, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
@@ -37,9 +37,9 @@ export function Carta() {
     { scope: raiz, dependencies: [r.id, r.platos.length] },
   );
 
-  const agregar = (e: React.FormEvent) => {
+  const agregar = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ok = demo.agregarPlato({
+    const ok = await demo.agregarPlato({
       nombre: nuevo.nombre,
       precioBs: Number(nuevo.precio),
       porciones: Number(nuevo.porciones),
@@ -86,8 +86,13 @@ export function Carta() {
                 <input
                   type="number"
                   min={1}
-                  value={p.precioBs}
-                  onChange={(e) => demo.actualizarPlato(p.id, { precioBs: Number(e.target.value) })}
+                  key={p.precioBs}
+                  defaultValue={p.precioBs}
+                  onBlur={(e) => {
+                    const precioBs = Number(e.target.value);
+                    if (precioBs !== p.precioBs) demo.actualizarPlato(p.id, { precioBs });
+                  }}
+                  onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
                   aria-label={`Precio de ${p.nombre}`}
                 />
               </span>
@@ -127,6 +132,8 @@ export function Carta() {
           );
         })}
       </div>
+
+      <AjustesPases key={r.id} />
 
       <form className={`${styles.tarjeta} ${styles.formNuevo}`} onSubmit={agregar}>
         <h2>Agregar un plato</h2>
@@ -177,5 +184,70 @@ export function Carta() {
         </p>
       </form>
     </div>
+  );
+}
+
+/** Cupo, hora límite, plato por defecto y descuentos de los pases (RN0, RN10, RN14). */
+function AjustesPases() {
+  const { estado, configurar } = useDemo();
+  const r = buscarRestaurante(estado, estado.restauranteActivoId)!;
+  const inicial = {
+    cupo: String(r.cupoPasesDia),
+    hlp: r.hlp,
+    plato: r.platoDefectoId,
+    semanal: String(Math.round(descuentoDe(r, "semanal") * 100)),
+    mensual: String(Math.round(descuentoDe(r, "mensual") * 100)),
+  };
+  const [f, setF] = useState(inicial);
+
+  const guardar = (e: React.FormEvent) => {
+    e.preventDefault();
+    configurar({
+      cupoPasesDia: Number(f.cupo),
+      hlp: f.hlp,
+      platoDefectoId: f.plato,
+      descuentos: { semanal: Number(f.semanal) / 100, mensual: Number(f.mensual) / 100 },
+    });
+  };
+  const campo = (clave: keyof typeof inicial) => ({
+    value: f[clave],
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
+      setF({ ...f, [clave]: e.target.value }),
+  });
+
+  return (
+    <form className={`${styles.tarjeta} ${styles.formNuevo}`} onSubmit={guardar}>
+      <h2>Pases y precios</h2>
+      <label>
+        Cupo de pases por día
+        <input type="number" min={0} {...campo("cupo")} />
+      </label>
+      <label>
+        Hora límite para elegir
+        <input type="time" {...campo("hlp")} />
+      </label>
+      <label>
+        Plato por defecto
+        <select {...campo("plato")}>
+          {r.platos.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.nombre}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Descuento semanal (%)
+        <input type="number" min={0} max={25} {...campo("semanal")} />
+      </label>
+      <label>
+        Descuento mensual (%)
+        <input type="number" min={0} max={25} {...campo("mensual")} />
+      </label>
+      <button className="btn btn-primario" type="submit">
+        Guardar
+      </button>
+      <p className={styles.nota}>Los pases ya contratados conservan su precio.</p>
+    </form>
   );
 }
