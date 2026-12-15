@@ -18,6 +18,7 @@ function limpio(): EstadoDemo {
     reloj: { dia: 0, hora: "08:00" },
     pedidos: [],
     pagos: [],
+    comisiones: [],
     restaurantes: e.restaurantes.map((r) => ({
       ...r,
       platos: r.platos.map((p) => ({ ...p, porcionesDisp: p.porcionesTotal, agotado: false })),
@@ -90,6 +91,40 @@ describe("pases", () => {
     expect(linea?.pases).toBe(1);
     const cambiar: Accion = { tipo: "elegir", paseId: e.pases[0].id, dia: 0, platoId: "casa-illimani-p2" };
     expect(ejecutar(tarde, ana, cambiar).error).toContain("10:30");
+  });
+
+  it("CA-10: el miércoles saltado libera la porción y pasa al jueves", () => {
+    let e = ok(limpio(), ana, contratar);
+    const paseId = e.pases[0].id;
+    const platoId = e.restaurantes[0].platoDefectoId;
+    const porciones = (x: EstadoDemo, d: 2 | 3) =>
+      produccion(x, "casa-illimani", d).find((l) => l.plato.id === platoId)!.pases;
+    e = ok(e, ana, { tipo: "saltar", paseId, dia: 2 });
+    expect(porciones(e, 2)).toBe(0);
+    e = ok(e, ana, { tipo: "reprogramar", paseId, dia: 2, destino: 3 });
+    expect(porciones(e, 3)).toBe(2);
+    expect(pasesDelDia(e, "casa-illimani", 3)).toBe(2);
+    expect(ejecutar(e, ana, { tipo: "reprogramar", paseId, dia: 2, destino: 4 }).error).toBeDefined();
+    expect(ejecutar(e, ana, { tipo: "saltar", paseId, dia: 3 }).error).toContain("reprogramado");
+  });
+
+  it("CA-10: sin cupo en el día de llegada no se reprograma", () => {
+    const lleno = ok(limpio(), casa, { tipo: "configurar", ajustes: { cupoPasesDia: 1 } });
+    let e = ok(lleno, ana, contratar);
+    e = ok(e, ana, { tipo: "saltar", paseId: e.pases[0].id, dia: 2 });
+    const r = ejecutar(e, ana, { tipo: "reprogramar", paseId: e.pases[0].id, dia: 2, destino: 3 });
+    expect(r.error).toContain("cupo");
+  });
+
+  it("CA-16: entregar un almuerzo semanal de Bs 27 registra Bs 2,16, una sola vez", () => {
+    const platoId = "casa-illimani-p1";
+    const barato = ok(limpio(), casa, { tipo: "editarPlato", platoId, cambios: { precioBs: 30 } });
+    let e = ok(barato, ana, contratar);
+    const entregar: Accion = { tipo: "entregarPase", paseId: e.pases[0].id };
+    expect(ejecutar(e, otro, entregar).error).toBeDefined();
+    e = ok(e, casa, entregar);
+    expect(e.comisiones).toMatchObject([{ baseBs: 27, tasa: 0.08, montoBs: 2.16 }]);
+    expect(ejecutar(e, casa, entregar).error).toContain("ya se entregó");
   });
 
   it("CA-09: cambiar plato antes de la hora límite sí, después no; saltar usa la suya", () => {

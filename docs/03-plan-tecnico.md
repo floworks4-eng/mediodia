@@ -95,14 +95,14 @@ menu_dia(id, restaurante_id, fecha, porciones_total, UNIQUE(restaurante_id, fech
 plato(id, menu_dia_id, nombre, precio_bs, porciones_disp, agotado)
 pase(id, usuario_id, restaurante_id, tipo[semanal|mensual], semana_inicio,
      precio_pactado_bs, estado, forma_pago[unico|cuotas])
-credito(id, pase_id, fecha, estado[reservado|elegido|saltado|reprogramado|consumido|caducado],
+credito(id, pase_id, fecha, movido_a, estado[reservado|elegido|saltado|reprogramado|consumido|caducado],
         plato_id?, es_defecto)
 pedido(id, usuario_id, restaurante_id, fecha, modalidad, hora, total_bs, estado,
        origen[suelto|credito], credito_id?, idempotency_key UNIQUE, expira_en)
 pedido_item(id, pedido_id, plato_id, cantidad, precio_unit_bs)
 pago(id, usuario_id, referencia[pedido|pase|cuota], referencia_id, monto_bs,
      metodo[qr|transferencia|efectivo], estado[pendiente|pagado|fallido])
-comision(id, pedido_id, base_bs, pct, monto_bs)
+comision(id, pedido_id | pase_id, fecha, base_bs, pct, monto_bs)
 aviso(id, usuario_id, tipo, mensaje, leido, creado_en)
 config_demo(id, fecha_simulada?)   # reloj
 ```

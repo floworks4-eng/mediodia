@@ -10,7 +10,7 @@ import { useDemo } from "@/store/demo";
 import styles from "./negocio.module.css";
 
 export function Clientes() {
-  const { estado } = useDemo();
+  const { estado, entregarPase } = useDemo();
   const r = buscarRestaurante(estado, estado.restauranteActivoId)!;
   const filas = clientes(estado, r.id);
   const pases = estado.pases.filter((p) => p.restauranteId === r.id);
@@ -63,6 +63,17 @@ export function Clientes() {
                     </span>
                   ))}
                 </div>
+                {(() => {
+                  const hoy = p.creditos.find((c) => c.dia === estado.reloj.dia);
+                  if (p.estado === "suspendido" || !hoy || hoy.estado === "saltado") return null;
+                  return hoy.estado === "consumido" ? (
+                    <small className={styles.nota}>Entregado hoy</small>
+                  ) : (
+                    <button className="btn btn-primario btn-chico" onClick={() => entregarPase(p.id)}>
+                      Entregar hoy
+                    </button>
+                  );
+                })()}
               </article>
             ))}
           </div>

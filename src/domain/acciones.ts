@@ -27,6 +27,8 @@ export type Accion =
   | { tipo: "contratar"; restauranteId: string; pase: TipoPase; cuotas: 1 | 4 }
   | { tipo: "elegir"; paseId: string; dia: Dia; platoId: string }
   | { tipo: "saltar"; paseId: string; dia: Dia }
+  | { tipo: "reprogramar"; paseId: string; dia: Dia; destino: Dia }
+  | { tipo: "entregarPase"; paseId: string }
   | { tipo: "fallarPago"; paseId: string }
   | { tipo: "aceptar"; pedidoId: string }
   | { tipo: "rechazar"; pedidoId: string }
@@ -53,6 +55,7 @@ const DE_RESTAURANTE = new Set<Accion["tipo"]>([
   "rechazar",
   "avanzar",
   "simular",
+  "entregarPase",
   "editarPlato",
   "nuevoPlato",
   "abrir",
@@ -75,8 +78,10 @@ export function ejecutar(inicial: EstadoDemo, actor: Actor, a: Accion): Efecto {
     const duenio = actor.rol === "restaurante" ? p?.restauranteId : p?.usuarioId;
     if (!p || duenio !== actor.id) return falla(PROHIBIDO);
   }
-  if ("paseId" in a && estado.pases.find((x) => x.id === a.paseId)?.usuarioId !== actor.id) {
-    return falla(PROHIBIDO);
+  if ("paseId" in a) {
+    const p = estado.pases.find((x) => x.id === a.paseId);
+    const duenio = actor.rol === "restaurante" ? p?.restauranteId : p?.usuarioId;
+    if (duenio !== actor.id) return falla(PROHIBIDO);
   }
   const usuario = estado.usuarios.find((u) => u.id === actor.id);
 
@@ -109,6 +114,10 @@ export function ejecutar(inicial: EstadoDemo, actor: Actor, a: Accion): Efecto {
     }
     case "saltar":
       return de(op.saltarDia(estado, a.paseId, a.dia));
+    case "reprogramar":
+      return de(op.reprogramarDia(estado, a.paseId, a.dia, a.destino));
+    case "entregarPase":
+      return de(op.entregarPase(estado, a.paseId));
     case "fallarPago":
       return de(op.fallarPago(estado, a.paseId));
     case "aceptar":
@@ -168,6 +177,13 @@ export function vista(inicial: EstadoDemo, actor: Actor): EstadoDemo {
       !cliente && r.id === actor.id ? r : { ...r, historial: [] },
     ),
     pedidos: estado.pedidos.filter(propio),
+    comisiones: cliente
+      ? []
+      : estado.comisiones.filter((c) =>
+          c.paseId
+            ? pases.some((p) => p.id === c.paseId)
+            : estado.pedidos.some((p) => p.id === c.pedidoId && p.restauranteId === actor.id),
+        ),
     // El cliente necesita saber el cupo ocupado, pero no de quién es cada pase.
     pases: cliente
       ? [

@@ -96,7 +96,21 @@ export function aEstado(f: Filas): EstadoDemo {
       creadoEn: hhmm(p.creado_hora),
       creditos: f.credito
         .filter((c: any) => c.pase_id === p.id)
-        .map((c: any) => ({ dia: dia(c.fecha), platoId: c.plato_id, estado: c.estado })),
+        .map((c: any) => ({
+          dia: dia(c.fecha),
+          platoId: c.plato_id,
+          estado: c.estado,
+          movidoA: c.movido_a ?? undefined,
+        })),
+    })),
+    comisiones: (f.comision ?? []).map((c: any) => ({
+      id: c.id,
+      pedidoId: c.pedido_id ?? undefined,
+      paseId: c.pase_id ?? undefined,
+      dia: dia(c.fecha),
+      baseBs: Number(c.base_bs),
+      tasa: Number(c.pct),
+      montoBs: Number(c.monto_bs),
     })),
     pagos: f.pago.map((p: any) => ({
       id: p.id,
@@ -187,8 +201,18 @@ export function aFilas(e: EstadoDemo): Filas {
         plato_id: c.platoId,
         estado: c.estado,
         es_defecto: c.platoId === null,
+        movido_a: c.movidoA ?? null,
       })),
     ),
+    comision: e.comisiones.map((c) => ({
+      id: c.id,
+      pedido_id: c.pedidoId ?? null,
+      pase_id: c.paseId ?? null,
+      fecha: fecha(c.dia),
+      base_bs: c.baseBs,
+      pct: c.tasa,
+      monto_bs: c.montoBs,
+    })),
     pago: e.pagos.map((p) => ({
       id: p.id,
       usuario_id: real(p.usuarioId),
