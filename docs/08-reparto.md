@@ -50,10 +50,8 @@ Antes de cada PR: `npm run lint` y `npm test` deben pasar. PR hacia `develop` y 
 ### Julia
 
 - [ ] **T04 · Llenar la base de datos.** Meter en la base los restaurantes y platos que ya se ven en la demo.
-  - `npm install @supabase/supabase-js` y `npm install -D tsx`. Copia `.env.example` como `.env.local`; pide a Leo la clave secreta por privado.
-  - Crea `src/db/seed.ts`: lee `src/data/semilla.ts` y guarda con `upsert`.
-  - En `package.json`: `"db:seed": "tsx --env-file=.env.local src/db/seed.ts"`. Córrelo dos veces.
-  - Columnas nuevas: `restaurante.historial` (copia el de la semilla) y `orden` (se llena sola: inserta en el mismo orden). Primero restaurantes, luego platos y al final `plato_defecto_id`; `porciones_disp` igual a `porciones_total`.
+  - Archivo `supabase/migrations/20261216000000_datos_demo.sql`: crea la función `cargar_demo()`.
+  - Aplicarlo en el SQL Editor de Supabase y ejecutar `select public.cargar_demo();` (se puede repetir).
   - Antes: PR del backend unido. Rama: `feature/T04-datos-demo`. Commit: `feat(datos): carga datos de demostración en la base (T04)`
 - [ ] **T40 · Cocinar hoy.** Calcular cuántas porciones de cada plato debe preparar el restaurante.
   - La cuenta ya existe: `produccion()` en `src/domain/operaciones.ts`.
@@ -79,7 +77,7 @@ Antes de cada PR: `npm run lint` y `npm test` deben pasar. PR hacia `develop` y 
   - Prueba en `tests/unit/base.test.ts`. El formato Bs ya existe.
   - Antes: PR de la demo unido. Rama: `feature/T03-piezas-base`. Commit: `feat(base): agrega reloj y errores del sistema (T03)`
 - [ ] **T52 · Revisar los datos que llegan.** Que el sistema rechace datos mal escritos (por ejemplo, 0 porciones).
-  - Instala `npm install zod`.
+  - `zod` ya está instalado.
   - Crea `src/lib/validacion.ts`: pedido (1 a 10 porciones, recoger o entrega) y plato (nombre y precio).
   - Prueba con datos malos: deben fallar.
   - Antes: T03. Rama: `feature/T52-validacion`. Commit: `feat(seguridad): valida los datos de entrada (T52)`
@@ -89,9 +87,7 @@ Antes de cada PR: `npm run lint` y `npm test` deben pasar. PR hacia `develop` y 
   - Prueba: reiniciar deja los datos como al inicio.
   - La app ya llama a `POST /api/demo` con `{dia, hora}` (cambiar el reloj) y a `DELETE /api/demo` (reiniciar). Rama: `feature/T60-panel-demo`. Commit: `feat(demo): reinicia datos y cambia la hora desde la API (T60)`
 - [ ] **T61 · Grabar la prueba completa.** Una prueba que repite sola los clics de la demo. Se graba, casi sin escribir.
-  - `npm install -D @playwright/test` y `npx playwright install chromium`.
-  - Con la app encendida: `npx playwright codegen localhost:3000/app`. Haz el recorrido.
-  - Pega lo grabado en `tests/e2e/demo.spec.ts` y corre `npx playwright test tests/e2e`.
+  - Playwright ya está instalado. La prueba va en `tests/e2e/demo.spec.ts`; GitHub la corre sola en cada PR.
   - La app ya está conectada. Rama: `feature/T61-prueba-demo`. Commit: `test(e2e): cubre el escenario de la demo (T61)`
 
 ## Julia (restaurante)
