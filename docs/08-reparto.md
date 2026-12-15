@@ -39,13 +39,13 @@ Antes de cada PR: `npm run lint` y `npm test` deben pasar. PR hacia `develop` y 
 
 ### Leo (las difíciles)
 
-- [ ] **T05 · Sesión por rol.** Saber si entra un oficinista o un restaurante. Commit: `feat(sesion): agrega sesión por rol (T05)`
-- [ ] **T10 · T12 · T14 · T15 · API principal.** Catálogo, carta, pedidos y bandeja hablando con la base. Commit: `feat(api): agrega catálogo, carta y pedidos (T10, T12, T14, T15)`
-- [ ] **T16 · T20 · T21 · Pedidos seguros.** Que no se venda dos veces la última porción ni se duplique un pedido. Commit: `feat(pedidos): evita sobreventa y duplicados (T16, T20, T21)`
-- [ ] **T30 a T33 · Pase semanal.** Contratar, elegir plato, saltar un día y respetar la hora límite. Commit: `feat(pases): implementa pase semanal (T30-T33)`
-- [ ] **T41 · T43 · T44 · T50 · Pagos y mensual.** Pagos simulados, precios del restaurante y suscripción mensual. Commit: `feat(pagos): agrega pagos, precios y mensual (T41, T43, T44, T50)`
-- [ ] **T52 · Permisos.** Que nadie vea los pedidos de otra persona o de otro restaurante. Commit: `feat(seguridad): aísla los datos por rol (T52)`
-- [ ] **T84 · Conectar la app.** Que las pantallas usen la base en lugar del navegador. Commit: `feat(frontend): conecta las pantallas a la API (T84)`
+- [x] **T05 · Sesión por rol.** Saber si entra un oficinista o un restaurante. Commit: `feat(sesion): agrega sesión por rol (T05)`
+- [x] **T10 · T12 · T14 · T15 · API principal.** Catálogo, carta, pedidos y bandeja hablando con la base. Commit: `feat(api): agrega catálogo, carta y pedidos (T10, T12, T14, T15)`
+- [x] **T16 · T20 · T21 · Pedidos seguros.** Que no se venda dos veces la última porción ni se duplique un pedido. Commit: `feat(pedidos): evita sobreventa y duplicados (T16, T20, T21)`
+- [x] **T30 a T33 · Pase semanal.** Contratar, elegir plato, saltar un día y respetar la hora límite. Commit: `feat(pases): implementa pase semanal (T30-T33)`
+- [x] **T41 · T43 · T44 · T50 · Pagos y mensual.** Pagos simulados, precios del restaurante y suscripción mensual. Commit: `feat(pagos): agrega pagos, precios y mensual (T41, T43, T44, T50)`
+- [x] **T52 · Permisos.** Que nadie vea los pedidos de otra persona o de otro restaurante. Commit: `feat(seguridad): aísla los datos por rol (T52)`
+- [x] **T84 · Conectar la app.** Que las pantallas usen la base en lugar del navegador. Commit: `feat(frontend): conecta las pantallas a la API (T84)`
 
 ### Julia
 
@@ -53,17 +53,18 @@ Antes de cada PR: `npm run lint` y `npm test` deben pasar. PR hacia `develop` y 
   - `npm install @supabase/supabase-js` y `npm install -D tsx`. Copia `.env.example` como `.env.local`; pide a Leo la clave secreta por privado.
   - Crea `src/db/seed.ts`: lee `src/data/semilla.ts` y guarda con `upsert`.
   - En `package.json`: `"db:seed": "tsx --env-file=.env.local src/db/seed.ts"`. Córrelo dos veces.
-  - Antes: PR de la demo unido (la base ya está creada). Rama: `feature/T04-datos-demo`. Commit: `feat(datos): carga datos de demostración en la base (T04)`
+  - Columnas nuevas: `restaurante.historial` (copia el de la semilla) y `orden` (se llena sola: inserta en el mismo orden). Primero restaurantes, luego platos y al final `plato_defecto_id`; `porciones_disp` igual a `porciones_total`.
+  - Antes: PR del backend unido. Rama: `feature/T04-datos-demo`. Commit: `feat(datos): carga datos de demostración en la base (T04)`
 - [ ] **T40 · Cocinar hoy.** Calcular cuántas porciones de cada plato debe preparar el restaurante.
   - La cuenta ya existe: `produccion()` en `src/domain/operaciones.ts`.
   - Crea la dirección `app/api/produccion/route.ts` que la use con la base.
   - Agrega una prueba: pedidos + pases = total.
-  - Antes: Leo termina la API (T14, T15). Rama: `feature/T40-produccion`. Commit: `feat(negocio): agrega la producción del día (T40)`
+  - La API ya está (ver [10-backend.md](10-backend.md)): usa `leer(rpc)` de `src/server/datos.ts`. Rama: `feature/T40-produccion`. Commit: `feat(negocio): agrega la producción del día (T40)`
 - [ ] **T42 · Comisión de mediodía.** Guardar cuánto gana la plataforma cuando un pedido se entrega.
   - La fórmula ya existe: `comision()` en `src/domain/precios.ts`.
   - Al marcar “entregado”, guarda la comisión en la base.
   - Prueba: pase semanal de Bs 27 → Bs 2,16.
-  - Antes: Leo termina la API (T15). Rama: `feature/T42-comision`. Commit: `feat(negocio): registra la comisión al entregar (T42)`
+  - La API ya está. Hoy la tabla `comision` no se llena: agrégalo en una migración nueva y en `src/server/filas.ts`. Rama: `feature/T42-comision`. Commit: `feat(negocio): registra la comisión al entregar (T42)`
 - [ ] **T66 · Publicar la versión 1.0.0.** Sacar la versión final que se presenta. Hazlo sentada con Leo.
   - Rama `release/v1.0.0` desde `develop`.
   - Corre `npm test` y `npm run build`; PR hacia `main`.
@@ -86,12 +87,12 @@ Antes de cada PR: `npm run lint` y `npm test` deben pasar. PR hacia `develop` y 
   - El botón ya existe: `src/components/ui/DemoControl.tsx`.
   - Crea `app/api/demo/route.ts` para reiniciar y cambiar la hora.
   - Prueba: reiniciar deja los datos como al inicio.
-  - Antes: Leo termina T84. Rama: `feature/T60-panel-demo`. Commit: `feat(demo): reinicia datos y cambia la hora desde la API (T60)`
+  - La app ya llama a `POST /api/demo` con `{dia, hora}` (cambiar el reloj) y a `DELETE /api/demo` (reiniciar). Rama: `feature/T60-panel-demo`. Commit: `feat(demo): reinicia datos y cambia la hora desde la API (T60)`
 - [ ] **T61 · Grabar la prueba completa.** Una prueba que repite sola los clics de la demo. Se graba, casi sin escribir.
   - `npm install -D @playwright/test` y `npx playwright install chromium`.
   - Con la app encendida: `npx playwright codegen localhost:3000/app`. Haz el recorrido.
   - Pega lo grabado en `tests/e2e/demo.spec.ts` y corre `npx playwright test tests/e2e`.
-  - Antes: Leo termina T84. Rama: `feature/T61-prueba-demo`. Commit: `test(e2e): cubre el escenario de la demo (T61)`
+  - La app ya está conectada. Rama: `feature/T61-prueba-demo`. Commit: `test(e2e): cubre el escenario de la demo (T61)`
 
 ## Julia (restaurante)
 

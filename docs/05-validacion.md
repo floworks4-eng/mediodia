@@ -9,20 +9,20 @@
 | CA-01 filtros | Vale | Búsqueda en `/app` y categorías probadas en Chromium a 360 px, 14-dic-2026 | Pasa | Sin scroll horizontal: ancho cliente y contenido ambos 360 px. |
 | CA-02 total con entrega | Vale | Revisión manual del detalle; pendiente automatizar carrito/backend | No implementado | La demo muestra totales y entrega, pero no persiste ni valida por API. |
 | CA-03 estados del pedido | Julia | | | |
-| CA-04 última porción | Leo | | | |
-| CA-05 vencimiento | Leo | | | |
+| CA-04 última porción | Leo | Prueba automática con Postgres en memoria, 14-dic-2026 | Pasa | `tests/unit/servidor.test.ts` |
+| CA-05 vencimiento | Leo | Prueba automática con reloj simulado, 14-dic-2026 | Pasa | `tests/unit/acciones.test.ts` |
 | CA-06 pase semanal | Vale | Revisión de la pestaña Pase semanal en detalle a 360 px | Pasa | Crea la vista de precio, descuento y días; el pago real sigue pendiente. |
 | CA-07 pase duplicado | Vale | Inspección de estado visual en demo | No implementado | Falta la regla con backend. |
 | CA-08 plato por defecto | Vale | Inspección de reglas del dominio | No implementado | La elección visual existe; falta persistencia. |
 | CA-09 hora límite | Vale | Revisión de reloj demo y detalle | Pasa (frontend) | Se muestra el reloj; vence y persiste la acción solo con backend. |
 | CA-10 saltar y reprogramar | Vale | Recorrido visual de `/app/pase` | No implementado | Vista preparada; falta regla transaccional. |
 | CA-11 producción del día | Julia | | | |
-| CA-12 cupo de pases | Leo | | | |
-| CA-13 doble toque | Leo | | | |
-| CA-14 pago fallido | Leo | | | |
+| CA-12 cupo de pases | Leo | Prueba automática, 14-dic-2026 | Pasa | Rechaza el pase completo e indica el día sin cupo. |
+| CA-13 doble toque | Leo | Prueba automática, 14-dic-2026 | Pasa | Un solo pedido con la misma clave. |
+| CA-14 pago fallido | Leo | Prueba automática, 14-dic-2026 | Pasa | Pase suspendido y sin cupo. |
 | CA-15 precio mensual fijo | Julia | | | |
 | CA-16 comisión | Julia | | | |
-| CA-17 aislamiento | Leo | | | |
+| CA-17 aislamiento | Leo | Prueba automática, 14-dic-2026 | Pasa | Nadie ve ni modifica lo ajeno. |
 | CA-18 instalación limpia | Julia | | | |
 | CA-19 flujo en 360 px | Vale | Chromium 360×800 en `/app` y `/app/restaurante/[id]`, 14-dic-2026 | Pasa | `scrollWidth = 360`, `clientWidth = 360` en catálogo y detalle; navegación completa visible. |
 

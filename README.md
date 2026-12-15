@@ -37,9 +37,13 @@ Abre http://localhost:3000. Hay tres zonas:
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
-| `npm test` | Pruebas del dominio (Vitest) |
+| `npm test` | Pruebas de reglas y de la base (Vitest) |
 | `npm run lint` | Revisión de código (ESLint) |
 | `npm run build` | Compilación de producción |
+
+### Con base de datos (opcional)
+
+Sin configurar nada, los datos viven en el navegador. Para usar Supabase: copia `.env.example` como `.env.local`, pon la clave secreta, aplica `supabase/migrations/` y carga los restaurantes (T04). El detalle está en [docs/10-backend.md](docs/10-backend.md).
 
 ### Cómo recorrer la demo
 
