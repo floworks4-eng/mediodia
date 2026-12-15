@@ -2,7 +2,8 @@
 // estado actual y devuelve uno nuevo (o un error con un mensaje claro).
 
 import { descontarPorciones } from "./inventario";
-import { ALMUERZOS, precioPase, totalPedido } from "./precios";
+import { ALMUERZOS, DESCUENTO, precioPase, totalPedido } from "./precios";
+import { DIAS } from "./tipos";
 import type {
   Credito,
   Dia,
@@ -12,6 +13,7 @@ import type {
   LineaCarrito,
   MetodoPago,
   Modalidad,
+  Pago,
   Pase,
   Pedido,
   Plato,
@@ -73,7 +75,10 @@ export function crearPedido(
 ): Resultado<{ estado: EstadoDemo; pedido: Pedido }> {
   // Idempotencia (RN8): el mismo intento no crea dos pedidos.
   const repetido = estado.pedidos.find((p) => p.idempotencyKey === datos.idempotencyKey);
-  if (repetido) return { ok: true, valor: { estado, pedido: repetido } };
+  if (repetido) {
+    if (repetido.usuarioId !== datos.usuarioId) return error("Vuelve a intentar el pedido");
+    return { ok: true, valor: { estado, pedido: repetido } };
+  }
 
   const r = buscarRestaurante(estado, datos.restauranteId);
   if (!r) return error("Restaurante no encontrado");
@@ -111,6 +116,7 @@ export function crearPedido(
     totalBs: subtotalBs + entregaBs,
     estado: "pendiente",
     creadoEn: estado.reloj.hora,
+    creadoDia: estado.reloj.dia,
     idempotencyKey: datos.idempotencyKey,
   };
   return {
@@ -144,7 +150,41 @@ export function aceptarPedido(estado: EstadoDemo, pedidoId: string): { estado: E
     platos = platos.map((p) => (p.id === plato.id ? descuento.valor : p));
   }
   const conPlatos = reemplazarRestaurante(estado, { ...r, platos });
-  return { estado: reemplazarPedido(conPlatos, { ...pedido, estado: "confirmado" }) };
+  // El cobro se registra al aceptar: un pedido rechazado o vencido no cuesta nada.
+  const cobrado = registrarPago(conPlatos, {
+    id: `pago-${pedido.id}`,
+    usuarioId: pedido.usuarioId,
+    pedidoId: pedido.id,
+    montoBs: pedido.totalBs,
+    metodo: pedido.pago,
+    estado: pedido.pago === "qr" ? "pagado" : "pendiente",
+  });
+  return { estado: reemplazarPedido(cobrado, { ...pedido, estado: "confirmado" }) };
+}
+
+/** Un solo cobro por identificador (RN8). */
+function registrarPago(estado: EstadoDemo, pago: Pago): EstadoDemo {
+  if (estado.pagos.some((p) => p.id === pago.id)) return estado;
+  return { ...estado, pagos: [...estado.pagos, pago] };
+}
+
+export const MINUTOS_PARA_RESPONDER = 10;
+const minutos = (hora: string) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3, 5));
+
+/** Un pedido sin respuesta en 10 minutos vence (RN5). */
+export function vencerPedidos(estado: EstadoDemo): EstadoDemo {
+  const vence = (p: Pedido) => {
+    if (p.estado !== "pendiente") return false;
+    const dia = p.creadoDia ?? estado.reloj.dia;
+    if (dia !== estado.reloj.dia) return estado.reloj.dia > dia;
+    return minutos(estado.reloj.hora) - minutos(p.creadoEn) >= MINUTOS_PARA_RESPONDER;
+  };
+  if (!estado.pedidos.some(vence)) return estado;
+  const motivo = "El restaurante no respondió a tiempo";
+  return {
+    ...estado,
+    pedidos: estado.pedidos.map((p) => (vence(p) ? { ...p, estado: "vencido", motivo } : p)),
+  };
 }
 
 export function rechazarPedido(
@@ -174,7 +214,13 @@ export function avanzarPedido(estado: EstadoDemo, pedidoId: string): EstadoDemo 
   const pedido = estado.pedidos.find((p) => p.id === pedidoId);
   const siguiente = pedido && SIGUIENTE[pedido.estado];
   if (!pedido || !siguiente) return estado;
-  return reemplazarPedido(estado, { ...pedido, estado: siguiente });
+  const avanzado = reemplazarPedido(estado, { ...pedido, estado: siguiente });
+  if (siguiente !== "entregado") return avanzado;
+  // El efectivo se cobra al entregar.
+  return {
+    ...avanzado,
+    pagos: avanzado.pagos.map((x) => (x.pedidoId === pedido.id ? { ...x, estado: "pagado" } : x)),
+  };
 }
 
 // ---------- Carta del restaurante ----------
@@ -235,14 +281,20 @@ export function agregarPlato(
 
 // ---------- Pases ----------
 
+const activo = (p: Pase) => p.estado !== "suspendido";
+
 export function paseActivo(estado: EstadoDemo, usuarioId: string, restauranteId: string): Pase | undefined {
-  return estado.pases.find((p) => p.usuarioId === usuarioId && p.restauranteId === restauranteId);
+  return estado.pases.find(
+    (p) => activo(p) && p.usuarioId === usuarioId && p.restauranteId === restauranteId,
+  );
 }
 
 export function pasesDelDia(estado: EstadoDemo, restauranteId: string, dia: Dia): number {
   return estado.pases.filter(
     (p) =>
-      p.restauranteId === restauranteId && p.creditos.some((c) => c.dia === dia && c.estado !== "saltado"),
+      activo(p) &&
+      p.restauranteId === restauranteId &&
+      p.creditos.some((c) => c.dia === dia && c.estado !== "saltado"),
   ).length;
 }
 
@@ -252,6 +304,7 @@ export interface NuevoPase {
   restauranteId: string;
   tipo: TipoPase;
   ahora: string;
+  cuotas?: 1 | 4;
 }
 
 /** Contrata un pase: precio fijado (RN0), uno por restaurante (RN7), respeta el cupo diario (RN10). */
@@ -262,8 +315,8 @@ export function contratarPase(
   const r = buscarRestaurante(estado, datos.restauranteId);
   if (!r) return error("Restaurante no encontrado");
   if (paseActivo(estado, datos.usuarioId, r.id)) return error("Ya tienes un pase activo en este restaurante");
-  const sinCupo = ([0, 1, 2, 3, 4] as Dia[]).some((d) => pasesDelDia(estado, r.id, d) >= r.cupoPasesDia);
-  if (sinCupo) return error("El restaurante no tiene cupo de pases esta semana");
+  const lleno = ([0, 1, 2, 3, 4] as Dia[]).find((d) => pasesDelDia(estado, r.id, d) >= r.cupoPasesDia);
+  if (lleno !== undefined) return error(`No hay cupo de pases el ${DIAS[lleno].toLowerCase()}`);
 
   const precioBase = buscarPlato(r, r.platoDefectoId)?.precioBs ?? r.platos[0].precioBs;
   const creditos: Credito[] = ([0, 1, 2, 3, 4] as Dia[]).map((dia) => ({
@@ -272,18 +325,90 @@ export function contratarPase(
     // Los días que ya pasaron en la semana de demo no quedan disponibles.
     estado: dia < estado.reloj.dia ? "saltado" : "reservado",
   }));
+  const cuotas = datos.tipo === "mensual" && datos.cuotas === 4 ? 4 : 1;
   const pase: Pase = {
+    estado: "activo",
+    cuotas,
     id: `pase-${estado.pases.length + 1}-${r.id}`,
     usuarioId: datos.usuarioId,
     clienteNombre: datos.clienteNombre,
     restauranteId: r.id,
     tipo: datos.tipo,
-    precioPactadoBs: precioPase(precioBase, datos.tipo),
+    precioPactadoBs: precioPase(precioBase, datos.tipo, descuentoDe(r, datos.tipo)),
     almuerzos: ALMUERZOS[datos.tipo],
     creditos,
     creadoEn: datos.ahora,
   };
-  return { ok: true, valor: { estado: { ...estado, pases: [...estado.pases, pase] }, pase } };
+  // Pago simulado: único, o la primera de 4 cuotas semanales.
+  let conPase: EstadoDemo = { ...estado, pases: [...estado.pases, pase] };
+  for (let cuota = 1; cuota <= cuotas; cuota++) {
+    conPase = registrarPago(conPase, {
+      id: `pago-${pase.id}-${cuota}`,
+      usuarioId: pase.usuarioId,
+      paseId: pase.id,
+      cuota,
+      montoBs: Math.round((pase.precioPactadoBs / cuotas) * 100) / 100,
+      metodo: "qr",
+      estado: cuota === 1 ? "pagado" : "pendiente",
+    });
+  }
+  return { ok: true, valor: { estado: conPase, pase } };
+}
+
+export function descuentoDe(r: Restaurante, tipo: TipoPase): number {
+  return r.descuentos?.[tipo] ?? DESCUENTO[tipo];
+}
+
+/** Precio que tendría contratar (o renovar) hoy. */
+export function precioVigente(r: Restaurante, tipo: TipoPase): number {
+  const base = buscarPlato(r, r.platoDefectoId)?.precioBs ?? r.platos[0].precioBs;
+  return precioPase(base, tipo, descuentoDe(r, tipo));
+}
+
+/** Simula que un pago falla: el pase queda suspendido y libera su cupo (RN9). */
+export function fallarPago(estado: EstadoDemo, paseId: string): Resultado<EstadoDemo> {
+  const pase = estado.pases.find((p) => p.id === paseId);
+  if (!pase || !activo(pase)) return error("Ese pase no está activo");
+  const propios = estado.pagos.filter((p) => p.paseId === paseId);
+  const fallido = propios.find((p) => p.estado === "pendiente") ?? propios[propios.length - 1];
+  return {
+    ok: true,
+    valor: {
+      ...estado,
+      pases: estado.pases.map((p) => (p.id === paseId ? { ...p, estado: "suspendido" } : p)),
+      pagos: estado.pagos.map((p) => (p.id === fallido?.id ? { ...p, estado: "fallido" } : p)),
+    },
+  };
+}
+
+// ---------- Configuración del restaurante ----------
+
+export interface Ajustes {
+  cupoPasesDia?: number;
+  platoDefectoId?: string;
+  hlp?: string;
+  descuentos?: Record<TipoPase, number>;
+}
+
+/** Cupo, hora límite, plato por defecto y descuentos. Los pases ya contratados no cambian (RN0). */
+export function configurarRestaurante(
+  estado: EstadoDemo,
+  restauranteId: string,
+  a: Ajustes,
+): Resultado<EstadoDemo> {
+  const r = buscarRestaurante(estado, restauranteId);
+  if (!r) return error("Restaurante no encontrado");
+  if (a.cupoPasesDia !== undefined && !(Number.isInteger(a.cupoPasesDia) && a.cupoPasesDia >= 0)) {
+    return error("El cupo debe ser un número de 0 en adelante");
+  }
+  if (a.platoDefectoId !== undefined && !buscarPlato(r, a.platoDefectoId))
+    return error("Ese plato no existe");
+  if (a.hlp !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(a.hlp)) return error("Hora inválida");
+  const valido = (d: number) => d >= 0 && d <= 0.25;
+  if (a.descuentos && !(valido(a.descuentos.semanal) && valido(a.descuentos.mensual))) {
+    return error("El descuento va de 0 a 25 %");
+  }
+  return { ok: true, valor: reemplazarRestaurante(estado, { ...r, ...a }) };
 }
 
 function actualizarCredito(
@@ -291,6 +416,7 @@ function actualizarCredito(
   paseId: string,
   dia: Dia,
   cambio: (c: Credito) => Credito,
+  limite: (r: Restaurante) => string = (r) => r.hlp,
 ): Resultado<EstadoDemo> {
   const pase = estado.pases.find((p) => p.id === paseId);
   if (!pase) return error("Pase no encontrado");
@@ -299,8 +425,10 @@ function actualizarCredito(
   if (!credito || credito.estado === "saltado" || credito.estado === "consumido") {
     return error("Ese día ya no se puede cambiar");
   }
-  if (!antesDeHlp(estado, r, dia))
-    return error(`Pasó la hora límite (${r.hlp}); se servirá el plato por defecto`);
+  if (!activo(pase)) return error("Tu pase está suspendido por un pago fallido");
+  if (!antesDeHlp(estado, { ...r, hlp: limite(r) }, dia)) {
+    return error(`Pasó la hora límite (${limite(r)})`);
+  }
   const nuevo: Pase = { ...pase, creditos: pase.creditos.map((c) => (c.dia === dia ? cambio(c) : c)) };
   return { ok: true, valor: { ...estado, pases: estado.pases.map((p) => (p.id === paseId ? nuevo : p)) } };
 }
@@ -314,9 +442,17 @@ export function elegirPlato(
   return actualizarCredito(estado, paseId, dia, (c) => ({ ...c, platoId, estado: "elegido" }));
 }
 
+export const HORA_PARA_SALTAR = "09:00";
+
 /** Saltar un día: el crédito caduca (decisión P2 de la especificación). */
 export function saltarDia(estado: EstadoDemo, paseId: string, dia: Dia): Resultado<EstadoDemo> {
-  return actualizarCredito(estado, paseId, dia, (c) => ({ ...c, estado: "saltado" }));
+  return actualizarCredito(
+    estado,
+    paseId,
+    dia,
+    (c) => ({ ...c, estado: "saltado" }),
+    (r) => r.hls ?? HORA_PARA_SALTAR,
+  );
 }
 
 // ---------- Producción ----------
@@ -341,7 +477,7 @@ export function produccion(estado: EstadoDemo, restauranteId: string, dia: Dia):
       .filter((i) => i.platoId === plato.id)
       .reduce((s, i) => s + i.cantidad, 0);
     const pases = estado.pases
-      .filter((p) => p.restauranteId === r.id)
+      .filter((p) => activo(p) && p.restauranteId === r.id)
       .flatMap((p) => p.creditos)
       .filter(
         (c) => c.dia === dia && c.estado !== "saltado" && (c.platoId ?? r.platoDefectoId) === plato.id,

@@ -31,7 +31,7 @@ El texto de la compañera es un buen punto de partida, pero no puede pasar tal c
 
 ## 2. Planteamiento (la idea que queremos llevar a cabo)
 
-**Producto (nombre de trabajo): _Mediodía_** — plataforma web donde pequeños restaurantes publican su menú del día y los oficinistas de una zona **aseguran su almuerzo** con tres formas de compra:
+**Producto (nombre definitivo): _Mediodía_** — plataforma web para el piloto del **Centro de La Paz**, donde pequeños restaurantes publican su menú del día y los oficinistas aseguran su almuerzo con tres formas de compra:
 
 1. **Pedido del día** — pido hoy lo que se me antoje.
 2. **Pase semanal** — pago por semana y tengo mi almuerzo los 5 días (lunes–viernes).
@@ -166,7 +166,7 @@ Precios **de demostración en bolivianos** (supuestos, a validar en entrevistas 
 | **D2** | ¿Son **3 modelos** (día / semanal / mensual) o **2** (día / mensual con pago semanal)? | 3 modelos; en el mensual permitir elegir "pagar en 4 cuotas semanales". |
 | **D3** | ¿"B2B" significa solo que **el restaurante es quien paga**, o también cuentas de empresa? | Solo restaurante en el MVP; empresa = evolución. |
 | **D4** | Moneda, precios y descuentos reales de la zona. | Usar valores de §4 y validarlos en entrevistas. |
-| **D5** | ¿Zona piloto concreta (oficinas/universidad cercana) y nombre del producto? | Definirlos antes de la entrevista. |
+| **D5** | ¿Zona piloto concreta (oficinas/universidad cercana) y nombre del producto? | **Centro de La Paz**; nombre definitivo: **Mediodía**. |
 | **D6** | Tecnología (ver §9): ¿SQLite local o Supabase? | SQLite local para el demo. |
 
 ---

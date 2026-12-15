@@ -5,7 +5,7 @@ import { pedidoEntrante } from "@/domain/simulacion";
 import type { Categoria, EstadoDemo, Plato, Restaurante, Seccion, VentaDia } from "@/domain/tipos";
 import { generador, hash } from "@/lib/aleatorio";
 
-export const VERSION_DATOS = 2;
+export const VERSION_DATOS = 4;
 
 // Paleta de ingredientes para las ilustraciones de platos.
 const C = {
@@ -90,8 +90,8 @@ const RESTAURANTES: Restaurante[] = [
       nombre: "Casa Illimani",
       categoria: "casera",
       etiquetas: ["Casera", "Sopa incluida"],
-      zona: "Sopocachi",
-      direccion: "Av. 6 de Agosto 2340",
+      zona: "Centro de La Paz",
+      direccion: "Calle Potosí 940",
       descripcion: "Cocina de casa con sopa del día, segundo y refresco hervido.",
       rating: 4.8,
       resenas: 412,
@@ -138,7 +138,7 @@ const RESTAURANTES: Restaurante[] = [
       nombre: "La Olla de Doña Tere",
       categoria: "tipica",
       etiquetas: ["Típica", "Porción generosa"],
-      zona: "Centro",
+      zona: "Centro de La Paz",
       direccion: "Calle Comercio 1180",
       descripcion: "Platos paceños de toda la vida, a pasos de la plaza Murillo.",
       rating: 4.7,
@@ -194,8 +194,8 @@ const RESTAURANTES: Restaurante[] = [
       nombre: "Verde Quinua",
       categoria: "vegetariana",
       etiquetas: ["Vegetariano", "Granos andinos"],
-      zona: "Calacoto",
-      direccion: "Calle 21 de Calacoto 8120",
+      zona: "Centro de La Paz",
+      direccion: "Calle Ayacucho 312",
       descripcion: "Menú vegetariano con quinua, tarwi y verduras de temporada.",
       rating: 4.9,
       resenas: 238,
@@ -242,8 +242,8 @@ const RESTAURANTES: Restaurante[] = [
       nombre: "Brasa Andina",
       categoria: "parrilla",
       etiquetas: ["Parrilla", "Al carbón"],
-      zona: "Miraflores",
-      direccion: "Av. Saavedra 1720",
+      zona: "Centro de La Paz",
+      direccion: "Calle Yanacocha 540",
       descripcion: "Carnes a la parrilla con guarniciones caseras al mediodía.",
       rating: 4.6,
       resenas: 521,
@@ -282,8 +282,8 @@ const RESTAURANTES: Restaurante[] = [
       nombre: "El Rincón Chuquiago",
       categoria: "tipica",
       etiquetas: ["Típica", "Económico"],
-      zona: "San Pedro",
-      direccion: "Calle Colombia 450",
+      zona: "Centro de La Paz",
+      direccion: "Calle Loayza 250",
       descripcion: "Almuerzo económico y abundante para oficinas del centro.",
       rating: 4.5,
       resenas: 1203,
@@ -329,8 +329,8 @@ const RESTAURANTES: Restaurante[] = [
       nombre: "Bowl Altiplano",
       categoria: "saludable",
       etiquetas: ["Saludable", "Proteína"],
-      zona: "Obrajes",
-      direccion: "Av. Hernando Siles 5320",
+      zona: "Centro de La Paz",
+      direccion: "Calle Mercado 1328",
       descripcion: "Bowls balanceados para volver liviano a la oficina.",
       rating: 4.8,
       resenas: 190,
@@ -377,7 +377,7 @@ const RESTAURANTES: Restaurante[] = [
       nombre: "Pollería El Prado",
       categoria: "pollo",
       etiquetas: ["Pollo", "Rápido"],
-      zona: "El Prado",
+      zona: "Centro de La Paz",
       direccion: "Av. 16 de Julio 1650",
       descripcion: "Pollo a la broaster y al spiedo, listo en minutos.",
       rating: 4.4,
@@ -417,8 +417,8 @@ const RESTAURANTES: Restaurante[] = [
       nombre: "Sazón Yungueño",
       categoria: "casera",
       etiquetas: ["Casera", "Sabor de los Yungas"],
-      zona: "Achumani",
-      direccion: "Calle 16 de Achumani 320",
+      zona: "Centro de La Paz",
+      direccion: "Calle Socabaya 265",
       descripcion: "Recetas de los Yungas: yuca, plátano y café de altura.",
       rating: 4.7,
       resenas: 156,
@@ -474,13 +474,15 @@ function simularManana(base: EstadoDemo): EstadoDemo {
     const rnd = generador(hash(`${r.id}-hoy`));
     for (let i = 0; i < total; i++) {
       const minuto = 11 * 60 + Math.round((i / total) * 75) + rnd.entero(0, 3); // 11:00 a 12:18
-      const hora = `${String(Math.floor(minuto / 60)).padStart(2, "0")}:${String(minuto % 60).padStart(2, "0")}`;
+      const quedan = total - i; // los últimos quedan más atrás en el flujo
+      // Los pendientes llegaron hace poco, para que no estén ya vencidos.
+      const m = quedan <= 2 ? 12 * 60 + 19 - quedan * 2 : minuto;
+      const hora = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
       estado = { ...estado, reloj: { ...estado.reloj, hora } };
       const r1 = pedidoEntrante(estado, r.id);
       if (!r1.ok) break;
       estado = r1.valor.estado;
       const id = r1.valor.pedido.id;
-      const quedan = total - i; // los últimos quedan más atrás en el flujo
       if (quedan <= 2) continue; // pendientes
       if (rnd.siguiente() < 0.05) {
         estado = rechazarPedido(estado, id, "Sin gas en cocina");
@@ -503,16 +505,17 @@ export function semilla(): EstadoDemo {
     usuarioId: "u-ana",
     restauranteActivoId: "casa-illimani",
     usuarios: [
-      { id: "u-ana", nombre: "Ana Quispe", detalle: "Torre Ketal · Calacoto" },
+      { id: "u-ana", nombre: "Ana Quispe", detalle: "Torre Ketal · Calle Yanacocha" },
       { id: "u-diego", nombre: "Diego Mamani", detalle: "Edificio Alianza · Centro" },
-      { id: "u-lucia", nombre: "Lucía Vargas", detalle: "Sopocachi" },
-      { id: "u-marco", nombre: "Marco Choque", detalle: "San Jorge" },
-      { id: "u-sofia", nombre: "Sofía Rojas", detalle: "Miraflores" },
-      { id: "u-tomas", nombre: "Tomás Flores", detalle: "Obrajes" },
+      { id: "u-lucia", nombre: "Lucía Vargas", detalle: "Calle Mercado" },
+      { id: "u-marco", nombre: "Marco Choque", detalle: "Calle Comercio" },
+      { id: "u-sofia", nombre: "Sofía Rojas", detalle: "Calle Ayacucho" },
+      { id: "u-tomas", nombre: "Tomás Flores", detalle: "Calle Loayza" },
     ],
     restaurantes: RESTAURANTES.map((r) => ({ ...r, platos: r.platos.map((p) => ({ ...p })) })),
     pedidos: [],
     pases: [],
+    pagos: [],
     carrito: null,
     secuencia: 11,
   };

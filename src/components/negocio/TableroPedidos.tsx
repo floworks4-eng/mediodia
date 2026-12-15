@@ -33,7 +33,7 @@ export function TableroPedidos() {
   const pedidos = estado.pedidos.filter(
     (p) => p.restauranteId === r.id && (filtro === "todos" || p.modalidad === filtro),
   );
-  const rechazados = pedidos.filter((p) => p.estado === "rechazado" || p.estado === "cancelado");
+  const rechazados = pedidos.filter((p) => ["rechazado", "cancelado", "vencido"].includes(p.estado));
   const firma = pedidos.map((p) => `${p.id}:${p.estado}`).join();
 
   // Antes de cambiar un pedido se guarda dónde estaba cada tarjeta, para animar el movimiento.
@@ -195,7 +195,8 @@ export function TableroPedidos() {
       </div>
       {rechazados.length > 0 && (
         <p className={styles.nota}>
-          Rechazados o cancelados hoy: {rechazados.map((p) => `${p.codigo} (${p.motivo})`).join(", ")}
+          Rechazados, cancelados o vencidos hoy:{" "}
+          {rechazados.map((p) => `${p.codigo} (${p.motivo})`).join(", ")}
         </p>
       )}
     </div>

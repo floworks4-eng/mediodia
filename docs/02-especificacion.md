@@ -16,7 +16,7 @@
 
 ## 1. Descripción y objetivo
 
-**Producto (nombre de trabajo): _Mediodía_** *(nombre definitivo pendiente, D5).*
+**Producto: _Mediodía_**. Plataforma web para el piloto del **Centro de La Paz**, adaptable a celular.
 
 Aplicación web adaptable a celular donde **pequeños restaurantes de La Paz publican su menú del día** y **oficinistas de una zona de oficinas aseguran su almuerzo** de tres maneras: pedido del día, **pase semanal** (5 almuerzos, lunes–viernes) y **suscripción mensual** (4 semanas).
 
@@ -77,8 +77,8 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 ### 7.1 Oficinista
 | ID | Requisito | Prio |
 |---|---|---|
-| RF-01 | Ver el catálogo de restaurantes con menú del día publicado, precio de cada plato, porciones disponibles (agotado/disponible) y HLP. | M |
-| RF-02 | Filtrar por zona, presupuesto máximo y modalidad (recoger / entrega del restaurante). | M |
+| RF-01 | Ver el catálogo de restaurantes con nombre, zona, categoría, valoración, tiempo, distancia y sus cartas de platos con precio y disponibilidad. | M |
+| RF-02 | Buscar restaurantes por nombre, zona, etiqueta o plato y filtrar la lista por categoría. El presupuesto máximo y las modalidades de recogida/entrega quedan preparados para el backend. | M |
 | RF-03 | Ver el **total a pagar** antes de confirmar (plato × cantidad + costo de entrega si aplica). | M |
 | RF-04 | Hacer un **pedido del día**: plato, cantidad, modalidad y hora de recogida/entrega. | M |
 | RF-05 | Contratar un **pase semanal** con un restaurante para una semana lun–vie. | M |
@@ -170,7 +170,7 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 **Pendientes → CERRADOS con el valor por defecto (decisión del equipo)**
 | ID | Pregunta | Decisión (valor por defecto adoptado) |
 |---|---|---|
-| P1 | Nombre definitivo y zona piloto concreta (D5). | Nombre: *Mediodía*; zona: pendiente de decisión del equipo. |
+| P1 | Nombre definitivo y zona piloto concreta (D5). | Nombre: *Mediodía*; zona piloto: **Centro de La Paz**. |
 | P2 | ¿Un día saltado y no reprogramado **caduca** o se traslada a la semana siguiente? | Caduca (protege al restaurante). |
 | P3 | ¿El restaurante puede **rechazar** una contratación de pase aunque haya cupo? | No en MVP. |
 | P4 | ¿Qué modalidades hay: solo **recoger** o también entrega del restaurante? | Ambas, entrega con costo fijo definido por el restaurante. |
@@ -178,13 +178,15 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 | P6 | ¿Cuántos restaurantes y usuarios de demostración? | 4 restaurantes, 6 oficinistas, 1 admin. |
 | P7 | ¿Se registra a usuarios nuevos o solo usuarios de demo? | Solo usuarios de demo con registro simple opcional. |
 
+**Decisión del equipo:** el nombre es **mediodía** y el piloto se ubica en el **Centro de La Paz**.
+
 ## 12. Criterios de aceptación
 
 Formato *Dado / Cuando / Entonces*. Cada criterio será una prueba (automática o manual) en `04-validacion.md`.
 
 | ID | Cubre | Criterio |
 |---|---|---|
-| CA-01 | RF-01, RF-02 | **Dado** 4 restaurantes con menú publicado, **cuando** el oficinista filtra por presupuesto Bs 30 y modalidad "recoger", **entonces** solo ve platos con precio ≤ Bs 30 de restaurantes que ofrecen recogida. |
+| CA-01 | RF-01, RF-02 | **Dado** el catálogo de restaurantes publicado, **cuando** el oficinista escribe un plato o zona y elige una categoría, **entonces** solo ve las tarjetas que coinciden y puede abrir su carta sin perder el contexto de búsqueda. |
 | CA-02 | RF-03, RF-04 | **Dado** un plato de Bs 30 y entrega de Bs 5, **cuando** elige cantidad 2 con entrega, **entonces** el total mostrado es Bs 65 y el pedido queda `pendiente`. |
 | CA-03 | RF-23, RF-24 | **Dado** un pedido `pendiente`, **cuando** el restaurante lo acepta y luego lo marca listo y entregado, **entonces** el oficinista ve cada cambio de estado en su pantalla. |
 | CA-04 | RF-30, RNF-05 | **Dado** 1 porción restante, **cuando** dos oficinistas piden a la vez, **entonces** solo uno queda `confirmado` y el otro recibe "agotado" y el pedido no se acepta. |
@@ -221,7 +223,9 @@ Formato *Dado / Cuando / Entonces*. Cada criterio será una prueba (automática 
 | Integrante | Revisó | Fecha | Comentarios |
 |---|---|---|---|
 | Julia | ☑ | 2026-12-14 | |
-| Integrante 2 | ☐ | | |
-| Integrante 3 | ☐ | | |
+| Leo (`floworks4-eng`) | ☐ | | |
+| Vale (`valevaldeza1707-del`) | ☑ | 14-dic-2026 | Revisa los requisitos del lado cliente y el alcance actual de `/app`. |
 
 > Al aprobar: se cierran los pendientes P1–P7 (o se dejan con el valor por defecto) y se pasa a `03-plan-tecnico.md`.
+
+**Actualización de cliente v0.3 (Vale, 14-dic-2026).** La interfaz implementada no presenta un menú único compartido: muestra 8 restaurantes ficticios, permite buscar por texto o categoría, abrir la carta de cada restaurante y agregar varios platos al carrito. La vista conserva el pedido suelto, el pase semanal y el mensual como modalidades. Los filtros de presupuesto y modalidad programados deben considerarse pendientes hasta que existan datos reales y API; en la demo actual no aparecen controles separados de presupuesto ni HLP por restaurante.

@@ -3,7 +3,7 @@
 **A = Julia** (@juliapm-prog) · Lado restaurante
 
 > **Estado:** BORRADOR v0.1 — deriva de `02-especificacion.md` y `03-plan-tecnico.md`.
-> **Responsables:** se usan **Integrante A, B y C**. Al arrancar, cada persona reemplaza su letra por su nombre y su usuario de GitHub.
+> **Responsables:** Leo (`floworks4-eng`, letra B), Julia (`juliapm-prog`, letra A) y Vale (`valevaldeza1707-del`, letra C). En las tareas nuevas se usa el nombre y usuario correspondientes.
 > **Reparto vigente (13-dic-2026):** quién hace cada tarea pendiente está en [08-reparto.md](08-reparto.md); si difiere de la columna "Resp.", vale el reparto.
 > **Actualizar este archivo cuando cambie el estado de una tarea** (parte del proceso SDD real, no al final).
 
@@ -56,37 +56,37 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T02 | Tablas en Supabase (Postgres) con restricciones y seguridad por fila | RNF-04, RN7, RN8 | `supabase/migrations` | T01 | Las 11 tablas existen en el proyecto y todas tienen seguridad activada | B | M | hecho |
 | T03 | Servicios base: `clock` (real + simulado), formato `Bs`, ids, errores de dominio, tipos compartidos | RNF-07, RN2 | `src/lib`, `src/domain` | T01 | Pruebas: formato `Bs 27,50`; reloj simulado devuelve la hora fijada | C | S | ☐ |
 | T04 | Datos de demostración (`db:seed`): 4 restaurantes, 6 oficinistas, 1 admin, menús de la semana | RF-36, P6 | `src/db/seed` | T02 | `npm run db:seed` deja datos visibles; se puede repetir sin errores | B | M | ☐ |
-| T05 | Sesión simple por rol (usuarios de demo), layout base y navegación por rol | RF-37, RNF-06 | `app/`, `src/lib/session` | T03, T04 | Entrar como oficinista o restaurante muestra su menú; ruta ajena responde "no autorizado" | C | M | ☐ |
+| T05 | Sesión simple por rol (usuarios de demo), layout base y navegación por rol | RF-37, RNF-06 | `app/`, `src/lib/session` | T03, T04 | Entrar como oficinista o restaurante muestra su menú; ruta ajena responde "no autorizado" | C | M | ☑ |
 
 ### Bloque 1 — Catálogo y pedido suelto (Corte 1)
 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T10 | Repositorio y servicio de **catálogo** + API con filtros (zona, presupuesto, modalidad) | RF-01, 02 | `repositories`, `services/catalogo`, `api` | T04 | Prueba: CA-01 (filtro ≤ Bs 30 y recoger) | C | M | ☐ |
+| T10 | Repositorio y servicio de **catálogo** + API con filtros (zona, presupuesto, modalidad) | RF-01, 02 | `repositories`, `services/catalogo`, `api` | T04 | Prueba: CA-01 (filtro ≤ Bs 30 y recoger) | C | M | ☑ |
 | T11 | Pantalla **catálogo** y **detalle del restaurante** con cantidad y total en vivo | RF-01..03 | `app/(cliente)` | T10, T05 | Manual en 360 px: total Bs 65 para 2 platos + entrega (CA-02) | C | M | ☐ |
-| T12 | **Menú del día** del restaurante: servicio + API (publicar platos, porciones, cupo de pases, plato por defecto, reutilizar ayer, marcar agotado) | RF-20..22, RN10 | `services/menu`, `api` | T04 | Pruebas: publicar, reutilizar, agotar; plato por defecto válido | A | M | ☐ |
+| T12 | **Menú del día** del restaurante: servicio + API (publicar platos, porciones, cupo de pases, plato por defecto, reutilizar ayer, marcar agotado) | RF-20..22, RN10 | `services/menu`, `api` | T04 | Pruebas: publicar, reutilizar, agotar; plato por defecto válido | A | M | ◐ falta reutilizar el menú |
 | T13 | Pantalla **panel: menú del día** | RF-20..22 | `app/(restaurante)/panel/menu` | T12, T05 | Manual: un restaurante publica y el cliente lo ve en el catálogo | A | M | ☐ |
-| T14 | Servicio y API de **pedido suelto**: crear (`pendiente`), validar HLP, calcular total, cancelar mientras `pendiente` | RF-04, 12, RN2 | `services/pedidos`, `api` | T10, T12 | Pruebas: total CA-02; HLP vencida rechaza; cancelar | B | M | ☐ |
-| T15 | **Bandeja** del restaurante: aceptar/rechazar, listo, entregado (estados) + avisos al cliente | RF-23, 24, 10 | `services/pedidos`, `app/(restaurante)/panel/bandeja` | T14 | Prueba de estados válidos; manual: CA-03 con cambios visibles al cliente | A | L | ☐ |
-| T16 | **Vencimiento** automático a los 10 min (evaluación en consulta + `/api/tick`) y aviso | RF-31, RN5 | `services/pedidos`, `lib/clock` | T14, T03 | Prueba con reloj simulado: CA-05 | B | S | ☐ |
+| T14 | Servicio y API de **pedido suelto**: crear (`pendiente`), validar HLP, calcular total, cancelar mientras `pendiente` | RF-04, 12, RN2 | `services/pedidos`, `api` | T10, T12 | Pruebas: total CA-02; HLP vencida rechaza; cancelar | B | M | ◐ sin hora límite |
+| T15 | **Bandeja** del restaurante: aceptar/rechazar, listo, entregado (estados) + avisos al cliente | RF-23, 24, 10 | `services/pedidos`, `app/(restaurante)/panel/bandeja` | T14 | Prueba de estados válidos; manual: CA-03 con cambios visibles al cliente | A | L | ☑ |
+| T16 | **Vencimiento** automático a los 10 min (evaluación en consulta + `/api/tick`) y aviso | RF-31, RN5 | `services/pedidos`, `lib/clock` | T14, T03 | Prueba con reloj simulado: CA-05 | B | S | ☑ |
 | T17 | **Avisos en la app** (lista, no leídos, polling 5 s) | RF-10 | `services/avisos`, `app/(cliente)` | T15 | Manual: al aceptar/rechazar/vencer aparece el aviso al cliente | C | M | ☐ |
 
 ### Bloque 2 — Inventario seguro (Corte 2)
 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T20 | **Inventario atómico** (función de Postgres): descontar al aceptar, devolver al cancelar/rechazar/saltar | RF-30, RN1, RNF-05 | `services/inventario` | T14 | Prueba de concurrencia: dos aceptaciones por 1 porción → una sola (CA-04) | B | L | ☐ |
-| T21 | **Idempotencia** de pedidos y pagos por `idempotency_key` | RF-33, RN8 | `services/pedidos`, `pagos` | T14 | Prueba: doble envío = un pedido (CA-13) | B | S | ☐ |
+| T20 | **Inventario atómico** (función de Postgres): descontar al aceptar, devolver al cancelar/rechazar/saltar | RF-30, RN1, RNF-05 | `services/inventario` | T14 | Prueba de concurrencia: dos aceptaciones por 1 porción → una sola (CA-04) | B | L | ☑ |
+| T21 | **Idempotencia** de pedidos y pagos por `idempotency_key` | RF-33, RN8 | `services/pedidos`, `pagos` | T14 | Prueba: doble envío = un pedido (CA-13) | B | S | ☑ |
 | T22 | UI: botón con bloqueo contra doble toque + mensaje "agotado" claro | RF-30, 33 | `app/(cliente)` | T11, T20, T21 | Manual: doble toque no duplica; "agotado" se muestra | C | S | ☐ |
 
 ### Bloque 3 — Pase semanal (Corte 3)
 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T30 | Reglas puras de **pase semanal**: fechas lun–vie, feriados, precio pactado, descuento (RN0, 6, 13, 14) | RF-05, RN0, 6, 13, 14 | `src/domain/pases` | T03 | Pruebas: CA-06 (Bs 135, 5 créditos) | B | M | ☐ |
-| T31 | **Contratar pase** (transacción): validar RN7, RN10 (cupo), crear créditos, reservar porciones, registrar pago simulado | RF-05, RN7, 9, 10 | `services/pases`, `api` | T30, T20 | Pruebas: CA-06, CA-07, CA-12 | B | L | ☐ |
-| T32 | **Calendario** del cliente: elegir plato, **plato por defecto** a la HLP, estados de crédito | RF-07, 08, 32, RN3 | `services/calendario` | T31 | Pruebas: CA-08, CA-09 | B | M | ☐ |
-| T33 | **Saltar y reprogramar** (HLS, cupo, caducidad semanal) | RF-09, RN4 | `services/calendario` | T32 | Pruebas: CA-10 y caducidad (P2) | B | M | ☐ |
+| T30 | Reglas puras de **pase semanal**: fechas lun–vie, feriados, precio pactado, descuento (RN0, 6, 13, 14) | RF-05, RN0, 6, 13, 14 | `src/domain/pases` | T03 | Pruebas: CA-06 (Bs 135, 5 créditos) | B | M | ◐ sin feriados |
+| T31 | **Contratar pase** (transacción): validar RN7, RN10 (cupo), crear créditos, reservar porciones, registrar pago simulado | RF-05, RN7, 9, 10 | `services/pases`, `api` | T30, T20 | Pruebas: CA-06, CA-07, CA-12 | B | L | ☑ |
+| T32 | **Calendario** del cliente: elegir plato, **plato por defecto** a la HLP, estados de crédito | RF-07, 08, 32, RN3 | `services/calendario` | T31 | Pruebas: CA-08, CA-09 | B | M | ☑ |
+| T33 | **Saltar y reprogramar** (HLS, cupo, caducidad semanal) | RF-09, RN4 | `services/calendario` | T32 | Pruebas: CA-10 y caducidad (P2) | B | M | ◐ sin reprogramar |
 | T34 | UI **contratar pase** (detalle del restaurante) | RF-05 | `app/(cliente)/restaurante/[id]` | T31, T11 | Manual: pasa de detalle → pase contratado → calendario | C | M | ☐ |
 | T35 | UI **Mis almuerzos**: calendario lun–vie, elegir/saltar/reprogramar, pedidos y estados | RF-07..10 | `app/(cliente)/mis-almuerzos` | T32, T33, T17 | Manual: CA-09, CA-10 visibles en pantalla | C | L | ☐ |
 
@@ -95,18 +95,18 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
 | T40 | **Vista de producción**: servicio + pantalla (sueltos confirmados + créditos por plato) | RF-25 | `services/produccion`, `app/(restaurante)/panel/produccion` | T15, T32 | Prueba: 6 + 12 = 18 desglosado (CA-11) | A | M | ☐ |
-| T41 | **Pagos simulados** (QR/transferencia/efectivo), estados y registro; fallo suspende la semana siguiente | RF-34, RN9 | `services/pagos` | T31 | Prueba: CA-14 | B | M | ☐ |
+| T41 | **Pagos simulados** (QR/transferencia/efectivo), estados y registro; fallo suspende la semana siguiente | RF-34, RN9 | `services/pagos` | T31 | Prueba: CA-14 | B | M | ☑ |
 | T42 | **Comisión** al entregar: cálculo por tipo de compra y registro | RF-35, RN12 | `services/comisiones` | T15, T31 | Prueba: Bs 27 × 8 % = Bs 2,16 (CA-16) | A | S | ☐ |
-| T43 | Panel del restaurante: **pases activos e ingreso comprometido** y resumen de comisión | RF-27 (D), 35 | `app/(restaurante)/panel/pases` | T40, T42 | Manual: coincide con los datos de demo | A | M | ☐ |
-| T44 | **Precios del restaurante** (pase/mensual, descuentos) con efecto solo en contrataciones futuras | RF-26, RN0 | `services/menu`, UI panel | T31 | Prueba: cambio de precio no altera un pase vigente | A | M | ☐ |
+| T43 | Panel del restaurante: **pases activos e ingreso comprometido** y resumen de comisión | RF-27 (D), 35 | `app/(restaurante)/panel/pases` | T40, T42 | Manual: coincide con los datos de demo | A | M | ☑ |
+| T44 | **Precios del restaurante** (pase/mensual, descuentos) con efecto solo en contrataciones futuras | RF-26, RN0 | `services/menu`, UI panel | T31 | Prueba: cambio de precio no altera un pase vigente | A | M | ☑ |
 
 ### Bloque 5 — Mensual y seguridad (Corte 5)
 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T50 | **Suscripción mensual** (4 semanas), pago único o en 4 cuotas semanales, precio pactado y revisión al renovar | RF-06, RN0, 9 | `services/pases` | T31, T41, T44 | Pruebas: CA-15, cuota fallida suspende la semana siguiente | B | L | ☐ |
+| T50 | **Suscripción mensual** (4 semanas), pago único o en 4 cuotas semanales, precio pactado y revisión al renovar | RF-06, RN0, 9 | `services/pases` | T31, T41, T44 | Pruebas: CA-15, cuota fallida suspende la semana siguiente | B | L | ☑ |
 | T51 | UI **contratar mensual** y ver renovación/precio | RF-06 | `app/(cliente)` | T50, T34 | Manual: se muestra precio pactado y nuevo precio al renovar | C | M | ☐ |
-| T52 | **Aislamiento y permisos** por rol en API y páginas; validación Zod de todas las entradas | RNF-06 | `api`, `lib/session` | T05, T15, T31 | Pruebas: CA-17 (nadie ve datos ajenos) | A | M | ☐ |
+| T52 | **Aislamiento y permisos** por rol en API y páginas; validación Zod de todas las entradas | RNF-06 | `api`, `lib/session` | T05, T15, T31 | Pruebas: CA-17 (nadie ve datos ajenos) | A | M | ☑ |
 | T53 | Historial de pedidos y gasto acumulado del cliente *(deseable)* | RF-11 | `app/(cliente)` | T35 | Manual | C | S | ☐ |
 
 ### Bloque 6 — Admin demo, calidad y release (Corte 6)
@@ -142,7 +142,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T86 | Datos ficticios (8 restaurantes) y pedidos simulados con las reglas del dominio | RF-36 | `src/data/semilla.ts`, `src/domain/simulacion.ts` | T82 | Prueba: la semilla nunca deja porciones negativas | B | M | en revisión |
 | T87 | Página principal como pitch: por qué mediodía, datos con fuente, por qué de los precios y modelo de ingresos con GSAP | Defensa | `src/components/landing`, `src/data/pitch.ts`, `src/domain/proyeccion.ts`, `docs/07-pitch.md` | T81 | Cada cifra tiene fuente; la proyección tiene pruebas; se recorre en 2 minutos | A (lidera), todos | L | en revisión |
 | T83 | Revisión de accesibilidad y rendimiento (contraste, teclado, `prefers-reduced-motion`, peso) | RNF-06 | Todo el frontend | T81, T82 | Lista de verificación en `docs/05-validacion.md` | A | S | ☐ |
-| T84 | Conectar el frontend a la API real cuando exista (reemplazar `src/store` por llamadas a `api/`) | Integración | `src/store` | T14, T31 | Mismas pantallas funcionando con SQLite | B | M | ☐ |
+| T84 | Conectar el frontend a la API real cuando exista (reemplazar `src/store` por llamadas a `api/`) | Integración | `src/store` | T14, T31 | Mismas pantallas funcionando con SQLite | B | M | ☑ |
 
 > Esta primera versión se adelantó para validar la experiencia con usuarios antes del backend. La lógica de `src/domain` ya tiene pruebas y la reutilizarán T14, T20 y T31.
 

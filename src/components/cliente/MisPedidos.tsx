@@ -19,6 +19,7 @@ const NOMBRE: Record<EstadoPedido, string> = {
   entregado: "Entregado",
   rechazado: "Rechazado",
   cancelado: "Cancelado",
+  vencido: "Vencido",
 };
 
 export function MisPedidos() {

@@ -1,6 +1,6 @@
 # 06 · Branding y animación del logo
 
-> **Estado:** v0.1 · Paleta A (tinta y sol) elegida por el equipo. Nombre: **mediodía** (nombre de trabajo).
+> **Estado:** v0.1 · Paleta A (tinta y sol) elegida por el equipo. Nombre definitivo: **Mediodía**.
 
 ## 1. Idea de marca
 
