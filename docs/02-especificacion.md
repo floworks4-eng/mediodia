@@ -216,9 +216,8 @@ Formato *Dado / Cuando / Entonces*. Cada criterio será una prueba (automática 
 
 | Integrante | Revisó | Fecha | Comentarios |
 |---|---|---|---|
-| Integrante 1 | ☐ | | |
-| Integrante 2 | ☐ | | |
-| Integrante 3 | ☐ | | |
+| Julia | ☑ | 2026-12-14 | |
+| Leo (`floworks4-eng`) | ☐ | | |
 | Vale (`valevaldeza1707-del`) | ☑ | 14-dic-2026 | Revisa los requisitos del lado cliente y el alcance actual de `/app`. |
 
 > Al aprobar: se cierran los pendientes P1–P7 (o se dejan con el valor por defecto) y se pasa a `03-plan-tecnico.md`.

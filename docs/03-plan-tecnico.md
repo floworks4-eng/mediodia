@@ -218,11 +218,10 @@ Cada corrida deja evidencia (salida de consola y capturas) en `docs/05-validacio
 
 ## 12. Aprobación
 
-| Integrante | Revisó y comprende | Fecha |
-|---|---|---|
-| Integrante 1 | ☐ | |
-| Integrante 2 | ☐ | |
-| Integrante 3 | ☐ | |
+| Integrante | Revisó y comprende | Fecha | Comentarios |
+|---|---|---|---|
+| Julia | ☑ | 2026-12-14 | |
+| Leo (`floworks4-eng`) | ☐ | | |
 | Vale (`valevaldeza1707-del`) | ☑ | 14-dic-2026 | Revisa las pantallas móviles, el demo y la estrategia E2E. |
 
 > Al aprobar: se escribe `04-tareas.md` (tareas pequeñas con responsable, dependencias y criterio de terminado) y se configura el repositorio GitFlow.
