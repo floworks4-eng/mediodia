@@ -1,7 +1,7 @@
-# Mediodia
+# Mediodía
 
 > **Estado:** v0.3 de demostración, **solo frontend** (sin backend). Los datos viven en el navegador y los restaurantes son ficticios; la base de datos ya está creada en Supabase y el backend llega en los siguientes cortes.
-> **Nombre definitivo:** Mediodia.
+> **Nombre definitivo:** Mediodía.
 
 Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restaurantes publican su menú del día** y **oficinistas aseguran su almuerzo** con tres formas de compra: pedido del día, pase semanal y suscripción mensual. El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
 

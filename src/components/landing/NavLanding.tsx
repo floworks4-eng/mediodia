@@ -26,7 +26,7 @@ export function NavLanding() {
   return (
     <header ref={raiz} className={styles.nav}>
       <div className={styles.navInterior}>
-        <Link href="/" aria-label="Mediodia, inicio">
+        <Link href="/" aria-label="mediodía, inicio">
           <Logotipo animacion="nav" />
         </Link>
         <nav className={styles.navLinks} aria-label="Secciones">

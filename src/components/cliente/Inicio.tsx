@@ -123,7 +123,7 @@ export function Inicio() {
         <input
           value={texto}
           onChange={(e) => filtrar(() => setTexto(e.target.value))}
-          placeholder="Silpancho, Sopocachi, vegetariano…"
+          placeholder="Silpancho, casera, vegetariano…"
           type="search"
         />
       </label>

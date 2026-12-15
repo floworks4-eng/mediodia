@@ -16,7 +16,7 @@
 
 ## 1. Descripción y objetivo
 
-**Producto: _Mediodia_**. Plataforma web para el piloto del **Centro de La Paz**, adaptable a celular.
+**Producto: _Mediodía_**. Plataforma web para el piloto del **Centro de La Paz**, adaptable a celular.
 
 Aplicación web adaptable a celular donde **pequeños restaurantes de La Paz publican su menú del día** y **oficinistas de una zona de oficinas aseguran su almuerzo** de tres maneras: pedido del día, **pase semanal** (5 almuerzos, lunes–viernes) y **suscripción mensual** (4 semanas).
 
@@ -164,9 +164,15 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 **Pendientes → CERRADOS con el valor por defecto (decisión del equipo)**
 | ID | Pregunta | Decisión (valor por defecto adoptado) |
 |---|---|---|
-| P1 | Nombre definitivo y zona piloto concreta (D5). | Nombre: *Mediodia*; zona piloto: **Centro de La Paz**. |
+| P1 | Nombre definitivo y zona piloto concreta (D5). | Nombre: *Mediodía*; zona piloto: **Centro de La Paz**. |
+| P2 | ¿Un día saltado y no reprogramado **caduca** o se traslada a la semana siguiente? | Caduca (protege al restaurante). Ver en entrevistas. |
+| P3 | ¿El restaurante puede **rechazar** una contratación de pase aunque haya cupo? | No en MVP. |
+| P4 | ¿Qué modalidades hay: solo **recoger** o también entrega del restaurante? | Ambas, entrega con costo fijo definido por el restaurante. |
+| P5 | ¿La suscripción mensual incluye plato único o varios? | Igual que el pase, con elección diaria. |
+| P6 | ¿Cuántos restaurantes y usuarios de demostración? | 4 restaurantes, 6 oficinistas, 1 admin. |
+| P7 | ¿Se registra a usuarios nuevos o solo usuarios de demo? | Solo usuarios de demo con registro simple opcional. |
 
-**Decisión confirmada por el usuario:** el nombre definitivo será **Mediodia** (sin tilde) y el piloto se ubicará en el **Centro de La Paz**.
+**Decisión del equipo:** el nombre es **mediodía** y el piloto se ubica en el **Centro de La Paz**.
 
 ## 12. Criterios de aceptación
 

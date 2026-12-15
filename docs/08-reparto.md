@@ -180,4 +180,4 @@ Abre http://localhost:3000 (presentación), `/app` (cliente) y `/negocio` (resta
 - No inventar entrevistas ni datos: si algo no se pudo comprobar, se escribe "sin verificar".
 - No publicar nombres completos ni teléfonos de las personas entrevistadas sin su permiso.
 
-> **Decisiones confirmadas:** nombre definitivo **Mediodia** y zona piloto **Centro de La Paz**.
+> **Decisiones del equipo:** nombre definitivo **Mediodía** y zona piloto **Centro de La Paz**.

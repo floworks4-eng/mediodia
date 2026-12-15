@@ -192,7 +192,7 @@ Reglas: citar la fuente y la fecha de cada dato; marcar lo que sea estimación.
 | D2 | ¿3 modelos o 2 (mensual pagado en cuotas semanales)? | 3 modelos; mensual con opción de cuotas |
 | D3 | "B2B": ¿solo restaurante paga o también empresas? | Solo restaurante en el MVP |
 | D4 | Moneda y precios reales | Validar en entrevistas |
-| D5 | Zona piloto y nombre | **Centro de La Paz**; nombre definitivo: **Mediodia**. |
+| D5 | Zona piloto y nombre | **Centro de La Paz**; nombre definitivo: **Mediodía**. |
 | D6 | Tecnología | Next.js + TypeScript + SQLite (demo) |
 | **D7** | ~~Ciudad del piloto~~ → **La Paz, Bolivia (definido)**. Moneda Bs. | ✔ Cerrada |
 | **D8** | Dado el riesgo de inflación: ¿el modelo central es el **pase semanal** y el mensual lleva ajuste de precio? | ✔ **Aprobado**: pase semanal = modelo central y producto estrella del demo; mensual = 4 semanas con precio de la primera semana y revisión al renovar; pedido del día = puerta de entrada. |

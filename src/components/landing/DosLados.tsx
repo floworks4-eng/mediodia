@@ -134,7 +134,7 @@ export function DosLados() {
       </div>
 
       <div className={styles.solucion}>
-        <p className={styles.solucionTitulo}>Mediodia conecta a los dos antes del mediodía:</p>
+        <p className={styles.solucionTitulo}>mediodía conecta a los dos antes del mediodía:</p>
         <ul>
           {SOLUCION.map((s) => (
             <li key={s} data-solucion="">

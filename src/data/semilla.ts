@@ -5,7 +5,7 @@ import { pedidoEntrante } from "@/domain/simulacion";
 import type { Categoria, EstadoDemo, Plato, Restaurante, Seccion, VentaDia } from "@/domain/tipos";
 import { generador, hash } from "@/lib/aleatorio";
 
-export const VERSION_DATOS = 2;
+export const VERSION_DATOS = 3;
 
 // Paleta de ingredientes para las ilustraciones de platos.
 const C = {
@@ -91,7 +91,7 @@ const RESTAURANTES: Restaurante[] = [
       categoria: "casera",
       etiquetas: ["Casera", "Sopa incluida"],
       zona: "Centro de La Paz",
-      direccion: "Av. 6 de Agosto 2340",
+      direccion: "Calle Potosí 940",
       descripcion: "Cocina de casa con sopa del día, segundo y refresco hervido.",
       rating: 4.8,
       resenas: 412,
@@ -195,7 +195,7 @@ const RESTAURANTES: Restaurante[] = [
       categoria: "vegetariana",
       etiquetas: ["Vegetariano", "Granos andinos"],
       zona: "Centro de La Paz",
-      direccion: "Calle 21 de Calacoto 8120",
+      direccion: "Calle Ayacucho 312",
       descripcion: "Menú vegetariano con quinua, tarwi y verduras de temporada.",
       rating: 4.9,
       resenas: 238,
@@ -243,7 +243,7 @@ const RESTAURANTES: Restaurante[] = [
       categoria: "parrilla",
       etiquetas: ["Parrilla", "Al carbón"],
       zona: "Centro de La Paz",
-      direccion: "Av. Saavedra 1720",
+      direccion: "Calle Yanacocha 540",
       descripcion: "Carnes a la parrilla con guarniciones caseras al mediodía.",
       rating: 4.6,
       resenas: 521,
@@ -283,7 +283,7 @@ const RESTAURANTES: Restaurante[] = [
       categoria: "tipica",
       etiquetas: ["Típica", "Económico"],
       zona: "Centro de La Paz",
-      direccion: "Calle Colombia 450",
+      direccion: "Calle Loayza 250",
       descripcion: "Almuerzo económico y abundante para oficinas del centro.",
       rating: 4.5,
       resenas: 1203,
@@ -330,7 +330,7 @@ const RESTAURANTES: Restaurante[] = [
       categoria: "saludable",
       etiquetas: ["Saludable", "Proteína"],
       zona: "Centro de La Paz",
-      direccion: "Av. Hernando Siles 5320",
+      direccion: "Calle Mercado 1328",
       descripcion: "Bowls balanceados para volver liviano a la oficina.",
       rating: 4.8,
       resenas: 190,
@@ -418,7 +418,7 @@ const RESTAURANTES: Restaurante[] = [
       categoria: "casera",
       etiquetas: ["Casera", "Sabor de los Yungas"],
       zona: "Centro de La Paz",
-      direccion: "Calle 16 de Achumani 320",
+      direccion: "Calle Socabaya 265",
       descripcion: "Recetas de los Yungas: yuca, plátano y café de altura.",
       rating: 4.7,
       resenas: 156,
@@ -503,12 +503,12 @@ export function semilla(): EstadoDemo {
     usuarioId: "u-ana",
     restauranteActivoId: "casa-illimani",
     usuarios: [
-      { id: "u-ana", nombre: "Ana Quispe", detalle: "Torre Ketal · Calacoto" },
+      { id: "u-ana", nombre: "Ana Quispe", detalle: "Torre Ketal · Calle Yanacocha" },
       { id: "u-diego", nombre: "Diego Mamani", detalle: "Edificio Alianza · Centro" },
-      { id: "u-lucia", nombre: "Lucía Vargas", detalle: "Sopocachi" },
-      { id: "u-marco", nombre: "Marco Choque", detalle: "San Jorge" },
-      { id: "u-sofia", nombre: "Sofía Rojas", detalle: "Miraflores" },
-      { id: "u-tomas", nombre: "Tomás Flores", detalle: "Obrajes" },
+      { id: "u-lucia", nombre: "Lucía Vargas", detalle: "Calle Mercado" },
+      { id: "u-marco", nombre: "Marco Choque", detalle: "Calle Comercio" },
+      { id: "u-sofia", nombre: "Sofía Rojas", detalle: "Calle Ayacucho" },
+      { id: "u-tomas", nombre: "Tomás Flores", detalle: "Calle Loayza" },
     ],
     restaurantes: RESTAURANTES.map((r) => ({ ...r, platos: r.platos.map((p) => ({ ...p })) })),
     pedidos: [],
