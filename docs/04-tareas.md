@@ -94,7 +94,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T40 | **Vista de producción**: servicio + pantalla (sueltos confirmados + créditos por plato) | RF-25 | `services/produccion`, `app/(restaurante)/panel/produccion` | T15, T32 | Prueba: 6 + 12 = 18 desglosado (CA-11) | A | M | 🔄 |
+| T40 | **Vista de producción**: servicio + pantalla (sueltos confirmados + créditos por plato) | RF-25 | `services/produccion`, `app/(restaurante)/panel/produccion` | T15, T32 | Prueba: 6 + 12 = 18 desglosado (CA-11) | A | M | ☑ |
 | T41 | **Pagos simulados** (QR/transferencia/efectivo), estados y registro; fallo suspende la semana siguiente | RF-34, RN9 | `services/pagos` | T31 | Prueba: CA-14 | B | M | ☑ |
 | T42 | **Comisión** al entregar: cálculo por tipo de compra y registro | RF-35, RN12 | `services/comisiones` | T15, T31 | Prueba: Bs 27 × 8 % = Bs 2,16 (CA-16) | A | S | 🔄 |
 | T43 | Panel del restaurante: **pases activos e ingreso comprometido** y resumen de comisión | RF-27 (D), 35 | `app/(restaurante)/panel/pases` | T40, T42 | Manual: coincide con los datos de demo | A | M | ☑ |

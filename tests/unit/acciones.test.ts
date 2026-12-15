@@ -82,6 +82,16 @@ describe("pases", () => {
     expect(ejecutar(e, ana, contratar).error).toContain("Ya tienes un pase");
   });
 
+  it("CA-08: sin elegir plato, pasada la hora límite se cocina el plato por defecto", () => {
+    const e = ok(limpio(), ana, contratar);
+    const tarde = { ...e, reloj: { dia: 0 as const, hora: "10:30" } };
+    const r = tarde.restaurantes[0];
+    const linea = produccion(tarde, r.id, 0).find((l) => l.plato.id === r.platoDefectoId);
+    expect(linea?.pases).toBe(1);
+    const cambiar: Accion = { tipo: "elegir", paseId: e.pases[0].id, dia: 0, platoId: "casa-illimani-p2" };
+    expect(ejecutar(tarde, ana, cambiar).error).toContain("10:30");
+  });
+
   it("CA-09: cambiar plato antes de la hora límite sí, después no; saltar usa la suya", () => {
     const e = ok(limpio(), ana, contratar);
     const paseId = e.pases[0].id;
