@@ -1,7 +1,7 @@
 # 01 · Enfoque, Business Model Canvas y análisis de competidores
 
 > Documento de **planteamiento** (no hay código aún). Complementa `00-descubrimiento.md`.
-> Todo lo marcado con ⚠️ es una **hipótesis o dato a verificar** en su ciudad antes de la spec.
+> Todo lo marcado como "por verificar" es una **hipótesis o dato a verificar** en su ciudad antes de la spec.
 
 ---
 
@@ -61,7 +61,7 @@
 | **2. Propuesta de valor** | A: almuerzo recurrente, económico y confirmado. B: demanda predecible, un solo panel, menos desperdicio, nuevos clientes. (Ver §2.) |
 | **3. Canales** | Enlace/QR en edificios y oficinas de la zona; cartel en el mostrador de cada restaurante; WhatsApp de grupos de oficina; web móvil adaptable (PWA opcional). |
 | **4. Relación con clientes** | Autoservicio en la app; onboarding asistido a cada restaurante (cara a cara); recordatorios por la app; soporte por WhatsApp en el piloto. |
-| **5. Fuentes de ingreso** | ⚠️ **Comisión por almuerzo completado**: 10 % pedido suelto, 8 % pase semanal, 6 % suscripción mensual (supuestos). *Alternativas a validar:* suscripción fija mensual al restaurante; destacado de menú pagado. |
+| **5. Fuentes de ingreso** | Por verificar: **Comisión por almuerzo completado**: 10 % pedido suelto, 8 % pase semanal, 6 % suscripción mensual (supuestos). *Alternativas a validar:* suscripción fija mensual al restaurante; destacado de menú pagado. |
 | **6. Recursos clave** | Plataforma web; base de restaurantes de la zona; datos de pedidos y demanda; equipo de 3 personas; relación de confianza con los dueños. |
 | **7. Actividades clave** | Captar y activar restaurantes; mantener menús y porciones al día; operar el ciclo del pedido; control de porciones sin sobreventa; medir conversión y recompra. |
 | **8. Alianzas clave** | Restaurantes locales; administraciones de edificios/coworkings (difusión); futuro: pasarela de pagos y empresas con beneficios de alimentación. |
@@ -95,7 +95,7 @@
 | Otras apps menores | Pídeme, Dinki, Patio Service, Ready Delivery (mencionadas en estudio de la UMSA y tiendas de apps). | [Pídeme](https://pideme.online/bolivia), [UMSA](https://ojs.umsa.bo/index.php/umbrales/article/download/954/1055/2633) |
 | **Suscripción semanal de almuerzos** | **No se encontró** ningún servicio equivalente en La Paz (búsqueda limitada; puede existir vía WhatsApp/Facebook/Instagram). | — |
 
-**Comisiones.** No hay cifra pública para Bolivia. Referencias de otros países: ~15–20 % con envío propio y ~25–30 % con logística de la app ([guía](https://noticiasffha.com.ar/cuanto-cobra-pedidos-ya-a-los-restaurantes-por-cada-pedido/), [Perú Retail](https://www.peru-retail.com/el-70-de-cevicherias-contratan-repartidores-propios-por-altas-comisiones-en-apps-de-delivery/)). ⚠️ **Hay que preguntar a 2–3 restaurantes de La Paz cuánto pagan realmente.**
+**Comisiones.** No hay cifra pública para Bolivia. Referencias de otros países: ~15–20 % con envío propio y ~25–30 % con logística de la app ([guía](https://noticiasffha.com.ar/cuanto-cobra-pedidos-ya-a-los-restaurantes-por-cada-pedido/), [Perú Retail](https://www.peru-retail.com/el-70-de-cevicherias-contratan-repartidores-propios-por-altas-comisiones-en-apps-de-delivery/)). Por verificar: **Hay que preguntar a 2–3 restaurantes de La Paz cuánto pagan realmente.**
 
 **Precios y contexto económico**
 - Almuerzo en comedor popular: subió de **Bs 25 a Bs 35** en el mercado Yungas (jun. 2026) por costo de insumos ([Correo del Sur](https://correodelsur.com/economia/20260603/precios-de-alimentos-se-quintuplicaron-en-la-paz.html)).
@@ -103,10 +103,10 @@
 - Inflación 2025: **20,4 %** acumulada; el "almuerzo" aparece entre los rubros que más empujan la inflación mensual ([CERES](https://ceresbolivia.org/wp-content/uploads/2026/05/INFLACION-CANASTA-FAMILIAR-Y-CONFLICTIVIDAD-SOCIAL-EN-BOLIVIA-2026-CERES-PABLO-CUBA.pdf)). Hay episodios de desabastecimiento y protestas que afectan mercados ([Los Tiempos](https://www.lostiempos.com/actualidad/economia/20260607/desabastecimiento-maple-huevo-se-vende-bs-70-paz-alto)).
 
 **Implicancias para nuestro modelo (importantes)**
-1. **Espacio libre real:** nadie visible ofrece pase semanal/mensual de almuerzo de barrio en La Paz. Es nuestra cuña (⚠️ confirmar con búsqueda en redes).
+1. **Espacio libre real:** nadie visible ofrece pase semanal/mensual de almuerzo de barrio en La Paz. Es nuestra cuña (por verificar: confirmar con búsqueda en redes).
 2. **Riesgo de precio fijo:** con inflación alta y precios que saltan en semanas, **un precio mensual congelado puede dejar al restaurante en pérdida**. Esto favorece el **pase semanal** como modelo central y obliga a que el mensual tenga **cláusula de ajuste** (revisión de precio cada mes, o por 4 semanas con precio de la primera semana).
 3. **Logística costosa:** el delivery empuja la comisión al 25–30 %; nuestra recogida a pie/entrega del propio restaurante es una ventaja de costo.
-4. **Pagos locales:** en el demo, simular **QR bancario / transferencia / efectivo al recoger** (⚠️ verificar métodos más usados con los entrevistados). Sin pasarela real.
+4. **Pagos locales:** en el demo, simular **QR bancario / transferencia / efectivo al recoger** (por verificar: verificar métodos más usados con los entrevistados). Sin pasarela real.
 5. **Precios de demo en Bs** (supuestos): almuerzo **Bs 30**; pase semanal **Bs 135** (Bs 27 c/u, −10 %); mensual **Bs 510** (Bs 25,50 c/u, −15 %).
 
 ### 4.0.1 Categorías (marco general)
@@ -117,7 +117,7 @@
 
 | Categoría | Ejemplos (verificar disponibilidad local) | Qué hacen bien | Dónde fallan para nuestro caso |
 |---|---|---|---|
-| **A. Apps de delivery generalistas** | PedidosYa, Rappi, Uber Eats, iFood, Glovo | Enorme base de usuarios, repartidores, pagos integrados | ⚠️ Comisiones altas al restaurante (reportadas entre ~15–30 %) y costo de envío al cliente; no premian la recurrencia; poco pensadas para menú del día barato |
+| **A. Apps de delivery generalistas** | PedidosYa, Rappi, Uber Eats, iFood, Glovo | Enorme base de usuarios, repartidores, pagos integrados | Por verificar: Comisiones altas al restaurante (reportadas entre ~15–30 %) y costo de envío al cliente; no premian la recurrencia; poco pensadas para menú del día barato |
 | **B. WhatsApp / llamada directa** | El "canal" real que usan hoy la mayoría de comedores | Gratis, familiar, sin fricción | Sin catálogo comparable, sin estados, todo repetido a mano, pedidos perdidos, sin control de porciones |
 | **C. Suscripciones de comida / viandas** | Planes de comida saludable, viandas semanales, kits de comida | Ya educaron al mercado en pagar por semana/mes | Suelen ser caros, de un solo proveedor, entrega a domicilio programada, no son menú del día de barrio |
 | **D. Beneficios corporativos de alimentación** | Tarjetas/vales de comida de empresa (tipo Sodexo, Edenred y similares) | Ya existen presupuestos de almuerzo en empresas | Es medio de pago, no resuelve descubrir ni gestionar el pedido; el restaurante pequeño a veces no los acepta |
@@ -192,7 +192,7 @@ Reglas: citar la fuente y la fecha de cada dato; marcar lo que sea estimación.
 | D2 | ¿3 modelos o 2 (mensual pagado en cuotas semanales)? | 3 modelos; mensual con opción de cuotas |
 | D3 | "B2B": ¿solo restaurante paga o también empresas? | Solo restaurante en el MVP |
 | D4 | Moneda y precios reales | Validar en entrevistas |
-| D5 | Zona piloto y nombre | Definir antes de investigar competidores |
+| D5 | Zona piloto y nombre | **Centro de La Paz**; nombre definitivo: **Mediodía**. |
 | D6 | Tecnología | Next.js + TypeScript + SQLite (demo) |
 | **D7** | ~~Ciudad del piloto~~ → **La Paz, Bolivia (definido)**. Moneda Bs. | ✔ Cerrada |
 | **D8** | Dado el riesgo de inflación: ¿el modelo central es el **pase semanal** y el mensual lleva ajuste de precio? | ✔ **Aprobado**: pase semanal = modelo central y producto estrella del demo; mensual = 4 semanas con precio de la primera semana y revisión al renovar; pedido del día = puerta de entrada. |

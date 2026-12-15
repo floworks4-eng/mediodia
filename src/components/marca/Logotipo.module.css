@@ -1,0 +1,40 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  color: var(--tinta);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  user-select: none;
+}
+
+.oscuro {
+  color: var(--papel);
+}
+
+.chico {
+  font-size: 22px;
+}
+.medio {
+  font-size: 40px;
+}
+.grande {
+  font-size: clamp(48px, 9vw, 112px);
+}
+
+.palabra {
+  display: inline-flex;
+}
+
+.mascara {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.18em 0 0.08em;
+  margin: -0.18em 0 -0.08em;
+}
+
+.letra {
+  display: inline-block;
+  will-change: transform;
+}
