@@ -6,7 +6,7 @@ import { Contador } from "@/components/ui/Contador";
 import { Icono } from "@/components/ui/Icono";
 import { IlustracionPlato } from "@/components/ui/IlustracionPlato";
 import { metricas, TASA_COMISION } from "@/domain/metricas";
-import { buscarRestaurante } from "@/domain/operaciones";
+import { buscarRestaurante, produccion } from "@/domain/operaciones";
 import { bs } from "@/lib/formato";
 import { EASE, entrar, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
 import { useDemo } from "@/store/demo";
@@ -21,6 +21,7 @@ export function Resumen() {
   const r = buscarRestaurante(estado, estado.restauranteActivoId)!;
   const m = metricas(estado, r.id)!;
   const raiz = useRef<HTMLDivElement>(null);
+  const porCocinar = produccion(estado, r.id, estado.reloj.dia).filter((l) => l.total > 0);
   const maxTop = Math.max(1, ...m.topPlatos.map((t) => t.cantidad));
 
   useGSAP(
@@ -119,6 +120,19 @@ export function Resumen() {
           <strong className="num">{m.porcionesVendidas}</strong> de {m.porcionesTotales} preparadas · cocinar
           hoy: <strong className="num">{m.cocinarHoy}</strong> (pedidos + pases)
         </p>
+        <ul className={styles.cocinar} aria-label="Porciones por cocinar, por plato">
+          {porCocinar.map((l) => (
+            <li key={l.plato.id}>
+              <span>
+                {l.plato.nombre}
+                <small>
+                  {l.sueltos} {l.sueltos === 1 ? "suelta" : "sueltas"} · {l.pases} de pases
+                </small>
+              </span>
+              <strong className="num">{l.total}</strong>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section data-tarjeta="" className={`${styles.tarjeta} ${styles.semana}`}>

@@ -98,7 +98,7 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 | RF-22 | Consultar si un plato está agotado y reponer porciones desde la carta. La copia del menú anterior queda pendiente. | M |
 | RF-23 | Recibir y ver en una **bandeja** los pedidos del día con su estado; **aceptar o rechazar** pedidos sueltos. | M |
 | RF-24 | Avanzar un pedido confirmado a `listo` y luego a `entregado`. | M |
-| RF-25 | Consultar en el resumen «Cocinar hoy», suma de porciones de pedidos aceptados y créditos activos del día. El desglose por plato queda pendiente (CA-11). | M |
+| RF-25 | Consultar en el resumen «Cocinar hoy», suma de porciones de pedidos aceptados y créditos activos del día, con desglose por plato (CA-11). | M |
 | RF-26 | Definir el precio del pase semanal y mensual de su restaurante (afecta solo contrataciones futuras). | M |
 | RF-27 | Ver los pases/suscripciones activos y los ingresos comprometidos de la semana. | D |
 

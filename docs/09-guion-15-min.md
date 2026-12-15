@@ -84,7 +84,7 @@ Somos honestos con el proceso: una primera demo visual salió antes de que los t
 
 ## 11:00–13:00 · Validación y futuro · JULIA
 
-*(Abrir `docs/05-validacion.md`.)* Cada criterio de aceptación tiene su resultado y su evidencia. Tenemos 47 pruebas automáticas que pasan, la app se instaló desde cero y se revisó a 360 píxeles. Los criterios que no cumplimos están marcados como no implementados.
+*(Abrir `docs/05-validacion.md`.)* Cada criterio de aceptación tiene su resultado y su evidencia. Tenemos 48 pruebas automáticas que pasan, la app se instaló desde cero y se revisó a 360 píxeles. Los criterios que no cumplimos están marcados como no implementados.
 
 Aprendimos que una pantalla que se ve bien no garantiza que la regla funcione, y que hay que comprobar las cifras: algunas no pudimos verificarlas.
 
