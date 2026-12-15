@@ -119,7 +119,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T63 | **README**: producto, integrantes, tecnologías, instalación en ≤ 3 comandos, usuarios de demo | RNF-03, CA-18 | `README.md` | T04 | Una persona ajena instala siguiendo solo el README | A | S | ☑ |
 | T64 | **Documento de validación**: matriz CA→prueba→resultado→evidencia; errores hallados y corregidos | Validación | `docs/05-validacion.md` | T61 | Todas las filas CA-01..19 con resultado y evidencia | B | M | 🔄 |
 | T65 | **Prueba con usuarios reales** (1–2 oficinistas y 1 restaurante) y registro de comentarios | Validación | `docs/entrevistas.md` | T35, T43 | Notas con mejoras aplicadas o registradas | todos | M | ☐ |
-| T66 | **Release**: rama `release/v1.0.0`, congelar cambios, correcciones finales, merge a `main` y `develop`, tag `v1.0.0` | Proceso | Git | T61..T65 | Tag visible en GitHub; app instala desde `main` | A | S | ☐ |
+| T66 | **Release**: rama `release/v1.0.0`, congelar cambios, correcciones finales, merge a `main` y `develop`, tag `v1.0.0` | Proceso | Git | T61..T65 | Tag visible en GitHub; app instala desde `main` | A | S | ☑ |
 
 ### Bloque 7 — Presentación (todos)
 

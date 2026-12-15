@@ -1,6 +1,6 @@
 # Mediodía
 
-> **Estado:** v0.3 de demostración. Las pantallas usan una API con las reglas en el servidor y Postgres (Supabase) como base opcional; sin configurarla, los datos viven en el navegador. Los restaurantes son ficticios y los pagos se simulan.
+> **Estado:** v1.0.0, versión de demostración. Las pantallas usan una API con las reglas en el servidor y Postgres (Supabase) como base opcional; sin configurarla, los datos viven en el navegador. Los restaurantes son ficticios y los pagos se simulan.
 > **Nombre definitivo:** Mediodía.
 
 Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restaurantes publican su menú del día** y **oficinistas aseguran su almuerzo** con tres formas de compra: pedido del día, pase semanal y suscripción mensual. El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
