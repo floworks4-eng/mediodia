@@ -104,7 +104,7 @@ export function ShellCliente({ children }: { children: ReactNode }) {
       <div className={styles.shell}>
         <FondoVivo />
         <header className={`${styles.cabecera} vidrio`}>
-          <Link href="/" aria-label="mediodía, inicio">
+          <Link href="/" aria-label="Mediodia, inicio">
             <Logotipo animacion="nav" />
           </Link>
           <span className={styles.ubicacion}>

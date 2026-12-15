@@ -1,7 +1,7 @@
 # 04 · Tareas (TASKS)
 
 > **Estado:** BORRADOR v0.1 — deriva de `02-especificacion.md` y `03-plan-tecnico.md`.
-> **Responsables:** se usan **Integrante A, B y C**. Al arrancar, cada persona reemplaza su letra por su nombre y su usuario de GitHub.
+> **Responsables:** Leo (`floworks4-eng`, letra B), Julia (`juliapm-prog`, letra A) y Vale (`valevaldeza1707-del`, letra C). En las tareas nuevas se usa el nombre y usuario correspondientes.
 > **Reparto vigente (13-dic-2026):** quién hace cada tarea pendiente está en [08-reparto.md](08-reparto.md); si difiere de la columna "Resp.", vale el reparto.
 > **Actualizar este archivo cuando cambie el estado de una tarea** (parte del proceso SDD real, no al final).
 

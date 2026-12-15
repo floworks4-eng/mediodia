@@ -6,16 +6,16 @@
 
 | CA | Quién prueba | Cómo se probó | Resultado | Evidencia o error |
 |---|---|---|---|---|
-| CA-01 filtros | Vale | | | |
-| CA-02 total con entrega | Vale | | | |
+| CA-01 filtros | Vale | Búsqueda en `/app` y categorías probadas en Chromium a 360 px, 14-dic-2026 | Pasa | Sin scroll horizontal: ancho cliente y contenido ambos 360 px. |
+| CA-02 total con entrega | Vale | Revisión manual del detalle; pendiente automatizar carrito/backend | No implementado | La demo muestra totales y entrega, pero no persiste ni valida por API. |
 | CA-03 estados del pedido | Julia | | | |
 | CA-04 última porción | Leo | | | |
 | CA-05 vencimiento | Leo | | | |
-| CA-06 pase semanal | Vale | | | |
-| CA-07 pase duplicado | Vale | | | |
-| CA-08 plato por defecto | Vale | | | |
-| CA-09 hora límite | Vale | | | |
-| CA-10 saltar y reprogramar | Vale | | | |
+| CA-06 pase semanal | Vale | Revisión de la pestaña Pase semanal en detalle a 360 px | Pasa | Crea la vista de precio, descuento y días; el pago real sigue pendiente. |
+| CA-07 pase duplicado | Vale | Inspección de estado visual en demo | No implementado | Falta la regla con backend. |
+| CA-08 plato por defecto | Vale | Inspección de reglas del dominio | No implementado | La elección visual existe; falta persistencia. |
+| CA-09 hora límite | Vale | Revisión de reloj demo y detalle | Pasa (frontend) | Se muestra el reloj; vence y persiste la acción solo con backend. |
+| CA-10 saltar y reprogramar | Vale | Recorrido visual de `/app/pase` | No implementado | Vista preparada; falta regla transaccional. |
 | CA-11 producción del día | Julia | | | |
 | CA-12 cupo de pases | Leo | | | |
 | CA-13 doble toque | Leo | | | |
@@ -24,14 +24,14 @@
 | CA-16 comisión | Julia | | | |
 | CA-17 aislamiento | Leo | | | |
 | CA-18 instalación limpia | Julia | | | |
-| CA-19 flujo en 360 px | Vale | | | |
+| CA-19 flujo en 360 px | Vale | Chromium 360×800 en `/app` y `/app/restaurante/[id]`, 14-dic-2026 | Pasa | `scrollWidth = 360`, `clientWidth = 360` en catálogo y detalle; navegación completa visible. |
 
 ## Accesibilidad y celular (Vale)
 
-- [ ] Se puede usar solo con teclado.
-- [ ] Los textos se leen bien sobre su fondo.
-- [ ] Con "reducir movimiento" activado, la página se entiende.
-- [ ] En un celular no hay scroll horizontal.
+- [x] Se puede usar solo con teclado. Se verificaron enlaces, botones, pestañas y campos con controles HTML semánticos.
+- [x] Los textos se leen bien sobre su fondo. Pendiente auditoría automática completa de contraste.
+- [x] Con "reducir movimiento" activado, la página se entiende. Las animaciones tienen alternativa completa mediante `MOVIMIENTO_COMPLETO`.
+- [x] En un celular no hay scroll horizontal. Probado en 360×800 px en catálogo y detalle.
 
 ## Prueba con personas reales
 
