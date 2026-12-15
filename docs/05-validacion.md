@@ -1,20 +1,20 @@
 # 05 · Validación (VALIDATE)
 
-> Resultado: **Pasa**, **Falla** o **No implementado**. La demo actual es solo frontend, así que varios criterios aún no se pueden cumplir. Los criterios están en `02-especificacion.md`, sección 12.
+> Resultado: **Pasa**, **Falla** o **No implementado**. Desde el 15-dic-2026 la app guarda en Postgres (Supabase) y tiene reglas probadas en servidor; los criterios que aún dicen «No implementado» esperan las tareas de código de Julia y Vale. Los criterios están en `02-especificacion.md`, sección 12.
 
 ## Matriz de criterios de aceptación
 
 | CA | Quién prueba | Cómo se probó | Resultado | Evidencia o error |
 |---|---|---|---|---|
 | CA-01 filtros | Vale | Búsqueda en `/app` y categorías probadas en Chromium a 360 px, 14-dic-2026 | Pasa | Sin scroll horizontal: ancho cliente y contenido ambos 360 px. |
-| CA-02 total con entrega | Vale | Revisión manual del detalle; pendiente automatizar carrito/backend | No implementado | La demo muestra totales y entrega, pero no persiste ni valida por API. |
+| CA-02 total con entrega | Vale | Revisión manual del detalle y prueba automática del pedido con entrega, 15-dic-2026 | Pasa | `tests/unit/acciones.test.ts` («CA-02 y CA-13»): el total suma platos y entrega y el servidor lo recalcula. |
 | CA-03 estados del pedido | Julia | Crear B-00 en /app y aceptarlo, marcarlo listo y entregarlo en otra pestaña de /negocio/pedidos. | Pasa | El cliente pasó de espera a porción reservada, lista para recoger y «¡Buen provecho!» sin recargar. |
 | CA-04 última porción | Leo | Prueba automática con Postgres en memoria, 14-dic-2026 | Pasa | `tests/unit/servidor.test.ts` |
 | CA-05 vencimiento | Leo | Prueba automática con reloj simulado, 14-dic-2026 | Pasa | `tests/unit/acciones.test.ts` |
 | CA-06 pase semanal | Vale | Revisión de la pestaña Pase semanal en detalle a 360 px | Pasa | Crea la vista de precio, descuento y días; el pago real sigue pendiente. |
-| CA-07 pase duplicado | Vale | Inspección de estado visual en demo | No implementado | Falta la regla con backend. |
+| CA-07 pase duplicado | Vale | Prueba automática del contrato de pase, 15-dic-2026 | Pasa | `tests/unit/acciones.test.ts` («CA-06 y CA-07»): un solo pago, cinco créditos y no se crea un segundo pase igual. |
 | CA-08 plato por defecto | Vale | Inspección de reglas del dominio | No implementado | La elección visual existe; falta persistencia. |
-| CA-09 hora límite | Vale | Revisión de reloj demo y detalle | Pasa (frontend) | Se muestra el reloj; vence y persiste la acción solo con backend. |
+| CA-09 hora límite | Vale | Revisión del reloj demo y prueba automática con reloj simulado, 15-dic-2026 | Pasa | `tests/unit/acciones.test.ts` («CA-09»): antes de la hora se cambia el plato, después no. |
 | CA-10 saltar y reprogramar | Vale | Recorrido visual de `/app/pase` | No implementado | Vista preparada; falta regla transaccional. |
 | CA-11 producción del día | Julia | Simular 6 pedidos y 12 créditos en dos platos (tests/unit/restaurante.test.ts). Comparar con el resumen. | No implementado | El cálculo devuelve 18 y distingue los platos. El resumen muestra solo el total de Cocinar hoy. |
 | CA-12 cupo de pases | Leo | Prueba automática, 14-dic-2026 | Pasa | Rechaza el pase completo e indica el día sin cupo. |
