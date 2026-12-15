@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | CA-01 filtros | Vale | Búsqueda en `/app` y categorías probadas en Chromium a 360 px, 14-dic-2026 | Pasa | Sin scroll horizontal: ancho cliente y contenido ambos 360 px. |
 | CA-02 total con entrega | Vale | Revisión manual del detalle; pendiente automatizar carrito/backend | No implementado | La demo muestra totales y entrega, pero no persiste ni valida por API. |
-| CA-03 estados del pedido | Julia | | | |
+| CA-03 estados del pedido | Julia | Crear B-00 en /app y aceptarlo, marcarlo listo y entregarlo en otra pestaña de /negocio/pedidos. | Pasa | El cliente pasó de espera a porción reservada, lista para recoger y «¡Buen provecho!» sin recargar. |
 | CA-04 última porción | Leo | Prueba automática con Postgres en memoria, 14-dic-2026 | Pasa | `tests/unit/servidor.test.ts` |
 | CA-05 vencimiento | Leo | Prueba automática con reloj simulado, 14-dic-2026 | Pasa | `tests/unit/acciones.test.ts` |
 | CA-06 pase semanal | Vale | Revisión de la pestaña Pase semanal en detalle a 360 px | Pasa | Crea la vista de precio, descuento y días; el pago real sigue pendiente. |
@@ -16,14 +16,14 @@
 | CA-08 plato por defecto | Vale | Inspección de reglas del dominio | No implementado | La elección visual existe; falta persistencia. |
 | CA-09 hora límite | Vale | Revisión de reloj demo y detalle | Pasa (frontend) | Se muestra el reloj; vence y persiste la acción solo con backend. |
 | CA-10 saltar y reprogramar | Vale | Recorrido visual de `/app/pase` | No implementado | Vista preparada; falta regla transaccional. |
-| CA-11 producción del día | Julia | | | |
+| CA-11 producción del día | Julia | Simular 6 pedidos y 12 créditos en dos platos (tests/unit/restaurante.test.ts). Comparar con el resumen. | No implementado | El cálculo devuelve 18 y distingue los platos. El resumen muestra solo el total de Cocinar hoy. |
 | CA-12 cupo de pases | Leo | Prueba automática, 14-dic-2026 | Pasa | Rechaza el pase completo e indica el día sin cupo. |
 | CA-13 doble toque | Leo | Prueba automática, 14-dic-2026 | Pasa | Un solo pedido con la misma clave. |
 | CA-14 pago fallido | Leo | Prueba automática, 14-dic-2026 | Pasa | Pase suspendido y sin cupo. |
-| CA-15 precio mensual fijo | Julia | | | |
-| CA-16 comisión | Julia | | | |
+| CA-15 precio mensual fijo | Julia | Contratar a Bs 510 y subir el plato de Bs 30 a 35 en la prueba de dominio. | No implementado | Se mantienen Bs 510 y el nuevo precio calculado es Bs 595. Falta la renovación en pantalla. |
+| CA-16 comisión | Julia | Calcular la comisión semanal sobre Bs 27 y revisar cómo se registra la entrega. | No implementado | La función devuelve Bs 2,16. Falta guardar esa comisión al entregar. |
 | CA-17 aislamiento | Leo | Prueba automática, 14-dic-2026 | Pasa | Nadie ve ni modifica lo ajeno. |
-| CA-18 instalación limpia | Julia | | | |
+| CA-18 instalación limpia | Julia | Instalar desde una copia limpia con npm install y npm run dev en el puerto 3115. Cerrar la pestaña, reabrir el seguimiento y recargar. | Pasa | Aparecieron 8 restaurantes y se conservó B-00 entregado en el mismo navegador. Se reinició la vista, no el servidor. |
 | CA-19 flujo en 360 px | Vale | Chromium 360×800 en `/app` y `/app/restaurante/[id]`, 14-dic-2026 | Pasa | `scrollWidth = 360`, `clientWidth = 360` en catálogo y detalle; navegación completa visible. |
 
 ## Accesibilidad y celular (Vale)

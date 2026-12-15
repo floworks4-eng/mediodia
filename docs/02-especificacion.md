@@ -45,11 +45,17 @@ Aplicación web adaptable a celular donde **pequeños restaurantes de La Paz pub
 
 ## 5. Alcance
 
-**Incluido (MVP):** catálogo y filtros; pedido del día; pase semanal; suscripción mensual; saltar/reprogramar día; panel del restaurante (menú, cupos, bandeja, producción del día); estados y avisos dentro de la app; pagos **simulados**; datos de demostración; pruebas automáticas de reglas críticas.
+**Funciona hoy en la demo**
+- El cliente consulta la carta y simula pedidos y pases. Los datos quedan en el navegador.
+- El restaurante gestiona carta, existencias y pedidos. Consulta clientes, finanzas y el total de porciones para hoy.
 
-**Opcional (solo si sobra tiempo, sin comprometer lo incluido):** botón "avisar por WhatsApp" al restaurante (enlace `wa.me`); repetir pedido anterior; reporte simple de ventas.
+**Pendiente para el MVP**
+- Conectar las pantallas con el servidor y las tablas de Supabase. Aplicar permisos por usuario y evitar sobreventas entre dispositivos.
+- Registrar comisiones al entregar y mostrar la producción desglosada por plato.
 
-**Fuera del MVP:** pasarela de pagos real y cobro automático de comisiones; cuentas de empresa; delivery propio o mapas; notificaciones push; app nativa; multi-ciudad; reseñas; programa de fidelidad.
+**Fuera del MVP**
+- Pagos y cobros reales, reparto propio, mapas y cuentas empresariales.
+- Aplicación nativa, avisos push, varias ciudades, reseñas y fidelización.
 
 ## 6. Glosario y estados
 
@@ -87,12 +93,12 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 ### 7.2 Restaurante
 | ID | Requisito | Prio |
 |---|---|---|
-| RF-20 | Gestionar su **perfil**: nombre, dirección/zona, contacto, horarios, modalidades, costo de entrega. | M |
-| RF-21 | Publicar el **menú del día**: platos, precio, porciones totales, **cupo de pases**, HLP, plato por defecto. | M |
-| RF-22 | **Reutilizar** el menú del día anterior y marcar un plato como **agotado**. | M |
+| RF-20 | Consultar en `/negocio` el resumen de ventas, pedidos y porciones. La edición del perfil queda pendiente. | M |
+| RF-21 | En `/negocio/carta`, agregar platos y ajustar precios y porciones sin reducir el total por debajo de lo vendido. Quedan pendientes los ajustes de cupo, hora límite y plato por defecto. | M |
+| RF-22 | Consultar si un plato está agotado y reponer porciones desde la carta. La copia del menú anterior queda pendiente. | M |
 | RF-23 | Recibir y ver en una **bandeja** los pedidos del día con su estado; **aceptar o rechazar** pedidos sueltos. | M |
 | RF-24 | Avanzar un pedido confirmado a `listo` y luego a `entregado`. | M |
-| RF-25 | Ver la **vista de producción del día**: porciones por plato = pedidos sueltos confirmados + créditos de pases/suscripciones. | M |
+| RF-25 | Consultar en el resumen «Cocinar hoy», suma de porciones de pedidos aceptados y créditos activos del día. El desglose por plato queda pendiente (CA-11). | M |
 | RF-26 | Definir el precio del pase semanal y mensual de su restaurante (afecta solo contrataciones futuras). | M |
 | RF-27 | Ver los pases/suscripciones activos y los ingresos comprometidos de la semana. | D |
 
@@ -149,7 +155,7 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 - Tecnología: Next.js + TypeScript + SQLite (D6), sin servicios externos obligatorios.
 - Pagos solo simulados; sin datos personales reales de terceros en el repositorio.
 - Demo de **6 minutos** en vivo sobre un escenario completo (ver §12 y `00 §6`).
-- Los precios, descuentos y comisiones son **supuestos de demostración** hasta contrastarlos con entrevistas en La Paz.
+- Los precios, descuentos y comisiones son **supuestos de demostración** sin validación de campo.
 
 ## 11. Contradicciones, vacíos y decisiones pendientes
 
@@ -165,7 +171,7 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 | ID | Pregunta | Decisión (valor por defecto adoptado) |
 |---|---|---|
 | P1 | Nombre definitivo y zona piloto concreta (D5). | Nombre: *Mediodía*; zona piloto: **Centro de La Paz**. |
-| P2 | ¿Un día saltado y no reprogramado **caduca** o se traslada a la semana siguiente? | Caduca (protege al restaurante). Ver en entrevistas. |
+| P2 | ¿Un día saltado y no reprogramado **caduca** o se traslada a la semana siguiente? | Caduca (protege al restaurante). |
 | P3 | ¿El restaurante puede **rechazar** una contratación de pase aunque haya cupo? | No en MVP. |
 | P4 | ¿Qué modalidades hay: solo **recoger** o también entrega del restaurante? | Ambas, entrega con costo fijo definido por el restaurante. |
 | P5 | ¿La suscripción mensual incluye plato único o varios? | Igual que el pase, con elección diaria. |
