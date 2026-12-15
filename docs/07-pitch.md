@@ -7,7 +7,7 @@
 
 | # | Sección | Mensaje | Animación |
 |---|---|---|---|
-| 0 | Hero | "Es mediodía en La Paz." 1,64 millones de personas se preguntan dónde almorzar. | El reloj pasa de 11:58 a 12:00 dígito por dígito; el sol asoma por el horizonte y sube con el scroll. |
+| 0 | Hero | "Es mediodía en La Paz." Miles de personas se preguntan dónde almorzar. | El reloj pasa de 11:58 a 12:00 dígito por dígito; el sol asoma por el horizonte y sube con el scroll. |
 | 1 | ¿Por qué mediodía? | El nombre: el sol en lo más alto = la hora del almuerzo. Nació de una contradicción: gente sin almuerzo y comedores que botan comida. | Sección fija: el sol recorre el cielo de 06:00 a 12:00 sobre los cerros, el reloj avanza, el cielo se calienta y aparece la palabra. |
 | 2 | La realidad | Seis datos con fuente (informalidad, inflación, precio del almuerzo, desperdicio, QR, internet). | Las tarjetas se revelan con máscara, los números cuentan y cada una tiene su mini gráfico. |
 | 3 | Por qué existe el sistema | Dos lados del mostrador: problemas del oficinista y del restaurante, conectados al sol. | Las líneas se dibujan hacia el sol del centro y aparecen las soluciones. |
@@ -24,30 +24,30 @@
 
 1. **(0:00–0:10) Gancho.** "Son las 12:00 en La Paz, y miles de personas que trabajan fuera se preguntan lo mismo: ¿dónde almuerzo hoy?"
 2. **(0:10–0:25) El nombre.** "Mediodía es cuando el sol llega a lo más alto: la hora del almuerzo. Nació de una contradicción: gente haciendo fila por un plato que se acabó y comedores que botan comida porque cocinaron de más."
-3. **(0:25–0:40) La realidad.** "El 82 % del empleo en Bolivia es informal, la inflación de 2025 fue de 20,4 % y el almuerzo popular subió de Bs 25 a Bs 35. A la vez, en 2025 hubo 891 millones de pagos con QR: el paceño ya resuelve su día con el celular."
+3. **(0:25–0:40) La realidad.** "En el mercado Yungas, algunos almuerzos pasaron de Bs 25 a Bs 35. En Bolivia, el QR Simple registró 891 millones de operaciones en 2025."
 4. **(0:40–0:55) Problema y solución.** "El oficinista no sabe si le alcanzará; el restaurante no sabe cuánto cocinar. mediodía los conecta antes de las 12."
 5. **(0:55–1:15) Cómo funciona.** "Eliges restaurante, reservas antes de las 10:30 y recoges sin fila. Por día, con un pase semanal o con una suscripción mensual."
-6. **(1:15–1:30) Precios.** "Un almuerzo cuesta Bs 30 y con pase semanal Bs 27. Cobramos 6 a 10 % y no 15 a 30 % como una app de delivery, porque no pagamos repartidores."
+6. **(1:15–1:30) Precios.** "En la demo, un almuerzo cuesta Bs 30 y con pase semanal sale a Bs 27. Proponemos una comisión del 6 al 10 %. El restaurante se encarga de la entrega o el cliente recoge el pedido."
 7. **(1:30–1:45) Restaurante.** "Además el restaurante recibe gratis el sistema para sus pedidos, stock, clientes y finanzas. Miren." *(abrir un módulo de la demo)*
-8. **(1:45–2:00) Negocio y cierre.** "Con un piloto de 20 restaurantes en 2027 ya facturamos y, con nuestros supuestos, llegamos al equilibrio en 2028. Mañana a las 12:30, tu almuerzo ya está listo."
+8. **(1:45–2:00) Negocio y cierre.** "Si en 2027 participan 20 restaurantes y se cumplen nuestros supuestos, proyectamos alcanzar el equilibrio en 2028. Mañana a las 12:30, tu almuerzo ya está listo."
 
 ## 3. Datos y fuentes
 
 | Dato | Cifra | Fuente |
 |---|---|---|
-| Informalidad laboral en Bolivia | 82,2 % (2025) | OIT, citado por [eju.tv](https://eju.tv/?p=5051089). Otras estimaciones: 80,8–90 %. Por revisar: Verificar en ILOSTAT. |
-| Inflación acumulada 2025 | 20,4 % | [CERES Bolivia](https://ceresbolivia.org/wp-content/uploads/2026/05/INFLACION-CANASTA-FAMILIAR-Y-CONFLICTIVIDAD-SOCIAL-EN-BOLIVIA-2026-CERES-PABLO-CUBA.pdf) |
-| Almuerzo popular en La Paz | De Bs 25 a Bs 35 (+40 %), junio 2026 | [Correo del Sur](https://correodelsur.com/economia/20260603/precios-de-alimentos-se-quintuplicaron-en-la-paz.html) |
-| Desperdicio de alimentos de servicios de comida | 28 % del total mundial; 1.050 millones de toneladas en 2022 | [PNUMA, Índice de Desperdicio de Alimentos 2024](https://wedocs.unep.org/bitstream/handle/20.500.11822/45275/Food-Waste-Index-2024-key-messages_SP.pdf) |
-| Pagos con QR | 891 millones de transacciones en 2025, +131 % frente a 2024 | BCB y Asoban, vía [Los Tiempos](https://www.lostiempos.com/actualidad/economia/20260504/2025-se-duplico-uso-del-qr-paso-us-22547-millones-51293-millones) y [eju.tv](https://eju.tv/?p=4977164) |
-| Internet móvil | 11,13 millones de líneas (92,5 % de las líneas móviles), 2024 | [ATT](https://www.att.gob.bo/sites/default/files/archivos_listados_pdf/2025-10-28/Estado%20de%20situacion%20de%20las%20telecomunicaciones%20en%20Bolivia%202024.pdf) |
-| Población La Paz + El Alto | 1,64 millones (755.732 + 885.035), conteo preliminar | INE, Censo 2024, vía [eju.tv](https://eju.tv/?p=4315280). Las alcaldías cuestionan las cifras. |
-| Mercado de comida a domicilio en Latinoamérica | USD 6,51 mil millones (2025), +9,8 % anual estimado | [Informes de Expertos](https://informesdeexpertos.com/informes/mercado-latinoamericano-de-comida-a-domicilio-online) (consultora; otras fuentes dan cifras distintas) |
-| Planes de software para restaurantes en Bolivia | Bs 200 al mes ([Nexora](https://www.nexorabolivia.com/), Básico) y Bs 329 ([PagosYa](https://www.pagosya.com.bo/), RestauranteYa), leídos el 13-dic-2026. Hay planes más baratos en otros proveedores; no es un mínimo del mercado. Incluyen funciones que no tenemos (SIAT, mesas). | Sitios de los proveedores |
-| Comisiones de apps de delivery | 15–30 % por pedido (otros países; en Bolivia no es público) | [Perú Retail](https://www.peru-retail.com/el-70-de-cevicherias-contratan-repartidores-propios-por-altas-comisiones-en-apps-de-delivery/) |
-| Pase semanal de almuerzo en La Paz | No encontrado | Búsqueda del equipo, dic. 2026 (ver `01-enfoque-canvas-competencia.md`) |
+| Empleo informal en Bolivia | 84,5 % en 2023. El 82,2 % atribuido a 2025 queda **sin verificar**. | [ILOSTAT, Bolivia, Encuesta Continua de Empleo](https://ilostat.ilo.org/data/country-profiles/?ref_area=BOL) |
+| Inflación acumulada en Bolivia en 2025 | 20,40 % | [INE, diciembre de 2025](https://www.ine.gob.bo/index.php/el-indice-de-precios-al-consumidor-registro-una-variacion-positiva-en-diciembre-2025/) |
+| Algunos almuerzos en el mercado Yungas de La Paz | De Bs 25 a Bs 35 (+40 %), junio 2026 | [Correo del Sur](https://correodelsur.com/economia/20260603/precios-de-alimentos-se-quintuplicaron-en-la-paz.html) |
+| Desperdicio mundial en 2022 | De 1.050 millones de toneladas totales, el 28 % correspondió a servicios de comida. | [PNUMA, informe de 2024](https://www.unep.org/en/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report) |
+| QR Simple en Bolivia | 891 millones de transacciones en 2025. Crecimiento del 131 % **sin verificar**. | [Los Tiempos](https://www.lostiempos.com/actualidad/economia/20260504/2025-se-duplico-uso-del-qr-paso-us-22547-millones-51293-millones) |
+| Internet móvil | 11,13 millones de líneas (92,5 % de las líneas móviles), 2024. **Sin verificar** | [ATT](https://www.att.gob.bo/sites/default/files/archivos_listados_pdf/2025-10-28/Estado%20de%20situacion%20de%20las%20telecomunicaciones%20en%20Bolivia%202024.pdf) |
+| Población La Paz + El Alto | 1,64 millones (755.732 + 885.035), conteo preliminar **sin verificar** | INE, Censo 2024, vía [eju.tv](https://eju.tv/?p=4315280). Las alcaldías cuestionan las cifras. |
+| Mercado de comida a domicilio en Latinoamérica | USD 6,51 mil millones (2025), +9,8 % anual estimado. **Sin verificar** | [Informes de Expertos](https://informesdeexpertos.com/informes/mercado-latinoamericano-de-comida-a-domicilio-online) (consultora; otras fuentes dan cifras distintas) |
+| Software para restaurantes | Nexora desde Bs 200 al mes por sucursal. RestauranteYa a Bs 329 **sin verificar**. | [Nexora](https://www.nexorabolivia.com/) y [PagosYa](https://www.pagosya.com.bo/). Los planes pueden incluir servicios distintos. |
+| Comisiones de reparto | 20–30 % de la venta en el caso de cevicherías peruanas. La tarifa boliviana queda **sin verificar**. | [Perú Retail](https://www.peru-retail.com/el-70-de-cevicherias-contratan-repartidores-propios-por-altas-comisiones-en-apps-de-delivery/) |
+| Pase semanal de almuerzo en La Paz | Oferta local **sin verificar** | Búsqueda del equipo, dic. 2026 (ver `01-enfoque-canvas-competencia.md`) |
 
-> Antes del Demo Day, conviene confirmar en las entrevistas cuánto pagan los restaurantes de comisión y cuánto cuesta el almuerzo en la zona del piloto.
+> Revisión J3 · 14 de diciembre de 2026. Para la exposición, usar solo cifras comprobadas con su año y ámbito. Los precios y comisiones de Mediodía son supuestos de la demo.
 
 ## 4. Modelo de ingresos (supuestos)
 
@@ -81,13 +81,12 @@ Constantes: almuerzo promedio Bs 30; 240 días hábiles; mezcla 50 % suelto, 35 
 | 2029 | 1.200.000 | Bs 3.670.200 | +Bs 1.470.200 |
 | 2030 | 3.168.000 | Bs 9.823.680 | +Bs 4.423.680 |
 
-**Riesgos del modelo:** la adopción real (almuerzos por día) es el supuesto más débil; la inflación puede obligar a revisar los precios de los pases; la comisión aceptable para los restaurantes se debe validar en las entrevistas.
+**Riesgos del modelo:** la adopción real (almuerzos por día) es el supuesto más débil; la inflación puede obligar a revisar los precios de los pases; se desconoce la comisión que aceptarían los restaurantes.
 
 ## 5. Imágenes
 
 Todas las animaciones son SVG y código (GSAP): no hay fotos ni imágenes generadas, así que no hay derechos de imagen que cuidar. Si el equipo quiere sumar fotos reales para el pitch, lo ideal son fotos propias de un restaurante del piloto.
 
-> **Pendiente de validar en entrevistas:** con qué gestiona hoy un restaurante (no afirmamos que "casi ninguno" tenga sistema: no encontramos un dato que lo pruebe).
 
 ## 6. Parte de Julia (secciones 06, 07 y 08)
 
