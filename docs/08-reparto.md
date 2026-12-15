@@ -105,7 +105,7 @@ Antes de cada PR: `npm run lint` y `npm test` deben pasar. PR hacia `develop` y 
 
 ## Vale (cliente)
 
-- [ ] **V1. Primer PR:** poner tu nombre y usuario en `README.md` y en `docs/04-tareas.md` (letra C). Leer la especificación y el plan técnico, y firmar en la sección 14 y en la sección 12.
+- [x] **V1. Primer PR:** poner tu nombre y usuario en `README.md` y en `docs/04-tareas.md` (letra C). Leer la especificación y el plan técnico, y firmar en la sección 14 y en la sección 12.
 - [ ] **V2. Entrevistar a 2 oficinistas**, llenar tu parte de `docs/entrevistas.md` y proponer la zona piloto (decisión D5).
 - [ ] **V3. Investigar competidores:** viandas, suscripciones y vales de comida en La Paz, también en Facebook e Instagram. Confirmar o corregir la frase "nadie ofrece pase semanal" en `docs/01-enfoque-canvas-competencia.md` y `docs/07-pitch.md`.
 - [ ] **V4. Especificación:** actualizar los requisitos del cliente (RF-01 a RF-11) y sus criterios de aceptación para que coincidan con `/app` (restaurantes, carta y carrito).
@@ -179,3 +179,5 @@ Abre http://localhost:3000 (presentación), `/app` (cliente) y `/negocio` (resta
 - Cada persona hace sus commits desde **su** cuenta.
 - No inventar entrevistas ni datos: si algo no se pudo comprobar, se escribe "sin verificar".
 - No publicar nombres completos ni teléfonos de las personas entrevistadas sin su permiso.
+
+> **Decisiones confirmadas:** nombre definitivo **Mediodia** y zona piloto **Centro de La Paz**.

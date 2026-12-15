@@ -1,17 +1,17 @@
-# Mediodía
+# Mediodia
 
 > **Estado:** v0.3 de demostración, **solo frontend** (sin backend). Los datos viven en el navegador y los restaurantes son ficticios; la base de datos ya está creada en Supabase y el backend llega en los siguientes cortes.
-> *Nombre de trabajo; puede cambiar.*
+> **Nombre definitivo:** Mediodia.
 
-Plataforma web para La Paz, Bolivia, donde **pequeños restaurantes publican su menú del día** y los **oficinistas aseguran su almuerzo** con tres formas de compra: **pedido del día**, **pase semanal** (5 almuerzos, lun–vie) y **suscripción mensual** (4 semanas). El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
+Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restaurantes publican su menú del día** y **oficinistas aseguran su almuerzo** con tres formas de compra: pedido del día, pase semanal y suscripción mensual. El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
 
 ## Integrantes
 
 | Integrante | Usuario de GitHub | Área principal |
 |---|---|---|
-| _Integrante A_ | _@usuario_ | Lado restaurante |
-| _Integrante B_ | _@usuario_ | Núcleo transaccional |
-| Vale | @valevaldeza1707-del | Lado cliente |
+| Leo | `floworks4-eng` | Núcleo transaccional |
+| Julia | `juliapm-prog` | Lado restaurante |
+| Vale | `valevaldeza1707-del` | Lado cliente |
 
 ## Tecnologías (ver justificación en `docs/03-plan-tecnico.md`)
 

@@ -7,9 +7,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "mediodía · Tu almuerzo, asegurado", template: "%s · mediodía" },
+  title: { default: "Mediodia · Tu almuerzo, asegurado", template: "%s · Mediodia" },
   description:
-    "Pide en los restaurantes de La Paz cerca de tu oficina: pedido suelto, pase semanal o suscripción mensual. Y un sistema de pedidos y métricas para el restaurante.",
+    "Pide en los restaurantes del Centro de La Paz cerca de tu oficina: pedido suelto, pase semanal o suscripción mensual. Y un sistema de pedidos y métricas para el restaurante.",
 };
 
 export const viewport: Viewport = {

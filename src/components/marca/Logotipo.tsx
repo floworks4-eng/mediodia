@@ -87,8 +87,8 @@ export function Logotipo({
       className={`${styles.logo} ${styles[tamano]} ${tono === "oscuro" ? styles.oscuro : ""} ${className ?? ""}`}
     >
       <Isotipo tono={tono} tamano="1.15em" />
-      <span className={styles.palabra} aria-label="mediodía">
-        {"mediodía".split("").map((letra, i) => (
+      <span className={styles.palabra} aria-label="Mediodia">
+        {"Mediodia".split("").map((letra, i) => (
           <span key={i} className={styles.mascara} aria-hidden="true">
             <span data-letra="" className={styles.letra}>
               {letra}
