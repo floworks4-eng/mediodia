@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { DATO_POBLACION } from "@/data/pitch";
 import { EASE, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
 import { SOL_CENTRO } from "@/components/marca/Isotipo";
 import styles from "./pitch.module.css";
@@ -13,7 +12,7 @@ const PASOS = [
   },
   {
     titulo: "Y es la hora del almuerzo.",
-    texto: `En La Paz y El Alto viven ${DATO_POBLACION.valor.toLocaleString("es-BO")} millones de personas. A las 12, quien trabaja fuera se pregunta dónde va a comer, y quien cocina, si le alcanzará lo que preparó.`,
+    texto: "A las 12, quien trabaja fuera se pregunta dónde va a comer, y quien cocina, si le alcanzará lo que preparó.",
   },
   {
     titulo: "Nació de una contradicción.",

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { DATO_MERCADO } from "@/data/pitch";
 import { anioDeEquilibrio, COMISION_PROMEDIO, PLAN_PRO_BS_MES, proyectar } from "@/domain/proyeccion";
 import { bs } from "@/lib/formato";
 import { EASE, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
@@ -92,15 +91,8 @@ export function Ingresos() {
 
       <div className={styles.oportunidad}>
         <p>
-          <strong className="num">USD {DATO_MERCADO.valor.toLocaleString("es-BO")} mil millones</strong>{" "}
-          {DATO_MERCADO.texto.replace(/^mil millones de dólares /, "")}.{" "}
-          <a className={styles.fuente} href={DATO_MERCADO.url} target="_blank" rel="noreferrer">
-            {DATO_MERCADO.fuente}
-          </a>
-        </p>
-        <p>
-          En La Paz, <strong>nadie ofrece un pase semanal de almuerzo</strong> en una app (búsqueda del
-          equipo, dic. 2026).
+          En nuestra búsqueda de dic. 2026 no encontramos una app con{" "}
+          <strong>pase semanal de almuerzo</strong> en La Paz. Falta confirmarlo.
         </p>
       </div>
 

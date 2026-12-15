@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { DATO_POBLACION } from "@/data/pitch";
 import { EASE, gsap, MOVIMIENTO_COMPLETO, SplitText, useGSAP } from "@/lib/gsap";
 import { Isotipo, SOL_CENTRO } from "@/components/marca/Isotipo";
 import styles from "./pitch.module.css";
@@ -114,7 +113,7 @@ export function HeroPitch({ activo }: { activo: boolean }) {
           Es mediodía en La&nbsp;Paz.
         </h1>
         <p data-bajada="" className={styles.heroBajada}>
-          {DATO_POBLACION.valor.toLocaleString("es-BO")} millones de personas se hacen la misma pregunta:{" "}
+          Miles de personas se hacen la misma pregunta:{" "}
           <strong>¿dónde almuerzo hoy?</strong> mediodía asegura ese almuerzo y la venta del restaurante que
           lo cocina.
         </p>

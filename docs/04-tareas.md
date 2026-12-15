@@ -51,7 +51,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T00 | Crear repositorio en GitHub, invitar a los otros dos como colaboradores, ramas `main`/`develop`, `.gitignore`, plantilla de PR, subir `docs/` | Proceso | GitHub | — | Los tres clonan y ven `develop` con la carpeta `docs/` | A | S | ☐ |
+| T00 | Crear repositorio en GitHub, invitar a los otros dos como colaboradores, ramas `main`/`develop`, `.gitignore`, plantilla de PR, subir `docs/` | Proceso | GitHub | — | Los tres clonan y ven `develop` con la carpeta `docs/` | A | S | ☑ |
 | T01 | Inicializar proyecto Next.js + TypeScript, ESLint, Prettier, Vitest, scripts del plan, estructura de carpetas | RNF-03, 09 | Proyecto | T00 | `npm install && npm run dev` abre una página; `npm test` ejecuta una prueba de ejemplo | A | M | en revisión |
 | T02 | Tablas en Supabase (Postgres) con restricciones y seguridad por fila | RNF-04, RN7, RN8 | `supabase/migrations` | T01 | Las 11 tablas existen en el proyecto y todas tienen seguridad activada | B | M | hecho |
 | T03 | Servicios base: `clock` (real + simulado), formato `Bs`, ids, errores de dominio, tipos compartidos | RNF-07, RN2 | `src/lib`, `src/domain` | T01 | Pruebas: formato `Bs 27,50`; reloj simulado devuelve la hora fijada | C | S | ☐ |
@@ -63,9 +63,9 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
 | T10 | Repositorio y servicio de **catálogo** + API con filtros (zona, presupuesto, modalidad) | RF-01, 02 | `repositories`, `services/catalogo`, `api` | T04 | Prueba: CA-01 (filtro ≤ Bs 30 y recoger) | C | M | ☑ |
-| T11 | Pantalla **catálogo** y **detalle del restaurante** con cantidad y total en vivo | RF-01..03 | `app/(cliente)` | T10, T05 | Manual en 360 px: total Bs 65 para 2 platos + entrega (CA-02) | C | M | ☐ |
+| T11 | Pantalla **catálogo** y **detalle del restaurante** con cantidad y total en vivo | RF-01..03 | `app/(cliente)` | T10, T05 | Manual en 360 px: total Bs 65 para 2 platos + entrega (CA-02) | C | M | ☑ |
 | T12 | **Menú del día** del restaurante: servicio + API (publicar platos, porciones, cupo de pases, plato por defecto, reutilizar ayer, marcar agotado) | RF-20..22, RN10 | `services/menu`, `api` | T04 | Pruebas: publicar, reutilizar, agotar; plato por defecto válido | A | M | ◐ falta reutilizar el menú |
-| T13 | Pantalla **panel: menú del día** | RF-20..22 | `app/(restaurante)/panel/menu` | T12, T05 | Manual: un restaurante publica y el cliente lo ve en el catálogo | A | M | ☐ |
+| T13 | Pantalla **panel: menú del día** | RF-20..22 | `app/(restaurante)/panel/menu` | T12, T05 | Manual: un restaurante publica y el cliente lo ve en el catálogo | A | M | 🔄 |
 | T14 | Servicio y API de **pedido suelto**: crear (`pendiente`), validar HLP, calcular total, cancelar mientras `pendiente` | RF-04, 12, RN2 | `services/pedidos`, `api` | T10, T12 | Pruebas: total CA-02; HLP vencida rechaza; cancelar | B | M | ◐ sin hora límite |
 | T15 | **Bandeja** del restaurante: aceptar/rechazar, listo, entregado (estados) + avisos al cliente | RF-23, 24, 10 | `services/pedidos`, `app/(restaurante)/panel/bandeja` | T14 | Prueba de estados válidos; manual: CA-03 con cambios visibles al cliente | A | L | ☑ |
 | T16 | **Vencimiento** automático a los 10 min (evaluación en consulta + `/api/tick`) y aviso | RF-31, RN5 | `services/pedidos`, `lib/clock` | T14, T03 | Prueba con reloj simulado: CA-05 | B | S | ☑ |
@@ -87,16 +87,16 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T31 | **Contratar pase** (transacción): validar RN7, RN10 (cupo), crear créditos, reservar porciones, registrar pago simulado | RF-05, RN7, 9, 10 | `services/pases`, `api` | T30, T20 | Pruebas: CA-06, CA-07, CA-12 | B | L | ☑ |
 | T32 | **Calendario** del cliente: elegir plato, **plato por defecto** a la HLP, estados de crédito | RF-07, 08, 32, RN3 | `services/calendario` | T31 | Pruebas: CA-08, CA-09 | B | M | ☑ |
 | T33 | **Saltar y reprogramar** (HLS, cupo, caducidad semanal) | RF-09, RN4 | `services/calendario` | T32 | Pruebas: CA-10 y caducidad (P2) | B | M | ◐ sin reprogramar |
-| T34 | UI **contratar pase** (detalle del restaurante) | RF-05 | `app/(cliente)/restaurante/[id]` | T31, T11 | Manual: pasa de detalle → pase contratado → calendario | C | M | ☐ |
+| T34 | UI **contratar pase** (detalle del restaurante) | RF-05 | `app/(cliente)/restaurante/[id]` | T31, T11 | Manual: pasa de detalle → pase contratado → calendario | C | M | ☑ |
 | T35 | UI **Mis almuerzos**: calendario lun–vie, elegir/saltar/reprogramar, pedidos y estados | RF-07..10 | `app/(cliente)/mis-almuerzos` | T32, T33, T17 | Manual: CA-09, CA-10 visibles en pantalla | C | L | ☐ |
 
 ### Bloque 4 — Producción, pagos y comisión (Corte 4)
 
 | ID | Tarea | Req. | Componentes | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|---|
-| T40 | **Vista de producción**: servicio + pantalla (sueltos confirmados + créditos por plato) | RF-25 | `services/produccion`, `app/(restaurante)/panel/produccion` | T15, T32 | Prueba: 6 + 12 = 18 desglosado (CA-11) | A | M | ☐ |
+| T40 | **Vista de producción**: servicio + pantalla (sueltos confirmados + créditos por plato) | RF-25 | `services/produccion`, `app/(restaurante)/panel/produccion` | T15, T32 | Prueba: 6 + 12 = 18 desglosado (CA-11) | A | M | 🔄 |
 | T41 | **Pagos simulados** (QR/transferencia/efectivo), estados y registro; fallo suspende la semana siguiente | RF-34, RN9 | `services/pagos` | T31 | Prueba: CA-14 | B | M | ☑ |
-| T42 | **Comisión** al entregar: cálculo por tipo de compra y registro | RF-35, RN12 | `services/comisiones` | T15, T31 | Prueba: Bs 27 × 8 % = Bs 2,16 (CA-16) | A | S | ☐ |
+| T42 | **Comisión** al entregar: cálculo por tipo de compra y registro | RF-35, RN12 | `services/comisiones` | T15, T31 | Prueba: Bs 27 × 8 % = Bs 2,16 (CA-16) | A | S | 🔄 |
 | T43 | Panel del restaurante: **pases activos e ingreso comprometido** y resumen de comisión | RF-27 (D), 35 | `app/(restaurante)/panel/pases` | T40, T42 | Manual: coincide con los datos de demo | A | M | ☑ |
 | T44 | **Precios del restaurante** (pase/mensual, descuentos) con efecto solo en contrataciones futuras | RF-26, RN0 | `services/menu`, UI panel | T31 | Prueba: cambio de precio no altera un pase vigente | A | M | ☑ |
 
@@ -115,9 +115,9 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 |---|---|---|---|---|---|---|---|---|
 | T60 | **Panel admin demo**: fijar fecha/hora simulada, reiniciar datos, feriados | RF-36, RN6 | `app/admin` | T03, T04 | Manual: reiniciar deja el estado inicial; cambiar hora dispara HLP | C | M | ☐ |
 | T61 | **E2E Playwright** del escenario de demo (móvil 360 px) | CA-01..04, 06, 10, 11, 19 | `tests/e2e` | T35, T40, T22 | `npm run test:e2e` pasa de punta a punta | C | L | ☐ |
-| T62 | Revisión de **responsive y accesibilidad básica** (contraste, etiquetas, 360 px) | RNF-01, 08, CA-19 | UI | T35, T43 | Lista de verificación firmada en validación | A | M | ☐ |
-| T63 | **README**: producto, integrantes, tecnologías, instalación en ≤ 3 comandos, usuarios de demo | RNF-03, CA-18 | `README.md` | T04 | Una persona ajena instala siguiendo solo el README | A | S | ☐ |
-| T64 | **Documento de validación**: matriz CA→prueba→resultado→evidencia; errores hallados y corregidos | Validación | `docs/05-validacion.md` | T61 | Todas las filas CA-01..19 con resultado y evidencia | B | M | ☐ |
+| T62 | Revisión de **responsive y accesibilidad básica** (contraste, etiquetas, 360 px) | RNF-01, 08, CA-19 | UI | T35, T43 | Lista de verificación firmada en validación | A | M | 🔄 |
+| T63 | **README**: producto, integrantes, tecnologías, instalación en ≤ 3 comandos, usuarios de demo | RNF-03, CA-18 | `README.md` | T04 | Una persona ajena instala siguiendo solo el README | A | S | ☑ |
+| T64 | **Documento de validación**: matriz CA→prueba→resultado→evidencia; errores hallados y corregidos | Validación | `docs/05-validacion.md` | T61 | Todas las filas CA-01..19 con resultado y evidencia | B | M | 🔄 |
 | T65 | **Prueba con usuarios reales** (1–2 oficinistas y 1 restaurante) y registro de comentarios | Validación | `docs/entrevistas.md` | T35, T43 | Notas con mejoras aplicadas o registradas | todos | M | ☐ |
 | T66 | **Release**: rama `release/v1.0.0`, congelar cambios, correcciones finales, merge a `main` y `develop`, tag `v1.0.0` | Proceso | Git | T61..T65 | Tag visible en GitHub; app instala desde `main` | A | S | ☐ |
 
@@ -125,7 +125,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 
 | ID | Tarea | Req. | Dep. | Cómo se comprueba | Resp. | Tam. | Est. |
 |---|---|---|---|---|---|---|---|
-| T70 | Guion de **Elevator Pitch** (2 min) con historia y nombre/identidad del producto | Defensa | T00 | Ensayo dentro del tiempo | A (lidera), todos | S | ☐ |
+| T70 | Guion de **Elevator Pitch** (2 min) con historia y nombre/identidad del producto | Defensa | T00 | Ensayo dentro del tiempo | A (lidera), todos | S | 🔄 |
 | T71 | Explicación del **proceso SDD + GitFlow** (3 min) con repositorio abierto | Defensa | T66 | Cada uno explica una fase | B (lidera), todos | S | ☐ |
 | T72 | **Live demo** (6 min) del escenario CA-01 → 02 → 06 → 10 → 03 → 11 → 04 | Defensa | T61, T60 | Ensayo cronometrado sin fallos | C (lidera), todos | M | ☐ |
 | T73 | **Validación y futuro** (2 min) + preparación de preguntas por integrante | Defensa | T64 | Cada uno responde sobre código, tecnología, SDD y GitFlow | todos | S | ☐ |

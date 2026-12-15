@@ -10,18 +10,7 @@ const formato = (d: Dato, n: number) =>
 
 /** Gráfico pequeño de cada dato: barra de porcentaje o comparación entre años. */
 function MiniGrafico({ dato }: { dato: Dato }) {
-  if (dato.id === "qr") {
-    return (
-      <div className={styles.miniBarras} aria-hidden="true">
-        <span data-mini="" style={{ height: "43%" }}>
-          <small>2024</small>
-        </span>
-        <span data-mini="" className={styles.miniSol} style={{ height: "100%" }}>
-          <small>2025</small>
-        </span>
-      </div>
-    );
-  }
+  if (dato.id === "qr") return null;
   if (dato.id === "almuerzo") {
     return (
       <div className={styles.miniPrecios} aria-hidden="true">
@@ -31,15 +20,6 @@ function MiniGrafico({ dato }: { dato: Dato }) {
         <span data-mini="" className={styles.miniSol} style={{ width: "100%" }}>
           Bs 35
         </span>
-      </div>
-    );
-  }
-  if (dato.id === "internet") {
-    return (
-      <div className={styles.miniPuntos} aria-hidden="true">
-        {Array.from({ length: 40 }, (_, i) => (
-          <i key={i} data-mini-punto="" className={i < 37 ? styles.puntoLleno : undefined} />
-        ))}
       </div>
     );
   }

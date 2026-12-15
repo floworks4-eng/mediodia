@@ -14,10 +14,10 @@ const OFICINISTA = [
 const RESTAURANTE = [
   "No sabe cuántas porciones cocinar: le sobra o le falta.",
   "Lo que sobra se bota; lo que falta es una venta perdida.",
-  `Las apps de delivery cobran 15–30 % por pedido.`,
+  "Las apps de reparto pueden cobrar 20–30 % de la venta.",
 ];
 const SOLUCION = [
-  "Reserva antes de las 10:30",
+  "Reserva tu porción por adelantado",
   "Porciones exactas, sin sobreventa",
   "Precio fijo por semana o mes",
   "Panel con ventas y métricas",

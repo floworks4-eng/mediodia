@@ -1,6 +1,6 @@
 # Mediodía
 
-> **Estado:** v0.3 de demostración, **solo frontend** (sin backend). Los datos viven en el navegador y los restaurantes son ficticios; la base de datos ya está creada en Supabase y el backend llega en los siguientes cortes.
+> **Estado:** v0.3 de demostración. Las pantallas usan una API con las reglas en el servidor y Postgres (Supabase) como base opcional; sin configurarla, los datos viven en el navegador. Los restaurantes son ficticios y los pagos se simulan.
 > **Nombre definitivo:** Mediodía.
 
 Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restaurantes publican su menú del día** y **oficinistas aseguran su almuerzo** con tres formas de compra: pedido del día, pase semanal y suscripción mensual. El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
@@ -15,7 +15,7 @@ Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restau
 
 ## Tecnologías (ver justificación en `docs/03-plan-tecnico.md`)
 
-Next.js · TypeScript · CSS Modules · GSAP · Vitest — Supabase (Postgres); próximamente Zod y Playwright
+Next.js · TypeScript · CSS Modules · GSAP · Vitest · Supabase (Postgres). Las pruebas de punta a punta con Playwright están pendientes.
 
 ## Instalación y ejecución
 
@@ -64,8 +64,9 @@ Sin configurar nada, los datos viven en el navegador. Para usar Supabase: copia 
 | TASKS — Tareas y responsables | [`docs/04-tareas.md`](docs/04-tareas.md) |
 | Branding | [`docs/06-branding.md`](docs/06-branding.md) |
 | Pitch: guion, datos y modelo de ingresos | [`docs/07-pitch.md`](docs/07-pitch.md) |
-| VALIDATE — Validación | [`docs/05-validacion.md`](docs/05-validacion.md) *(por completar)* |
+| VALIDATE — Validación | [`docs/05-validacion.md`](docs/05-validacion.md) *(faltan algunos criterios y la prueba con usuarios)* |
 | Entrevistas | [`docs/entrevistas.md`](docs/entrevistas.md) *(por completar)* |
+| Backend | [`docs/10-backend.md`](docs/10-backend.md) |
 | Reparto de lo que falta | [`docs/08-reparto.md`](docs/08-reparto.md) |
 
 ## Flujo de trabajo

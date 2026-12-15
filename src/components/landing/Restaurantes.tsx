@@ -129,7 +129,7 @@ export function Restaurantes() {
           <div>
             <p className={`${styles.etiqueta} ${styles.etiquetaOscura}`}>07 · Para restaurantes</p>
             <h2 id="rest-titulo" className={styles.tituloSeccion}>
-              Sabe a las 10:30 cuánto cocinar.{" "}
+              Sabe antes cuánto cocinar.{" "}
               <span className={styles.gris}>No a las 13:30 cuánto botar.</span>
             </h2>
             <p className={styles.subtituloRest}>Lo que gana tu restaurante</p>

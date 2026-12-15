@@ -63,7 +63,7 @@ export function Cierre() {
       </div>
       <footer className={styles.pie}>
         <Logotipo animacion="fijo" tono="oscuro" />
-        <p>Proyecto académico · Demo sin backend · La Paz, Bolivia</p>
+        <p>Proyecto académico · Demo con pagos simulados · La Paz, Bolivia</p>
       </footer>
     </section>
   );
