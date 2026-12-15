@@ -12,7 +12,7 @@ const RAZONES = [
     numero: "Bs 30",
     titulo: "Precio de un almuerzo completo hoy",
     texto:
-      "Sopa, segundo y refresco en un restaurante de oficina. No inventamos un precio: usamos el que la gente ya paga.",
+      "Sopa, segundo y refresco en un restaurante de oficina. Es el precio de la demo: un supuesto que falta validar.",
   },
   {
     numero: "−10 %",

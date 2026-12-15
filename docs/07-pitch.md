@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 0 | Hero | "Es mediodía en La Paz." Miles de personas se preguntan dónde almorzar. | El reloj pasa de 11:58 a 12:00 dígito por dígito; el sol asoma por el horizonte y sube con el scroll. |
 | 1 | ¿Por qué mediodía? | El nombre: el sol en lo más alto = la hora del almuerzo. Nació de una contradicción: gente sin almuerzo y comedores que botan comida. | Sección fija: el sol recorre el cielo de 06:00 a 12:00 sobre los cerros, el reloj avanza, el cielo se calienta y aparece la palabra. |
-| 2 | La realidad | Seis datos con fuente (informalidad, inflación, precio del almuerzo, desperdicio, QR, internet). | Las tarjetas se revelan con máscara, los números cuentan y cada una tiene su mini gráfico. |
+| 2 | La realidad | Cinco datos con fuente (informalidad, inflación, precio del almuerzo, desperdicio, QR). | Las tarjetas se revelan con máscara, los números cuentan y cada una tiene su mini gráfico. |
 | 3 | Por qué existe el sistema | Dos lados del mostrador: problemas del oficinista y del restaurante, conectados al sol. | Las líneas se dibujan hacia el sol del centro y aparecen las soluciones. |
 | 4 | Cómo funciona | Cuatro pasos de las 9:00 a las 12:30. | Pasos en horizontal con un sol que recorre la línea. |
 | 5 | Tres formas de almorzar | Bs 30 suelto, Bs 135 semanal, Bs 510 mensual. | Tarjetas en 3D con conteo. |

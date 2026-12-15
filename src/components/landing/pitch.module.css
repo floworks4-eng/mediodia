@@ -282,6 +282,9 @@
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .dato_qr {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 1050px) {
@@ -294,9 +297,11 @@
   }
   .dato_inflacion,
   .dato_almuerzo,
-  .dato_desperdicio,
-  .dato_internet {
+  .dato_desperdicio {
     grid-column: span 3;
+  }
+  .dato_qr {
+    grid-column: span 6;
   }
 }
 
@@ -308,9 +313,8 @@
     grid-column: span 2;
   }
   .dato_almuerzo,
-  .dato_desperdicio,
-  .dato_internet {
-    grid-column: span 2;
+  .dato_desperdicio {
+    grid-column: span 3;
   }
   .dato_qr {
     grid-column: span 6;

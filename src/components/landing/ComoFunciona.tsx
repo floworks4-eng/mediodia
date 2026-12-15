@@ -13,8 +13,8 @@ const PASOS = [
   },
   {
     n: "02",
-    titulo: "Reserva antes de las 10:30",
-    texto: "Pide para hoy o activa tu pase. Puedes cambiar el plato hasta la hora límite.",
+    titulo: "Reserva tu almuerzo",
+    texto: "Pide para hoy o activa tu pase. En el pase, cambias el plato hasta las 10:30.",
   },
   {
     n: "03",

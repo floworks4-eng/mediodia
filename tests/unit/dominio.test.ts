@@ -267,13 +267,13 @@ describe("proyección de ingresos (supuestos del pitch)", () => {
 });
 
 describe("calculadora del restaurante (valor del pitch)", () => {
-  it("con 20 almuerzos al día: comisión de Bs 1.200 frente a Bs 1.800 y Bs 3.600", () => {
+  it("con 20 almuerzos al día: comisión de Bs 1.200 frente a Bs 2.400 y Bs 3.600", () => {
     expect(compararComisionMensual(20)).toMatchObject({
       ventasBs: 12000,
       mediodiaBs: 1200,
-      appBajaBs: 1800,
+      appBajaBs: 2400,
       appAltaBs: 3600,
-      ahorroFrenteBajaBs: 600,
+      ahorroFrenteBajaBs: 1200,
       ahorroFrenteAltaBs: 2400,
     });
   });

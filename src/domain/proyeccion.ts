@@ -113,8 +113,8 @@ export function anioDeEquilibrio(anios: AnioProyectado[] = proyectar()): number 
 /** Días de venta al mes (240 días hábiles al año). */
 export const DIAS_HABILES_MES = DIAS_HABILES_ANIO / 12;
 
-/** Comisiones de apps de delivery en otros países de la región (ver DATO_COMISIONES). */
-export const COMISION_APPS = { baja: 0.15, alta: 0.3 } as const;
+/** Comisiones de apps de reparto en cevicherías de Perú (ver DATO_COMISIONES). */
+export const COMISION_APPS = { baja: 0.2, alta: 0.3 } as const;
 
 /** Comisión mensual que paga un restaurante según cuántos almuerzos vende por una app. */
 export function compararComisionMensual(almuerzosDia: number) {
