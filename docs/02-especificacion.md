@@ -229,3 +229,5 @@ Formato *Dado / Cuando / Entonces*. Cada criterio será una prueba (automática 
 > Al aprobar: se cierran los pendientes P1–P7 (o se dejan con el valor por defecto) y se pasa a `03-plan-tecnico.md`.
 
 **Actualización de cliente v0.3 (Vale, 14-dic-2026).** La interfaz implementada no presenta un menú único compartido: muestra 8 restaurantes ficticios, permite buscar por texto o categoría, abrir la carta de cada restaurante y agregar varios platos al carrito. La vista conserva el pedido suelto, el pase semanal y el mensual como modalidades. Los filtros de presupuesto y modalidad programados deben considerarse pendientes hasta que existan datos reales y API; en la demo actual no aparecen controles separados de presupuesto ni HLP por restaurante.
+
+**Nota sobre el momento de la aprobación.** La especificación se escribió el 6 de diciembre de 2026, antes del primer código (7 de diciembre), pero las firmas de esta tabla son del 14 y 16 de diciembre, cuando ya existía una demo. El detalle está en el README, «Orden real del proceso».

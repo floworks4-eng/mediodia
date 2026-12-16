@@ -58,11 +58,11 @@ Mediodía. Tu almuerzo, asegurado.
 
 **SDD.** Seguimos descubrimiento, especificación, plan, tareas, implementación y validación. Cada fase tiene su documento en Markdown: qué problema hay, qué reglas tiene el negocio, cómo se construye, quién hace qué y cómo se comprueba. Cuando algo cambió, actualizamos el documento.
 
-Somos honestos con el proceso: una primera demo visual salió antes de que los tres firmáramos la especificación.
+Somos honestos con el proceso: la especificación se escribió antes de programar, pero una primera demo visual salió antes de que los tres la firmáramos. La próxima vez la aprobamos primero.
 
 *(Mostrar GitHub: pull requests y ramas.)*
 
-**GitFlow.** Un repositorio, tres cuentas. `main` es la versión estable, `develop` la integración y cada tarea va en una rama `feature/*` con su pull request. Al final, las ramas `release/*` y las etiquetas, hoy `v1.1.5`.
+**GitFlow.** Un repositorio, tres cuentas. `main` es la versión estable, `develop` la integración y cada tarea va en una rama `feature/*` con su pull request. Al final, las ramas `release/*` y las etiquetas, hoy `v1.1.6`.
 
 **Decisiones.** App web, porque entra con un enlace. Next.js y TypeScript, para tener pantallas y API en un proyecto. Las reglas de negocio son funciones separadas que usan igual el navegador y el servidor. Supabase, con PostgreSQL. Sin pagos reales: se simulan.
 
