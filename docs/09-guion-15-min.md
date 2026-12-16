@@ -10,6 +10,20 @@
 | 11:00–13:00 | Validación y futuro | Julia |
 | 13:00–15:00 | Preguntas | Los tres |
 
+## La web es la presentación
+
+Se proyecta `/` (la portada) y se avanza bajando. Los enlaces de arriba saltan a cada parte. En `docs/presentacion.pdf` hay una copia de respaldo.
+
+| Momento | En pantalla |
+|---|---|
+| Pitch: inicio | «Es mediodía en La Paz» y «¿Por qué mediodía?» |
+| Pitch: problema | «Un problema de todos los días» y «Dos lados del mismo mostrador» |
+| Pitch: solución | «De las 9:00 a las 12:30» y «Tres formas de almorzar» |
+| Demo en vivo | Botón **Abrir la app** |
+| Futuro, después de la demo | Enlace **Ingresos** y el cierre «Mañana a las 12:30» |
+
+La barra espaciadora o Av Pág avanzan. Las secciones con animación necesitan varios toques: ensayarlo.
+
 ## Antes de empezar
 
 1. `npm run dev`. Abrir pestañas: `/`, `/app`, `/negocio/pedidos`, GitHub y `docs/`.
@@ -48,7 +62,7 @@ Somos honestos con el proceso: una primera demo visual salió antes de que los t
 
 *(Mostrar GitHub: pull requests y ramas.)*
 
-**GitFlow.** Un repositorio, tres cuentas. `main` es la versión estable, `develop` la integración y cada tarea va en una rama `feature/*` con su pull request. Al final, las ramas `release/*` y las etiquetas, hoy `v1.1.1`.
+**GitFlow.** Un repositorio, tres cuentas. `main` es la versión estable, `develop` la integración y cada tarea va en una rama `feature/*` con su pull request. Al final, las ramas `release/*` y las etiquetas, hoy `v1.1.2`.
 
 **Decisiones.** App web, porque entra con un enlace. Next.js y TypeScript, para tener pantallas y API en un proyecto. Las reglas de negocio son funciones separadas que usan igual el navegador y el servidor. Supabase, con PostgreSQL. Sin pagos reales: se simulan.
 
