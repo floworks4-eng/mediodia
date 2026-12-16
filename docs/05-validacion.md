@@ -57,6 +57,20 @@ Revisión local de la compilación de producción en Chrome con Playwright y axe
 |---|---|---|---|---|
 | | | | | |
 
+## T13 · Publicación de la carta
+
+**Julia Pereira · 16 de diciembre de 2026 · Pasa en la demo local** (`532a441`, RF-20 a RF-22).
+
+Se usaron dos pestañas del mismo navegador con los datos de demostración de La Olla de Doña Tere. La prueba verifica el panel y la vista del cliente. La persistencia en Supabase queda fuera de esta comprobación.
+
+| Acción en `/negocio/carta` | Resultado observado |
+|---|---|
+| Agregar «Prueba Julia» a Bs 30. | Apareció sin recargar en la carta del cliente en `/app/restaurante/olla-tere` con el mismo precio. |
+| Marcar el plato como agotado y volver a ponerlo a la venta. | El cliente vio «Agotado por hoy» y, al reponerlo, pudo volver a agregarlo. |
+| Guardar un cupo de 21 pases por día, la hora límite de las 10:15 y «Prueba Julia» como plato por defecto. | Los tres valores se conservaron al recargar el panel. |
+
+La copia del menú anterior se evalúa por separado en T12.
+
 ## Errores encontrados
 
 | N.º | Quién | Pantalla | Qué pasa | Estado |
