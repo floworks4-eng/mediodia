@@ -4,7 +4,6 @@
 
 > **Estado:** **vigente** — deriva de `02-especificacion.md` y `03-plan-tecnico.md`. La columna de estado refleja la versión entregada.
 > **Responsables:** Leo (`floworks4-eng`, letra B), Julia (`juliapm-prog`, letra A) y Vale (`valevaldeza1707-del`, letra C). En las tareas nuevas se usa el nombre y usuario correspondientes.
-> **Reparto vigente (13-dic-2026):** quién hace cada tarea pendiente está en [08-reparto.md](08-reparto.md); si difiere de la columna "Resp.", vale el reparto.
 > **Actualizar este archivo cuando cambie el estado de una tarea** (parte del proceso SDD real, no al final).
 
 ---
@@ -118,7 +117,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T62 | Revisión de **responsive y accesibilidad básica** (contraste, etiquetas, 360 px) | RNF-01, 08, CA-19 | UI | T35, T43 | Lista de verificación firmada en validación | A | M | ☑ |
 | T63 | **README**: producto, integrantes, tecnologías, instalación en ≤ 3 comandos, usuarios de demo | RNF-03, CA-18 | `README.md` | T04 | Una persona ajena instala siguiendo solo el README | A | S | ☑ |
 | T64 | **Documento de validación**: matriz CA→prueba→resultado→evidencia; errores hallados y corregidos | Validación | `docs/05-validacion.md` | T61 | Todas las filas CA-01..19 con resultado y evidencia | B | M | 🔄 |
-| T65 | **Prueba con usuarios reales** (1–2 oficinistas y 1 restaurante) y registro de comentarios | Validación | `docs/entrevistas.md` | T35, T43 | Notas con mejoras aplicadas o registradas | todos | M | ☐ |
+| T65 | **Prueba con usuarios reales** (1–2 oficinistas y 1 restaurante) y registro de comentarios | Validación | `docs/05-validacion.md` | T35, T43 | Notas con mejoras aplicadas o registradas | todos | M | ☐ |
 | T66 | **Release**: rama `release/v1.0.0`, congelar cambios, correcciones finales, merge a `main` y `develop`, tag `v1.0.0` | Proceso | Git | T61..T65 | Tag visible en GitHub; app instala desde `main` | A | S | ☑ |
 
 ### Bloque 7 — Presentación (todos)

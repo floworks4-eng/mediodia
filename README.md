@@ -7,7 +7,6 @@ Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restau
 
 **En línea:** https://mediodia-steel.vercel.app
 
-
 ## Integrantes
 
 | Integrante | Usuario de GitHub | Área principal |
@@ -49,14 +48,6 @@ Abre http://localhost:3000. Hay tres zonas:
 
 Sin configurar nada, los datos viven en el navegador. Para usar Supabase: copia `.env.example` como `.env.local`, pon la clave secreta, aplica `supabase/migrations/` y carga los restaurantes con `select public.cargar_demo();`. El detalle está en [docs/10-backend.md](docs/10-backend.md).
 
-### Cómo recorrer la demo
-
-1. Abre `/app` en una pestaña y `/negocio/pedidos` en otra (se sincronizan).
-2. En `/app`, entra a un restaurante, agrega platos y confirma el pedido: verás el seguimiento con el sol.
-3. En `/negocio/pedidos`, acepta el pedido: la tarjeta pasa a "En cocina", se descuentan las porciones y el sol del cliente avanza.
-4. En `/negocio`, mira cómo cambian las ventas y las métricas. "Simular pedido" agrega pedidos de clientes ficticios.
-5. El botón **Demo** cambia el día, la hora (prueba 10:45 para ver la hora límite del pase), el oficinista y el restaurante. "Reiniciar" vuelve al estado inicial.
-
 ## Documentación del proceso (SDD)
 
 | Fase | Documento |
@@ -67,15 +58,9 @@ Sin configurar nada, los datos viven en el navegador. Para usar Supabase: copia 
 | PLAN — Plan técnico | [`docs/03-plan-tecnico.md`](docs/03-plan-tecnico.md) |
 | TASKS — Tareas y responsables | [`docs/04-tareas.md`](docs/04-tareas.md) |
 | Branding | [`docs/06-branding.md`](docs/06-branding.md) |
-| Pitch: guion, datos y modelo de ingresos | [`docs/07-pitch.md`](docs/07-pitch.md) |
-| VALIDATE — Validación | [`docs/05-validacion.md`](docs/05-validacion.md) *(faltan algunos criterios y la prueba con usuarios)* |
-| Entrevistas | [`docs/entrevistas.md`](docs/entrevistas.md) *(por completar)* |
+| Pitch: datos y modelo de ingresos | [`docs/07-pitch.md`](docs/07-pitch.md) |
+| VALIDATE — Validación | [`docs/05-validacion.md`](docs/05-validacion.md) |
 | Backend | [`docs/10-backend.md`](docs/10-backend.md) |
-| Reparto de lo que falta | [`docs/08-reparto.md`](docs/08-reparto.md) |
-
-## Cómo trabajamos
-
-Empezamos por la especificación y con ella construimos una primera demo. La fuimos ajustando a medida que avanzábamos y al final la revisamos y aprobamos los tres.
 
 ## Flujo de trabajo
 
