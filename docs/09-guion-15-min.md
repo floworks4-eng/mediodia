@@ -62,7 +62,7 @@ Somos honestos con el proceso: una primera demo visual salió antes de que los t
 
 *(Mostrar GitHub: pull requests y ramas.)*
 
-**GitFlow.** Un repositorio, tres cuentas. `main` es la versión estable, `develop` la integración y cada tarea va en una rama `feature/*` con su pull request. Al final, las ramas `release/*` y las etiquetas, hoy `v1.1.2`.
+**GitFlow.** Un repositorio, tres cuentas. `main` es la versión estable, `develop` la integración y cada tarea va en una rama `feature/*` con su pull request. Al final, las ramas `release/*` y las etiquetas, hoy `v1.1.3`.
 
 **Decisiones.** App web, porque entra con un enlace. Next.js y TypeScript, para tener pantallas y API en un proyecto. Las reglas de negocio son funciones separadas que usan igual el navegador y el servidor. Supabase, con PostgreSQL. Sin pagos reales: se simulan.
 
