@@ -1,16 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Isotipo } from "@/components/marca/Isotipo";
 import { Icono } from "@/components/ui/Icono";
 import { IlustracionPlato } from "@/components/ui/IlustracionPlato";
+import { avisosDe, gastoDe } from "@/domain/avisos";
 import { buscarPlato, buscarRestaurante } from "@/domain/operaciones";
 import type { EstadoPedido } from "@/domain/tipos";
 import { bs } from "@/lib/formato";
 import { EASE, entrar, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
 import { useDemo } from "@/store/demo";
 import styles from "./cliente.module.css";
+
+const CLAVE_LEIDOS = "mediodia-avisos-leidos";
+const sinSuscripcion = () => () => {};
+const guardados = () => localStorage.getItem(CLAVE_LEIDOS) ?? "[]";
 
 const NOMBRE: Record<EstadoPedido, string> = {
   pendiente: "Enviado",
@@ -28,6 +33,17 @@ export function MisPedidos() {
   const mios = estado.pedidos.filter((p) => p.usuarioId === usuario.id);
   const activos = mios.filter((p) => ["pendiente", "confirmado", "listo"].includes(p.estado));
   const anteriores = mios.filter((p) => !activos.includes(p));
+  const gasto = gastoDe(estado, usuario.id);
+  const previos: string[] = JSON.parse(useSyncExternalStore(sinSuscripcion, guardados, () => "[]"));
+  const [marcados, setMarcados] = useState<string[]>([]);
+  const nuevos = avisosDe(estado, usuario.id).filter(
+    (a) => !previos.includes(a.id) && !marcados.includes(a.id),
+  );
+  const marcarLeidos = () => {
+    const ids = nuevos.map((a) => a.id);
+    localStorage.setItem(CLAVE_LEIDOS, JSON.stringify([...previos, ...ids]));
+    setMarcados((m) => [...m, ...ids]);
+  };
 
   useGSAP(
     () => {
@@ -78,6 +94,31 @@ export function MisPedidos() {
       <h1 data-entra="" className={styles.tituloPagina}>
         Tus pedidos
       </h1>
+
+      {(gasto.pedidos > 0 || gasto.pases > 0) && (
+        <p data-entra="" className={styles.resumenGasto}>
+          Llevas <strong className="num">{bs(gasto.totalBs)}</strong> en {gasto.pedidos} pedidos y{" "}
+          {gasto.pases} pases.
+        </p>
+      )}
+
+      {nuevos.length > 0 && (
+        <section className={styles.seccion} aria-label="Avisos sin leer">
+          <h2 className={styles.tituloSeccion}>Avisos ({nuevos.length})</h2>
+          <ul className={`${styles.avisos} vidrio`}>
+            {nuevos.map((a) => (
+              <li key={a.id}>
+                <Link href={`/app/pedidos/${a.pedido.id}`}>
+                  {a.texto} · <span className="num">{a.pedido.codigo}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <button className={styles.enlaceBoton} onClick={marcarLeidos}>
+            Marcar como leídos
+          </button>
+        </section>
+      )}
 
       {mios.length === 0 && (
         <div data-vacio="" data-entra="" className={`${styles.estadoVacio} vidrio`}>

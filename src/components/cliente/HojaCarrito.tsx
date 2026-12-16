@@ -31,6 +31,7 @@ export function HojaCarrito({ alCerrar }: { alCerrar: () => void }) {
   const raiz = useRef<HTMLDialogElement>(null);
   const carrito = estado.carrito;
   const r = carrito ? buscarRestaurante(estado, carrito.restauranteId) : undefined;
+  const [enviando, setEnviando] = useState(false);
   const [modalidad, setModalidad] = useState<Modalidad>(r?.aceptaRecoger ? "recoger" : "entrega");
   const opciones = horarios(estado.reloj.hora, r?.tiempoMin[0] ?? 15);
   const [hora, setHora] = useState(opciones[0]);
@@ -70,11 +71,14 @@ export function HojaCarrito({ alCerrar }: { alCerrar: () => void }) {
   const entrega = modalidad === "entrega" ? r.costoEntregaBs : 0;
 
   const confirmar = async () => {
+    // Un doble toque no debe mandar dos veces (T22); el servidor además ignora repetidos.
+    if (enviando) return;
+    setEnviando(true);
     const pedido = await demo.confirmarPedido({ modalidad, hora, pago, idempotencyKey: intento });
     if (pedido) {
       alCerrar();
       router.push(`/app/pedidos/${pedido.id}?nuevo=1`);
-    }
+    } else setEnviando(false);
   };
 
   return (
@@ -192,7 +196,7 @@ export function HojaCarrito({ alCerrar }: { alCerrar: () => void }) {
           </strong>
         </div>
 
-        <button data-linea-hoja="" className={`btn btn-primario ${styles.confirmar}`} onClick={confirmar}>
+        <button data-linea-hoja="" className={`btn btn-primario ${styles.confirmar}`} onClick={confirmar} disabled={enviando}>
           Confirmar pedido · {bs(subtotal + entrega)}
         </button>
       </div>
