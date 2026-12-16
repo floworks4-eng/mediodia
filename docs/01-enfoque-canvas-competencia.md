@@ -26,7 +26,7 @@
 **Cómo lo vamos a hacer (visión de fases).**
 | Fase | Objetivo | Resultado |
 |---|---|---|
-| Hoy | Aclarar problema, valor y mercado | Estos documentos + entrevistas |
+| Hoy | Aclarar problema, valor y mercado | Estos documentos |
 | MVP (examen) | Demostrar el ciclo completo en una zona | Demo con 3 modelos de compra y panel de producción |
 | Piloto real (futuro) | Validar con 3–5 restaurantes | Datos de conversión, recompra, disposición a pagar |
 | Escala (futuro) | Cuentas de empresa, pagos reales | Nuevo canal B2B (empresa paga) |
@@ -71,7 +71,7 @@
 | Riesgo | Mitigación |
 |---|---|
 | El restaurante no actualiza porciones en plena hora pico | Panel mínimo (2 toques), plato/porciones reutilizables del día anterior |
-| La comisión no cabe en el margen de un almuerzo económico | Comisión escalonada baja en suscripción; validar en entrevistas |
+| La comisión no cabe en el margen de un almuerzo económico | Comisión escalonada baja en suscripción |
 | "Huevo y gallina": sin restaurantes no hay oficinistas y viceversa | Empezar por 3–5 restaurantes de **una** zona y sembrar la demanda ahí |
 | El cliente no paga por adelantado por desconfianza | Empezar por semana (bajo compromiso), saltar día sin perder crédito |
 | Restaurante rechaza o no responde | Plazo de respuesta, aviso y crédito no consumido (RN5) |
@@ -106,7 +106,7 @@
 1. **Espacio libre real:** nadie visible ofrece pase semanal/mensual de almuerzo de barrio en La Paz. Es nuestra cuña (por verificar: confirmar con búsqueda en redes).
 2. **Riesgo de precio fijo:** con inflación alta y precios que saltan en semanas, **un precio mensual congelado puede dejar al restaurante en pérdida**. Esto favorece el **pase semanal** como modelo central y obliga a que el mensual tenga **cláusula de ajuste** (revisión de precio cada mes, o por 4 semanas con precio de la primera semana).
 3. **Logística costosa:** el delivery empuja la comisión al 25–30 %; nuestra recogida a pie/entrega del propio restaurante es una ventaja de costo.
-4. **Pagos locales:** en el demo, simular **QR bancario / transferencia / efectivo al recoger** (por verificar: verificar métodos más usados con los entrevistados). Sin pasarela real.
+4. **Pagos locales:** en el demo, simular **QR bancario / transferencia / efectivo al recoger** (por verificar: verificar los métodos más usados). Sin pasarela real.
 5. **Precios de demo en Bs** (supuestos): almuerzo **Bs 30**; pase semanal **Bs 135** (Bs 27 c/u, −10 %); mensual **Bs 510** (Bs 25,50 c/u, −15 %).
 
 ### 4.0.1 Categorías (marco general)
@@ -165,7 +165,6 @@ Escala: ● fuerte · ◐ parcial · ○ débil. **Es una hipótesis del equipo;
 | Quién | Qué investigar | Entregable |
 |---|---|---|
 | Integrante 1 | Apps de delivery disponibles en la ciudad: comisión al restaurante, costo de envío, ¿tienen suscripción? | Tabla con capturas y fuentes |
-| Integrante 2 | 5 restaurantes de la zona: ¿cómo reciben pedidos?, ¿menú diario?, precio, horarios (visita/entrevista) | Fichas + hallazgos en `docs/05-validacion.md` |
 | Integrante 3 | Viandas/suscripciones y vales corporativos locales; precio por almuerzo y condiciones | Tabla comparativa |
 
 Reglas: citar la fuente y la fecha de cada dato; marcar lo que sea estimación.
@@ -180,7 +179,7 @@ Reglas: citar la fuente y la fecha de cada dato; marcar lo que sea estimación.
 4. Hay **suficiente densidad** de oficinistas y restaurantes en la zona piloto.
 5. La recogida a pie es aceptable (no se necesita reparto en el MVP).
 
-> Si 1 o 2 resultan falsos en las entrevistas, hay que **ajustar el modelo antes de la spec**, no después.
+> Si 1 o 2 resultan falsos, hay que **ajustar el modelo antes de la spec**, no después.
 
 ---
 
@@ -191,7 +190,7 @@ Reglas: citar la fuente y la fecha de cada dato; marcar lo que sea estimación.
 | D1 | Enfoque 2 (pedido en app), WhatsApp opcional | Sí |
 | D2 | ¿3 modelos o 2 (mensual pagado en cuotas semanales)? | 3 modelos; mensual con opción de cuotas |
 | D3 | "B2B": ¿solo restaurante paga o también empresas? | Solo restaurante en el MVP |
-| D4 | Moneda y precios reales | Validar en entrevistas |
+| D4 | Moneda y precios reales | Por validar |
 | D5 | Zona piloto y nombre | **Centro de La Paz**; nombre definitivo: **Mediodía**. |
 | D6 | Tecnología | Next.js + TypeScript + SQLite (demo) |
 | **D7** | ~~Ciudad del piloto~~ → **La Paz, Bolivia (definido)**. Moneda Bs. | ✔ Cerrada |
