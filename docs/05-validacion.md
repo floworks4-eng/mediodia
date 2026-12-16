@@ -2,6 +2,19 @@
 
 > Resultado: **Pasa**, **Falla** o **No implementado**. Desde el 15-dic-2026 la app guarda en Postgres (Supabase) y tiene reglas probadas en servidor; la reprogramación y la comisión de pases necesitan la migración `20261215120000_reprogramar_y_comision.sql`, probada con Postgres en memoria y aún sin comprobar en Supabase. Los criterios están en `02-especificacion.md`, sección 12.
 
+## T12 · Reutilizar la carta de ayer
+
+Prueba local del 16 de diciembre de 2026 en Chrome, con datos del navegador.
+
+1. Abrir `/negocio/carta` en Casa Illimani el lunes. Sin una carta anterior, el botón está deshabilitado.
+2. En Demo, avanzar al martes. Cambiar el precio del silpancho de Bs 32 a Bs 88 y salir del campo.
+3. Pulsar «Reutilizar menú de ayer» y cancelar. El precio se mantuvo en Bs 88.
+4. Repetir y confirmar. El precio volvió a Bs 32.
+
+Se recuperan los precios y los totales de porciones de los platos coincidentes. Se mantienen los platos nuevos, las porciones descontadas, los estados de agotado y los ajustes de pases. El reloj simula una semana de lunes a viernes. Saltar días o retroceder descarta la copia.
+
+Las pruebas de dominio comprueban permisos, aislamiento entre restaurantes y repetición de la acción. La migración `20261216010000_menu_anterior.sql` se probó con PostgreSQL en memoria al cambiar el día de `config_demo`. Falta verificarla en Supabase. El control del reloj conectado a la base depende de T60.
+
 ## Matriz de criterios de aceptación
 
 | CA | Quién prueba | Cómo se probó | Resultado | Evidencia o error |

@@ -55,6 +55,7 @@ const accion = z.discriminatedUnion("tipo", [
     porciones: numero,
     seccion,
   }),
+  z.object({ tipo: z.literal("reutilizarMenu") }),
   z.object({ tipo: z.literal("abrir"), abierto: z.boolean() }),
   z.object({
     tipo: z.literal("configurar"),

@@ -40,6 +40,7 @@ export type Accion =
       cambios: Partial<Pick<Plato, "precioBs" | "porcionesTotal" | "agotado">>;
     }
   | { tipo: "nuevoPlato"; nombre: string; precioBs: number; porciones: number; seccion: Plato["seccion"] }
+  | { tipo: "reutilizarMenu" }
   | { tipo: "abrir"; abierto: boolean }
   | { tipo: "configurar"; ajustes: op.Ajustes };
 
@@ -58,6 +59,7 @@ const DE_RESTAURANTE = new Set<Accion["tipo"]>([
   "entregarPase",
   "editarPlato",
   "nuevoPlato",
+  "reutilizarMenu",
   "abrir",
   "configurar",
 ]);
@@ -141,6 +143,8 @@ export function ejecutar(inicial: EstadoDemo, actor: Actor, a: Accion): Efecto {
       );
       return { estado: op.actualizarPlato(estado, actor.id, a.platoId, cambios) };
     }
+    case "reutilizarMenu":
+      return de(op.reutilizarMenu(estado, actor.id));
     case "nuevoPlato":
       return de(op.agregarPlato(estado, actor.id, a));
     case "abrir":

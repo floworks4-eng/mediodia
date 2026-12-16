@@ -54,6 +54,26 @@ export function Carta() {
         Ajusta las porciones que preparas hoy. Lo vendido no se puede quitar: el sistema nunca deja vender más
         de lo que hay.
       </p>
+      <div className={styles.tarjeta}>
+        <button
+          type="button"
+          className="btn btn-borde btn-chico"
+          disabled={!r.menuAnterior?.platos.length}
+          aria-describedby="ayuda-ayer"
+          onClick={() => {
+            if (window.confirm(`¿Aplicar los precios y las porciones de ayer en ${r.nombre}? Se reemplazarán los ajustes de hoy en los platos que coincidan.`)) {
+              void demo.reutilizarMenu();
+            }
+          }}
+        >
+          Reutilizar menú de ayer
+        </button>
+        <p id="ayuda-ayer" className={styles.nota}>
+          {r.menuAnterior?.platos.length
+            ? "Recupera precios y porciones. Conserva los platos nuevos, las ventas y los marcados como agotados."
+            : "Sin carta de ayer. Se guarda al avanzar un día en el reloj de la demo."}
+        </p>
+      </div>
       <div className={styles.tablaCarta} role="table" aria-label="Carta y stock">
         <div className={styles.filaCartaCabecera} role="row">
           <span role="columnheader">Plato</span>

@@ -233,6 +233,49 @@ export function avanzarPedido(estado: EstadoDemo, pedidoId: string): EstadoDemo 
 
 // ---------- Carta del restaurante ----------
 
+/** El reloj de la demo recorre una semana laboral. Solo conservamos el día anterior. */
+export function cambiarDia(estado: EstadoDemo, dia: Dia): EstadoDemo {
+  const anterior = estado.reloj.dia;
+  if (dia === anterior) return estado;
+  return {
+    ...estado,
+    reloj: { ...estado.reloj, dia },
+    restaurantes: estado.restaurantes.map((r) => ({
+      ...r,
+      menuAnterior: dia === anterior + 1
+        ? {
+            dia: anterior,
+            platos: r.platos.map(({ id, precioBs, porcionesTotal }) => ({ id, precioBs, porcionesTotal })),
+          }
+        : undefined,
+    })),
+  };
+}
+
+export function reutilizarMenu(estado: EstadoDemo, restauranteId: string): Resultado<EstadoDemo> {
+  const r = buscarRestaurante(estado, restauranteId);
+  if (!r?.menuAnterior || r.menuAnterior.dia + 1 !== estado.reloj.dia) {
+    return error("No hay una carta del día anterior para este restaurante");
+  }
+  const anteriores = new Map(r.menuAnterior.platos.map((p) => [p.id, p]));
+  if (!r.platos.some((p) => anteriores.has(p.id))) return error("No hay platos para recuperar");
+  const platos = r.platos.map((p) => {
+    const ayer = anteriores.get(p.id);
+    if (!ayer) return p;
+    // Las porciones descontadas no vuelven al inventario al repetir la acción.
+    const vendidas = p.porcionesTotal - p.porcionesDisp;
+    const total = Math.max(vendidas, ayer.porcionesTotal);
+    return {
+      ...p,
+      precioBs: ayer.precioBs,
+      porcionesTotal: total,
+      porcionesDisp: total - vendidas,
+      agotado: p.agotado || total === vendidas,
+    };
+  });
+  return { ok: true, valor: reemplazarRestaurante(estado, { ...r, platos }) };
+}
+
 export function actualizarPlato(
   estado: EstadoDemo,
   restauranteId: string,

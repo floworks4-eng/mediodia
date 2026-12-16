@@ -18,6 +18,24 @@ const pedir = (key: string): Accion => ({
 });
 
 describe("base de datos", () => {
+  it("T12 guarda la carta al avanzar el reloj y la recupera por restaurante", async () => {
+    const { db, rpc } = await basePrueba();
+    try {
+      const inicial = (await leer(rpc))!.estado;
+      const plato = inicial.restaurantes.find((r) => r.id === casa.id)!.platos[0];
+      await db.exec("update config_demo set dia = 1 where id = 1");
+      await cambiar(rpc, (e) => ejecutar(e, casa, {
+        tipo: "editarPlato", platoId: plato.id, cambios: { precioBs: 99 },
+      }));
+      const efecto = await cambiar(rpc, (e) => ejecutar(e, casa, { tipo: "reutilizarMenu" }));
+      expect(efecto?.error).toBeUndefined();
+      const final = (await leer(rpc))!.estado;
+      expect(final.restaurantes.find((r) => r.id === casa.id)!.platos[0]).toEqual(plato);
+    } finally {
+      await db.close();
+    }
+  }, 20000);
+
   it("sin restaurantes cargados no hay nada que servir", async () => {
     const { rpc } = await basePrueba({ conCarta: false });
     expect(await leer(rpc)).toBeNull();
