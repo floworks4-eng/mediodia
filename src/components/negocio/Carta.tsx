@@ -70,7 +70,7 @@ export function Carta() {
         </button>
         <p id="ayuda-ayer" className={styles.nota}>
           {r.menuAnterior?.platos.length
-            ? "Recupera precios y porciones. Conserva los platos nuevos, las ventas y los marcados como agotados."
+            ? "Recupera precios y porciones planificadas de ayer. Descuenta lo vendido hoy. Ajusta las cantidades con − y +."
             : "Sin carta de ayer. Se guarda al avanzar un día en el reloj de la demo."}
         </p>
       </div>

@@ -237,11 +237,26 @@ export function avanzarPedido(estado: EstadoDemo, pedidoId: string): EstadoDemo 
 export function cambiarDia(estado: EstadoDemo, dia: Dia): EstadoDemo {
   const anterior = estado.reloj.dia;
   if (dia === anterior) return estado;
+  // Los pedidos antiguos sin fecha pertenecen al día que se está cerrando.
+  const pedidos = estado.pedidos.map((p) => p.creadoDia == null ? { ...p, creadoDia: anterior } : p);
+  const comprometidas = new Map<string, number>();
+  for (const pedido of pedidos) {
+    if (pedido.creadoDia !== dia || !ESTADOS_QUE_COCINAN.includes(pedido.estado)) continue;
+    for (const item of pedido.items) {
+      comprometidas.set(item.platoId, (comprometidas.get(item.platoId) ?? 0) + item.cantidad);
+    }
+  }
   return {
     ...estado,
+    pedidos,
     reloj: { ...estado.reloj, dia },
     restaurantes: estado.restaurantes.map((r) => ({
       ...r,
+      platos: r.platos.map((p) => {
+        const vendidas = comprometidas.get(p.id) ?? 0;
+        const total = Math.max(p.porcionesTotal, vendidas);
+        return { ...p, porcionesTotal: total, porcionesDisp: total - vendidas, agotado: total === vendidas };
+      }),
       menuAnterior: dia === anterior + 1
         ? {
             dia: anterior,
@@ -270,7 +285,7 @@ export function reutilizarMenu(estado: EstadoDemo, restauranteId: string): Resul
       precioBs: ayer.precioBs,
       porcionesTotal: total,
       porcionesDisp: total - vendidas,
-      agotado: p.agotado || total === vendidas,
+      agotado: total === vendidas || (p.agotado && p.porcionesDisp > 0),
     };
   });
   return { ok: true, valor: reemplazarRestaurante(estado, { ...r, platos }) };

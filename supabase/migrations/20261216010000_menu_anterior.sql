@@ -14,6 +14,21 @@ begin
         from public.plato p where p.restaurante_id = r.id
       ), '[]'::jsonb)
     ) end;
+  -- Al volver a un día ya visitado, respetar sus pedidos aceptados.
+  with cantidades as (
+    select p.id, coalesce(sum(i.cantidad) filter (
+      where v.creado_dia = new.dia and v.estado in ('confirmado','listo','entregado')
+    ), 0)::integer as vendidas
+    from public.plato p
+    left join public.pedido_item i on i.plato_id = p.id
+    left join public.pedido v on v.id = i.pedido_id
+    group by p.id
+  )
+  update public.plato p set
+    porciones_total = greatest(p.porciones_total, c.vendidas),
+    porciones_disp = greatest(p.porciones_total - c.vendidas, 0),
+    agotado = p.porciones_total <= c.vendidas
+  from cantidades c where c.id = p.id;
   return new;
 end;
 $$;

@@ -7,11 +7,12 @@
 Prueba local del 16 de diciembre de 2026 en Chrome, con datos del navegador.
 
 1. Abrir `/negocio/carta` en Casa Illimani el lunes. Sin una carta anterior, el botón está deshabilitado.
-2. En Demo, avanzar al martes. Cambiar el precio del silpancho de Bs 32 a Bs 88 y salir del campo.
+2. En Demo, avanzar al martes. Las 11 porciones vendidas del lunes quedaron en el historial. El martes empezó con 0 vendidas y 40 disponibles. Cambiar el precio de Bs 32 a Bs 88 y sumar tres porciones.
 3. Pulsar «Reutilizar menú de ayer» y cancelar. El precio se mantuvo en Bs 88.
-4. Repetir y confirmar. El precio volvió a Bs 32.
+4. Repetir y confirmar. Volvieron el precio de Bs 32 y las 40 porciones planificadas.
+5. Aceptar un pedido de dos silpanchos, volver a cambiar el plan a 43 y aplicar dos veces la carta de ayer. En ambas ocasiones quedaron 2 vendidas y 38 disponibles. Pulsar + dejó 39 disponibles sin cambiar las ventas.
 
-Se recuperan los precios y los totales de porciones de los platos coincidentes. Se mantienen los platos nuevos, las porciones descontadas, los estados de agotado y los ajustes de pases. El reloj simula una semana de lunes a viernes. Saltar días o retroceder descarta la copia.
+Se recuperan los precios y los totales de porciones de los platos coincidentes. Se mantienen los platos nuevos, las ventas del día, los cierres manuales de hoy y los ajustes de pases. Al cambiar de día se recalcula el inventario y se descarta el estado de agotado del día anterior. El reloj simula una semana de lunes a viernes. Saltar días o retroceder descarta la copia.
 
 Las pruebas de dominio comprueban permisos, aislamiento entre restaurantes y repetición de la acción. La migración `20261216010000_menu_anterior.sql` se probó con PostgreSQL en memoria al cambiar el día de `config_demo`. Falta verificarla en Supabase. El control del reloj conectado a la base depende de T60.
 

@@ -3,7 +3,7 @@
 
 import { buscarRestaurante, ESTADOS_QUE_COCINAN, produccion } from "./operaciones";
 import { COMISION, comision } from "./precios";
-import type { EstadoDemo, Pedido, Plato, VentaDia } from "./tipos";
+import { DIAS, type EstadoDemo, type Pedido, type Plato, type VentaDia } from "./tipos";
 
 export interface Metricas {
   ventasBs: number;
@@ -55,7 +55,9 @@ export function variacion(ventasHoyBs: number, anterior: VentaDia | undefined, h
 export function metricas(estado: EstadoDemo, restauranteId: string): Metricas | null {
   const r = buscarRestaurante(estado, restauranteId);
   if (!r) return null;
-  const pedidos = estado.pedidos.filter((p) => p.restauranteId === r.id);
+  const pedidos = estado.pedidos.filter(
+    (p) => p.restauranteId === r.id && (p.creadoDia ?? estado.reloj.dia) === estado.reloj.dia,
+  );
   const ventas = pedidos.filter(esVenta);
   const ventasBs = redondear(ventas.reduce((s, p) => s + p.totalBs, 0));
   const comisionBs = comision(ventasBs, "suelto");
@@ -78,7 +80,19 @@ export function metricas(estado: EstadoDemo, restauranteId: string): Metricas | 
     .map((plato) => ({ plato, ...(cantidades.get(plato.id) ?? { cantidad: 0, ventasBs: 0 }) }))
     .sort((a, b) => b.cantidad - a.cantidad);
 
-  const ayer = r.historial[r.historial.length - 1];
+  // Derivar el historial evita duplicar ventas cuando se retrocede el reloj.
+  const anteriores = DIAS.slice(0, estado.reloj.dia).map((nombre, dia) => {
+    const delDia = estado.pedidos.filter(
+      (p) => p.restauranteId === r.id && p.creadoDia === dia && esVenta(p),
+    );
+    return {
+      dia: nombre.slice(0, 3),
+      pedidos: delDia.length,
+      ventasBs: redondear(delDia.reduce((s, p) => s + p.totalBs, 0)),
+    };
+  });
+  const historial = [...r.historial, ...anteriores].slice(-5);
+  const ayer = historial[historial.length - 1];
   const pases = estado.pases.filter((p) => p.restauranteId === r.id && p.estado !== "suspendido");
 
   return {
@@ -94,7 +108,7 @@ export function metricas(estado: EstadoDemo, restauranteId: string): Metricas | 
     rechazados: pedidos.filter((p) => p.estado === "rechazado").length,
     porHora,
     topPlatos,
-    semana: [...r.historial, { dia: "Hoy", ventasBs, pedidos: ventas.length }],
+    semana: [...historial, { dia: "Hoy", ventasBs, pedidos: ventas.length }],
     variacionVsAyer: variacion(ventasBs, ayer, estado.reloj.hora),
     porcionesVendidas: r.platos.reduce((s, p) => s + (p.porcionesTotal - p.porcionesDisp), 0),
     porcionesTotales: r.platos.reduce((s, p) => s + p.porcionesTotal, 0),

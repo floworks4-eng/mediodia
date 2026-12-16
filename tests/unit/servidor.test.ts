@@ -23,6 +23,8 @@ describe("base de datos", () => {
     try {
       const inicial = (await leer(rpc))!.estado;
       const plato = inicial.restaurantes.find((r) => r.id === casa.id)!.platos[0];
+      const creado = await cambiar(rpc, (e) => ejecutar(e, ana, pedir("lunes-t12")));
+      await cambiar(rpc, (e) => ejecutar(e, casa, { tipo: "aceptar", pedidoId: creado!.pedidoId! }));
       await db.exec("update config_demo set dia = 1 where id = 1");
       await cambiar(rpc, (e) => ejecutar(e, casa, {
         tipo: "editarPlato", platoId: plato.id, cambios: { precioBs: 99 },
@@ -30,7 +32,12 @@ describe("base de datos", () => {
       const efecto = await cambiar(rpc, (e) => ejecutar(e, casa, { tipo: "reutilizarMenu" }));
       expect(efecto?.error).toBeUndefined();
       const final = (await leer(rpc))!.estado;
-      expect(final.restaurantes.find((r) => r.id === casa.id)!.platos[0]).toEqual(plato);
+      expect(final.restaurantes.find((r) => r.id === casa.id)!.platos[0]).toEqual({
+        ...plato, porcionesDisp: plato.porcionesTotal,
+      });
+      await db.exec("update config_demo set dia = 0 where id = 1");
+      const vuelta = (await leer(rpc))!.estado;
+      expect(vuelta.restaurantes.find((r) => r.id === casa.id)!.platos[0].porcionesDisp).toBe(plato.porcionesTotal - 1);
     } finally {
       await db.close();
     }
