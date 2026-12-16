@@ -549,7 +549,12 @@ export function produccion(estado: EstadoDemo, restauranteId: string, dia: Dia):
   if (!r) return [];
   return r.platos.map((plato) => {
     const sueltos = estado.pedidos
-      .filter((p) => p.restauranteId === r.id && ESTADOS_QUE_COCINAN.includes(p.estado))
+      .filter(
+        (p) =>
+          p.restauranteId === r.id &&
+          (p.creadoDia ?? estado.reloj.dia) === dia &&
+          ESTADOS_QUE_COCINAN.includes(p.estado),
+      )
       .flatMap((p) => p.items)
       .filter((i) => i.platoId === plato.id)
       .reduce((s, i) => s + i.cantidad, 0);

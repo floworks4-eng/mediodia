@@ -3,6 +3,24 @@ import { semilla } from "@/data/semilla";
 import { actualizarPlato, contratarPase, produccion } from "@/domain/operaciones";
 import { comision, precioPase } from "@/domain/precios";
 
+it("CA-11 separa pedidos por día y atribuye los antiguos sin fecha al día del reloj", () => {
+  const e = semilla();
+  e.reloj.dia = 1;
+  e.pases = [];
+  const modelo = e.pedidos[0];
+  const item = modelo.items[0];
+  e.pedidos = ([0, 1, undefined] as const).map((creadoDia, i) => ({
+    ...modelo,
+    id: String(i),
+    estado: "confirmado",
+    creadoDia,
+    items: [{ ...item, cantidad: i + 1 }],
+  }));
+  const total = (dia: 0 | 1 | 2) =>
+    produccion(e, modelo.restauranteId, dia).find((l) => l.plato.id === item.platoId)?.total;
+  expect([total(0), total(1), total(2)]).toEqual([1, 5, 0]);
+});
+
 it("CA-11 suma seis pedidos de una porción y doce créditos por plato", () => {
   let estado = semilla();
   const r = estado.restaurantes.find((r) => r.id === "casa-illimani")!;
