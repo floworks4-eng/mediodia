@@ -12,7 +12,8 @@ const PASOS = [
   },
   {
     titulo: "Y es la hora del almuerzo.",
-    texto: "A las 12, quien trabaja fuera se pregunta dónde va a comer, y quien cocina, si le alcanzará lo que preparó.",
+    texto:
+      "A las 12, quien trabaja fuera se pregunta dónde va a comer, y quien cocina, si le alcanzará lo que preparó.",
   },
   {
     titulo: "Nació de una contradicción.",
@@ -43,6 +44,14 @@ export function PorQueMediodia() {
         const minutos = 6 * 60 + Math.round(p * 6 * 60);
         hora.textContent = `${String(Math.floor(minutos / 60)).padStart(2, "0")}:${String(minutos % 60).padStart(2, "0")}`;
       };
+
+      // Sin animación, el sol queda ya en lo más alto.
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set("[data-sol-cielo]", {
+          motionPath: { path: "[data-arco]", align: "[data-arco]", alignOrigin: [0.5, 0.5], end: 0.5 },
+        });
+        escribirHora(1);
+      });
 
       mm.add(`(min-width: 900px) and ${MOVIMIENTO_COMPLETO}`, () => {
         const pasos = gsap.utils.toArray<HTMLElement>("[data-paso]");

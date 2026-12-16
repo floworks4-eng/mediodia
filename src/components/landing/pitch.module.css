@@ -82,7 +82,7 @@
   width: min(110vw, 940px);
   aspect-ratio: 1;
   left: 50%;
-  top: 124%;
+  top: 150%;
   translate: -50% -50%;
   opacity: 0.95;
   will-change: transform;
@@ -262,7 +262,8 @@
   color: #45443f;
 }
 
-@media (min-width: 900px) {
+/* Las frases solo se apilan cuando el scroll las va turnando. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .pilaPasos {
     grid-template-areas: "pila";
   }
