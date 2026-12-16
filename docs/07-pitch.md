@@ -103,18 +103,3 @@ Todas las animaciones son SVG y código (GSAP): no hay fotos ni imágenes genera
 3. **¿Cómo sabe el restaurante cuánto cocinar?** El resumen suma los pedidos sueltos confirmados y las porciones de pases del día, con el detalle por plato.
 4. **¿Cuánto cobra Mediodía?** El 10 % por almuerzo suelto, el 8 % con pase semanal y el 6 % con pase mensual. Por ejemplo, el 8 % de Bs 27 son Bs 2,16.
 5. **¿Qué pasa si el restaurante rechaza el pedido?** El stock se descuenta al aceptar. Si se rechaza, las porciones siguen disponibles y no se genera comisión.
-
-## 7. Parte de Vale (apertura y secciones 01 a 05)
-
-> Borrador preparado con ayuda de IA el 16-dic-2026. **Vale tiene que leerlo, cambiarlo con sus palabras y ensayarlo.**
-
-**Qué voy a decir:** el texto de «0:00–2:00 · Elevator Pitch» de [09-guion-15-min.md](09-guion-15-min.md).
-
-**Guion de la demo en vivo:** el bloque «5:00–7:00 · VALE · Cliente» del mismo guion.
-
-**Preguntas posibles y respuestas:**
-
-1. **¿Qué problema resuelven?** El oficinista pierde tiempo y a veces no encuentra su plato; el restaurante cocina sin saber cuántos vendrán.
-2. **¿En qué se diferencian del delivery?** El delivery resuelve el transporte; aquí la porción queda asegurada y el restaurante conoce la demanda antes.
-3. **¿Lo probaron con usuarios?** Todavía no.
-4. **¿Qué pasa si no voy un día?** Salto el día antes de la hora límite y puedo pasarlo a otro día de la semana con cupo.

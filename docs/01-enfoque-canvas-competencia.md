@@ -165,7 +165,7 @@ Escala: ● fuerte · ◐ parcial · ○ débil. **Es una hipótesis del equipo;
 | Quién | Qué investigar | Entregable |
 |---|---|---|
 | Integrante 1 | Apps de delivery disponibles en la ciudad: comisión al restaurante, costo de envío, ¿tienen suscripción? | Tabla con capturas y fuentes |
-| Integrante 2 | 5 restaurantes de la zona: ¿cómo reciben pedidos?, ¿menú diario?, precio, horarios (visita/entrevista) | Fichas + hallazgos en `docs/entrevistas.md` |
+| Integrante 2 | 5 restaurantes de la zona: ¿cómo reciben pedidos?, ¿menú diario?, precio, horarios (visita/entrevista) | Fichas + hallazgos en `docs/05-validacion.md` |
 | Integrante 3 | Viandas/suscripciones y vales corporativos locales; precio por almuerzo y condiciones | Tabla comparativa |
 
 Reglas: citar la fuente y la fecha de cada dato; marcar lo que sea estimación.

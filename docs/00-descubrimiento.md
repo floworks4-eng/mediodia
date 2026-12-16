@@ -176,7 +176,7 @@ Precios **de demostración en bolivianos** (supuestos, a validar en entrevistas 
 Mínimo **3 entrevistas** (2 oficinistas, 1 dueño de restaurante). Guion corto:
 - *Oficinista:* ¿cuánto gastas al mes en almuerzo? ¿cómo eliges dónde comer? ¿qué pasa cuando llegas y no hay? ¿pagarías por adelantado una semana si te sale más barato? ¿cuánto de descuento lo haría atractivo?
 - *Restaurante:* ¿cómo recibes pedidos hoy? ¿cuánta comida sobra o falta? ¿te sirve saber cuántos almuerzos vendes con una semana de anticipación? ¿qué comisión aceptarías?
-- Registrar respuestas en `docs/entrevistas.md` (nombre opcional, fecha, hallazgos).
+- Registrar respuestas en `docs/05-validacion.md` (nombre opcional, fecha, hallazgos).
 
 ---
 
