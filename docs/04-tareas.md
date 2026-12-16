@@ -115,7 +115,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 |---|---|---|---|---|---|---|---|---|
 | T60 | **Panel admin demo**: fijar fecha/hora simulada, reiniciar datos, feriados | RF-36, RN6 | `app/admin` | T03, T04 | Manual: reiniciar deja el estado inicial; cambiar hora dispara HLP | C | M | ☐ |
 | T61 | **E2E Playwright** del escenario de demo (móvil 360 px) | CA-01..04, 06, 10, 11, 19 | `tests/e2e` | T35, T40, T22 | `npm run test:e2e` pasa de punta a punta | C | L | ☐ |
-| T62 | Revisión de **responsive y accesibilidad básica** (contraste, etiquetas, 360 px) | RNF-01, 08, CA-19 | UI | T35, T43 | Lista de verificación firmada en validación | A | M | 🔄 |
+| T62 | Revisión de **responsive y accesibilidad básica** (contraste, etiquetas, 360 px) | RNF-01, 08, CA-19 | UI | T35, T43 | Lista de verificación firmada en validación | A | M | en revisión |
 | T63 | **README**: producto, integrantes, tecnologías, instalación en ≤ 3 comandos, usuarios de demo | RNF-03, CA-18 | `README.md` | T04 | Una persona ajena instala siguiendo solo el README | A | S | ☑ |
 | T64 | **Documento de validación**: matriz CA→prueba→resultado→evidencia; errores hallados y corregidos | Validación | `docs/05-validacion.md` | T61 | Todas las filas CA-01..19 con resultado y evidencia | B | M | 🔄 |
 | T65 | **Prueba con usuarios reales** (1–2 oficinistas y 1 restaurante) y registro de comentarios | Validación | `docs/entrevistas.md` | T35, T43 | Notas con mejoras aplicadas o registradas | todos | M | ☐ |

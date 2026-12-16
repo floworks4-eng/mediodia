@@ -26,6 +26,18 @@
 | CA-18 instalación limpia | Julia | Instalar desde una copia limpia con npm install y npm run dev en el puerto 3115. Cerrar la pestaña, reabrir el seguimiento y recargar. | Pasa | Aparecieron 8 restaurantes y se conservó B-00 entregado en el mismo navegador. Se reinició la vista, no el servidor. |
 | CA-19 flujo en 360 px | Vale | Chromium 360×800 en `/app` y `/app/restaurante/[id]`, 14-dic-2026 | Pasa | `scrollWidth = 360`, `clientWidth = 360` en catálogo y detalle; navegación completa visible. |
 
+## T62 · Pedido móvil y accesibilidad básica
+
+**Responsable de la verificación — Julia Pereira (@juliapm-prog), 16 de diciembre de 2026.** Chrome con Playwright, ventana táctil de 360 × 800 px y datos locales. Se compararon `develop` (`532a441`) y la rama de T83 (`12959b7`).
+
+- [x] **Pedido en cuatro toques (CA-19, RNF-01).** Desde el catálogo, abrir La Olla de Doña Tere, agregar una sajta de pollo, tocar «Ver tu pedido» y confirmar con las opciones iniciales. En ambas versiones apareció «¡Pedido enviado!» con el código B-00.
+- [x] **Ancho del contenido.** En el catálogo, la carta, el carrito y el seguimiento, el ancho del documento se mantuvo en 360 px. También se comprobó la posición de la barra fija, que puede quedar recortada aunque el documento no tenga desplazamiento horizontal.
+- [x] **Movimiento reducido.** En `532a441`, la barra «Ver tu pedido» empezaba en x = 180 px y quedaba parcialmente fuera de la pantalla. En T83 empezó en x ≈ 14 px y se vio completa, con y sin movimiento reducido.
+- [x] **Contraste y etiquetas (RNF-08).** En la versión de T83, axe-core no detectó infracciones en el catálogo ni en la carta. Se corrigieron los nombres accesibles de «Pedidos» y «Mi pase» y el contraste del texto de los platos agotados.
+- [x] **Teclado (RNF-08).** En T83, Tab y Enter permitieron abrir el carrito. Escape lo cerró y devolvió el foco a «Ver tu pedido».
+
+**Resultado.** El recorrido de compra pasó en ambas versiones. Para cerrar la revisión de accesibilidad en `develop`, integrar el [PR #24](https://github.com/floworks4-eng/mediodia/pull/24) y volver a comprobar la barra con movimiento reducido.
+
 ## Accesibilidad y celular (Vale)
 
 - [x] Se puede usar solo con teclado. Se verificaron enlaces, botones, pestañas y campos con controles HTML semánticos.
