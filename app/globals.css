@@ -6,10 +6,10 @@
   --tinta-2: #2a2a28;
   --papel: #fafaf8;
   --blanco: #ffffff;
-  --gris: #6b6b66;
+  --gris: #63635e;
   --gris-claro: #a3a39d;
   --linea: #e5e5e0;
-  --ok: #2e7d32;
+  --ok: #286f2d;
   --ok-suave: #e7f3e8;
   --alerta: #b3261e;
   --alerta-suave: #fbe9e7;
@@ -224,9 +224,8 @@ svg {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    animation: none !important;
   }
 }
 

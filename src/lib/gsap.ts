@@ -23,6 +23,10 @@ export const EASE = {
 export const MOVIMIENTO_COMPLETO = "(prefers-reduced-motion: no-preference)";
 export const MOVIMIENTO_REDUCIDO = "(prefers-reduced-motion: reduce)";
 
+export function reducirMovimiento() {
+  return window.matchMedia(MOVIMIENTO_REDUCIDO).matches;
+}
+
 const NEUTRO: Record<string, number> = {
   x: 0,
   y: 0,

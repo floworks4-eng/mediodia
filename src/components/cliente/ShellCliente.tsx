@@ -127,6 +127,7 @@ export function ShellCliente({ children }: { children: ReactNode }) {
               key={p.href}
               href={p.href}
               data-href={p.href}
+              aria-label={p.texto}
               className={activa.href === p.href ? styles.pestanaActiva : undefined}
               aria-current={activa.href === p.href ? "page" : undefined}
             >
