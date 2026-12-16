@@ -7,7 +7,6 @@ Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restau
 
 **En línea:** https://mediodia-steel.vercel.app
 
-**Presentación:** es la portada de la app (`/`). Copia en PDF: [docs/presentacion.pdf](docs/presentacion.pdf). Guion: [docs/09-guion-15-min.md](docs/09-guion-15-min.md).
 
 ## Integrantes
 
