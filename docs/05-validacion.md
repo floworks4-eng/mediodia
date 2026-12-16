@@ -86,6 +86,10 @@ Revisión local de la compilación de producción en Chrome con Playwright y axe
 | T60 reloj y reinicio con base | `tests/unit/validacion.test.ts` y `datos.test.ts` | Pasa en pruebas; con Supabase sin comprobar desde la app. |
 | T61 recorrido de la demo | `npm run test:e2e` a 360 px, con datos del navegador | Pasa |
 
+## Portada como presentación (16-dic-2026)
+
+Recorrida en Brave a 1366×768 y 1920×1080, con animaciones y con movimiento reducido. Se corrigieron frases encimadas con movimiento reducido y los rayos del sol sobre los botones.
+
 ## Prueba con personas reales
 
 | Fecha | Perfil | Qué hizo | Qué le costó | Qué cambiamos |
