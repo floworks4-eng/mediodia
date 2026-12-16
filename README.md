@@ -1,13 +1,11 @@
 # Mediodía
 
-> **Estado:** v1.1.6, versión de demostración. Las pantallas usan una API con las reglas en el servidor y Postgres (Supabase) como base opcional; sin configurarla, los datos viven en el navegador. Los restaurantes son ficticios y los pagos se simulan.
+> **Estado:** v1.1.7, versión de demostración. Las pantallas usan una API con las reglas en el servidor y Postgres (Supabase) como base opcional; sin configurarla, los datos viven en el navegador. Los restaurantes son ficticios y los pagos se simulan.
 > **Nombre definitivo:** Mediodía.
 
 Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restaurantes publican su menú del día** y **oficinistas aseguran su almuerzo** con tres formas de compra: pedido del día, pase semanal y suscripción mensual. El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
 
 **En línea:** https://mediodia-steel.vercel.app
-
-**Presentación:** es la portada de la app (`/`). Copia en PDF: [docs/presentacion.pdf](docs/presentacion.pdf). Guion: [docs/09-guion-15-min.md](docs/09-guion-15-min.md).
 
 ## Integrantes
 
@@ -50,14 +48,6 @@ Abre http://localhost:3000. Hay tres zonas:
 
 Sin configurar nada, los datos viven en el navegador. Para usar Supabase: copia `.env.example` como `.env.local`, pon la clave secreta, aplica `supabase/migrations/` y carga los restaurantes con `select public.cargar_demo();`. El detalle está en [docs/10-backend.md](docs/10-backend.md).
 
-### Cómo recorrer la demo
-
-1. Abre `/app` en una pestaña y `/negocio/pedidos` en otra (se sincronizan).
-2. En `/app`, entra a un restaurante, agrega platos y confirma el pedido: verás el seguimiento con el sol.
-3. En `/negocio/pedidos`, acepta el pedido: la tarjeta pasa a "En cocina", se descuentan las porciones y el sol del cliente avanza.
-4. En `/negocio`, mira cómo cambian las ventas y las métricas. "Simular pedido" agrega pedidos de clientes ficticios.
-5. El botón **Demo** cambia el día, la hora (prueba 10:45 para ver la hora límite del pase), el oficinista y el restaurante. "Reiniciar" vuelve al estado inicial.
-
 ## Documentación del proceso (SDD)
 
 | Fase | Documento |
@@ -68,24 +58,9 @@ Sin configurar nada, los datos viven en el navegador. Para usar Supabase: copia 
 | PLAN — Plan técnico | [`docs/03-plan-tecnico.md`](docs/03-plan-tecnico.md) |
 | TASKS — Tareas y responsables | [`docs/04-tareas.md`](docs/04-tareas.md) |
 | Branding | [`docs/06-branding.md`](docs/06-branding.md) |
-| Pitch: guion, datos y modelo de ingresos | [`docs/07-pitch.md`](docs/07-pitch.md) |
-| VALIDATE — Validación | [`docs/05-validacion.md`](docs/05-validacion.md) *(faltan algunos criterios y la prueba con usuarios)* |
-| Entrevistas | [`docs/entrevistas.md`](docs/entrevistas.md) *(por completar)* |
+| Pitch: datos y modelo de ingresos | [`docs/07-pitch.md`](docs/07-pitch.md) |
+| VALIDATE — Validación | [`docs/05-validacion.md`](docs/05-validacion.md) |
 | Backend | [`docs/10-backend.md`](docs/10-backend.md) |
-| Reparto de lo que falta | [`docs/08-reparto.md`](docs/08-reparto.md) |
-
-## Orden real del proceso
-
-Según el historial de Git:
-
-| Fecha (2026) | Qué pasó |
-|---|---|
-| 6 de diciembre | Documentación SDD inicial, con la especificación en borrador |
-| 7 de diciembre | Primera versión de código: una demo visual sin backend |
-| 13 de diciembre | App por restaurantes y sistema del negocio |
-| 14 y 16 de diciembre | Los tres integrantes firman la especificación |
-
-La especificación se **escribió** antes de programar, pero se **aprobó** después: la demo visual salió antes de las tres firmas. Con la regla de SDD debimos aprobarla primero.
 
 ## Flujo de trabajo
 
