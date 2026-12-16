@@ -80,3 +80,10 @@ export function validarSesion(cuerpo: unknown) {
   const r = sesion.safeParse(cuerpo);
   return r.success ? r.data : null;
 }
+
+const reloj = z.object({ dia, hora });
+
+export function validarReloj(cuerpo: unknown) {
+  const r = reloj.safeParse(cuerpo);
+  return r.success ? r.data : null;
+}
