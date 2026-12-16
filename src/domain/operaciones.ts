@@ -238,7 +238,7 @@ export function cambiarDia(estado: EstadoDemo, dia: Dia): EstadoDemo {
   const anterior = estado.reloj.dia;
   if (dia === anterior) return estado;
   // Los pedidos antiguos sin fecha pertenecen al día que se está cerrando.
-  const pedidos = estado.pedidos.map((p) => p.creadoDia == null ? { ...p, creadoDia: anterior } : p);
+  const pedidos = estado.pedidos.map((p) => (p.creadoDia == null ? { ...p, creadoDia: anterior } : p));
   const comprometidas = new Map<string, number>();
   for (const pedido of pedidos) {
     if (pedido.creadoDia !== dia || !ESTADOS_QUE_COCINAN.includes(pedido.estado)) continue;
@@ -257,12 +257,13 @@ export function cambiarDia(estado: EstadoDemo, dia: Dia): EstadoDemo {
         const total = Math.max(p.porcionesTotal, vendidas);
         return { ...p, porcionesTotal: total, porcionesDisp: total - vendidas, agotado: total === vendidas };
       }),
-      menuAnterior: dia === anterior + 1
-        ? {
-            dia: anterior,
-            platos: r.platos.map(({ id, precioBs, porcionesTotal }) => ({ id, precioBs, porcionesTotal })),
-          }
-        : undefined,
+      menuAnterior:
+        dia === anterior + 1
+          ? {
+              dia: anterior,
+              platos: r.platos.map(({ id, precioBs, porcionesTotal }) => ({ id, precioBs, porcionesTotal })),
+            }
+          : undefined,
     })),
   };
 }
@@ -607,7 +608,12 @@ export function produccion(estado: EstadoDemo, restauranteId: string, dia: Dia):
   if (!r) return [];
   return r.platos.map((plato) => {
     const sueltos = estado.pedidos
-      .filter((p) => p.restauranteId === r.id && ESTADOS_QUE_COCINAN.includes(p.estado))
+      .filter(
+        (p) =>
+          p.restauranteId === r.id &&
+          (p.creadoDia ?? estado.reloj.dia) === dia &&
+          ESTADOS_QUE_COCINAN.includes(p.estado),
+      )
       .flatMap((p) => p.items)
       .filter((i) => i.platoId === plato.id)
       .reduce((s, i) => s + i.cantidad, 0);

@@ -40,6 +40,18 @@ Las pruebas de dominio comprueban permisos, aislamiento entre restaurantes y rep
 | CA-18 instalación limpia | Julia | Instalar desde una copia limpia con npm install y npm run dev en el puerto 3115. Cerrar la pestaña, reabrir el seguimiento y recargar. | Pasa | Aparecieron 8 restaurantes y se conservó B-00 entregado en el mismo navegador. Se reinició la vista, no el servidor. |
 | CA-19 flujo en 360 px | Vale | Chromium 360×800 en `/app` y `/app/restaurante/[id]`, 14-dic-2026 | Pasa | `scrollWidth = 360`, `clientWidth = 360` en catálogo y detalle; navegación completa visible. |
 
+## T62 · Pedido móvil y accesibilidad básica
+
+**Responsable de la verificación — Julia Pereira (@juliapm-prog), 16 de diciembre de 2026.** Chrome con Playwright, ventana táctil de 360 × 800 px y datos locales. Se compararon `develop` (`532a441`) y la rama de T83 (`12959b7`).
+
+- [x] **Pedido en cuatro toques (CA-19, RNF-01).** Desde el catálogo, abrir La Olla de Doña Tere, agregar una sajta de pollo, tocar «Ver tu pedido» y confirmar con las opciones iniciales. En ambas versiones apareció «¡Pedido enviado!» con el código B-00.
+- [x] **Ancho del contenido.** En el catálogo, la carta, el carrito y el seguimiento, el ancho del documento se mantuvo en 360 px. También se comprobó la posición de la barra fija, que puede quedar recortada aunque el documento no tenga desplazamiento horizontal.
+- [x] **Movimiento reducido.** En `532a441`, la barra «Ver tu pedido» empezaba en x = 180 px y quedaba parcialmente fuera de la pantalla. En T83 empezó en x ≈ 14 px y se vio completa, con y sin movimiento reducido.
+- [x] **Contraste y etiquetas (RNF-08).** En la versión de T83, axe-core no detectó infracciones en el catálogo ni en la carta. Se corrigieron los nombres accesibles de «Pedidos» y «Mi pase» y el contraste del texto de los platos agotados.
+- [x] **Teclado (RNF-08).** En T83, Tab y Enter permitieron abrir el carrito. Escape lo cerró y devolvió el foco a «Ver tu pedido».
+
+**Resultado.** El recorrido de compra pasó en ambas versiones. Para cerrar la revisión de accesibilidad en `develop`, integrar el [PR #24](https://github.com/floworks4-eng/mediodia/pull/24) y volver a comprobar la barra con movimiento reducido.
+
 ## Accesibilidad y celular (Vale)
 
 - [x] Se puede usar solo con teclado. Se verificaron enlaces, botones, pestañas y campos con controles HTML semánticos.
@@ -47,11 +59,43 @@ Las pruebas de dominio comprueban permisos, aislamiento entre restaurantes y rep
 - [x] Con "reducir movimiento" activado, la página se entiende. Las animaciones tienen alternativa completa mediante `MOVIMIENTO_COMPLETO`.
 - [x] En un celular no hay scroll horizontal. Probado en 360×800 px en catálogo y detalle.
 
+## T83 · Accesibilidad y rendimiento (Julia Pereira)
+
+Revisión local de la compilación de producción en Chrome con Playwright y axe-core 4.14.1. Se usó un contexto nuevo por ruta, datos de demostración del navegador y movimiento reducido. Cada pantalla se examinó 900 ms después de la carga.
+
+- [x] **Contraste y nombres accesibles.** Se corrigieron los enlaces móviles sin nombre, las etiquetas del reloj y el logotipo, y el contraste de estados, notas, platos agotados y pedidos entregados. El segundo análisis de las diez vistas no detectó infracciones automáticas. Queda fuera de esta medición la experiencia con lector de pantalla.
+- [x] **Teclado.** En 360 × 800, usar Tab y Enter para abrir La Olla de Doña Tere, agregar una sajta y abrir «Ver tu pedido». El foco pasó al botón Cerrar del diálogo. Escape cerró el carrito y devolvió el foco a «Ver tu pedido».
+- [x] **Movimiento reducido.** Emular `prefers-reduced-motion: reduce` antes de navegar. Se omitieron animaciones del panel y del carrito. Los anillos se dibujan directamente con su valor final. Chrome no registró animaciones CSS activas al tomar las muestras.
+- [x] **Ancho.** El contenido no superó el ancho de la ventana en la muestra. En Carta y stock, el ancho pasó de 1417 a 1366 px al permitir que los campos del formulario se ajusten a su columna.
+- [x] **Tiempo de respuesta.** Del Enter al siguiente control visible, abrir el restaurante tardó 285 ms, agregar el plato 284 ms y abrir el carrito 83 ms. Los tres casos quedaron por debajo de 2 s (RNF-02) en esta ejecución local.
+- [x] **Peso inicial.** Suma de `encodedBodySize` de navegación y recursos en Performance antes de cargar axe, redondeada a KiB. Incluye recursos precargados y puede variar entre ejecuciones.
+
+| Ventana | Rutas en orden | KiB por ruta |
+|---|---|---|
+| 360 × 800 | `/`, `/app`, `/app/restaurante/olla-tere`, `/app/pedidos`, `/app/pase` | 318, 291, 327, 283, 319 |
+| 1366 × 800 | `/negocio`, `/negocio/pedidos`, `/negocio/carta`, `/negocio/clientes`, `/negocio/finanzas` | 353, 350, 352, 349, 349 |
+
+**Comprobaciones del proyecto.** Pasaron `npm run lint` y `npm run build`. Con `npm test` pasaron 53 de 54 pruebas. El caso de servidor sin restaurantes tardó 6,4 s y excedió el límite de 5 s. Con `npm test -- --testTimeout=20000` pasaron las 54. Se mantuvo el límite original del repositorio.
+
 ## Prueba con personas reales
 
 | Fecha | Perfil | Qué hizo | Qué le costó | Qué cambiamos |
 |---|---|---|---|---|
 | | | | | |
+
+## T13 · Publicación de la carta
+
+**Julia Pereira · 16 de diciembre de 2026 · Pasa en la demo local** (`532a441`, RF-20 a RF-22).
+
+Se usaron dos pestañas del mismo navegador con los datos de demostración de La Olla de Doña Tere. La prueba verifica el panel y la vista del cliente. La persistencia en Supabase queda fuera de esta comprobación.
+
+| Acción en `/negocio/carta` | Resultado observado |
+|---|---|
+| Agregar «Prueba Julia» a Bs 30. | Apareció sin recargar en la carta del cliente en `/app/restaurante/olla-tere` con el mismo precio. |
+| Marcar el plato como agotado y volver a ponerlo a la venta. | El cliente vio «Agotado por hoy» y, al reponerlo, pudo volver a agregarlo. |
+| Guardar un cupo de 21 pases por día, la hora límite de las 10:15 y «Prueba Julia» como plato por defecto. | Los tres valores se conservaron al recargar el panel. |
+
+La copia del menú anterior se evalúa por separado en T12.
 
 ## Errores encontrados
 

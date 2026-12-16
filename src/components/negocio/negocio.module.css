@@ -884,7 +884,8 @@
 }
 
 .pedido_entregado {
-  opacity: 0.75;
+  background: #fafafa;
+  box-shadow: none;
 }
 
 .pedidoCabecera {
@@ -1000,7 +1001,7 @@
   }
 }
 
-.filaAgotada .celdaPlato {
+.filaAgotada .celdaPlato svg {
   opacity: 0.5;
 }
 
@@ -1158,7 +1159,14 @@
   font-size: 17px;
 }
 
+.formNuevo input,
+.formNuevo select {
+  min-width: 0;
+  width: 100%;
+}
+
 .formNuevo label {
+  min-width: 0;
   display: grid;
   gap: 6px;
   font-size: 13px;

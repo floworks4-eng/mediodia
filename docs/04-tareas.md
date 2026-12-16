@@ -65,7 +65,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T10 | Repositorio y servicio de **catálogo** + API con filtros (zona, presupuesto, modalidad) | RF-01, 02 | `repositories`, `services/catalogo`, `api` | T04 | Prueba: CA-01 (filtro ≤ Bs 30 y recoger) | C | M | ☑ |
 | T11 | Pantalla **catálogo** y **detalle del restaurante** con cantidad y total en vivo | RF-01..03 | `app/(cliente)` | T10, T05 | Manual en 360 px: total Bs 65 para 2 platos + entrega (CA-02) | C | M | ☑ |
 | T12 | **Menú del día** del restaurante: servicio + API (publicar platos, porciones, cupo de pases, plato por defecto, reutilizar ayer, marcar agotado) | RF-20..22, RN10 | `services/menu`, `api` | T04 | Pruebas: publicar, reutilizar, agotar; plato por defecto válido | A | M | ◐ falta reutilizar el menú |
-| T13 | Pantalla **panel: menú del día** | RF-20..22 | `app/(restaurante)/panel/menu` | T12, T05 | Manual: un restaurante publica y el cliente lo ve en el catálogo | A | M | 🔄 |
+| T13 | Pantalla **panel: menú del día** | RF-20..22 | `/negocio/carta` | T12, T05 | Manual: un restaurante publica y el cliente lo ve en el catálogo | A | M | en revisión |
 | T14 | Servicio y API de **pedido suelto**: crear (`pendiente`), validar HLP, calcular total, cancelar mientras `pendiente` | RF-04, 12, RN2 | `services/pedidos`, `api` | T10, T12 | Pruebas: total CA-02; HLP vencida rechaza; cancelar | B | M | ◐ sin hora límite |
 | T15 | **Bandeja** del restaurante: aceptar/rechazar, listo, entregado (estados) + avisos al cliente | RF-23, 24, 10 | `services/pedidos`, `app/(restaurante)/panel/bandeja` | T14 | Prueba de estados válidos; manual: CA-03 con cambios visibles al cliente | A | L | ☑ |
 | T16 | **Vencimiento** automático a los 10 min (evaluación en consulta + `/api/tick`) y aviso | RF-31, RN5 | `services/pedidos`, `lib/clock` | T14, T03 | Prueba con reloj simulado: CA-05 | B | S | ☑ |
@@ -115,7 +115,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 |---|---|---|---|---|---|---|---|---|
 | T60 | **Panel admin demo**: fijar fecha/hora simulada, reiniciar datos, feriados | RF-36, RN6 | `app/admin` | T03, T04 | Manual: reiniciar deja el estado inicial; cambiar hora dispara HLP | C | M | ☐ |
 | T61 | **E2E Playwright** del escenario de demo (móvil 360 px) | CA-01..04, 06, 10, 11, 19 | `tests/e2e` | T35, T40, T22 | `npm run test:e2e` pasa de punta a punta | C | L | ☐ |
-| T62 | Revisión de **responsive y accesibilidad básica** (contraste, etiquetas, 360 px) | RNF-01, 08, CA-19 | UI | T35, T43 | Lista de verificación firmada en validación | A | M | 🔄 |
+| T62 | Revisión de **responsive y accesibilidad básica** (contraste, etiquetas, 360 px) | RNF-01, 08, CA-19 | UI | T35, T43 | Lista de verificación firmada en validación | A | M | en revisión |
 | T63 | **README**: producto, integrantes, tecnologías, instalación en ≤ 3 comandos, usuarios de demo | RNF-03, CA-18 | `README.md` | T04 | Una persona ajena instala siguiendo solo el README | A | S | ☑ |
 | T64 | **Documento de validación**: matriz CA→prueba→resultado→evidencia; errores hallados y corregidos | Validación | `docs/05-validacion.md` | T61 | Todas las filas CA-01..19 con resultado y evidencia | B | M | 🔄 |
 | T65 | **Prueba con usuarios reales** (1–2 oficinistas y 1 restaurante) y registro de comentarios | Validación | `docs/entrevistas.md` | T35, T43 | Notas con mejoras aplicadas o registradas | todos | M | ☐ |
@@ -141,7 +141,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T85 | Sistema del restaurante (v0.3): resumen con métricas, tablero de pedidos con Flip, carta y stock, clientes y pases, finanzas con CSV | RF-20..25, RF-35 | `app/negocio`, `src/components/negocio`, `src/domain/metricas.ts` | T82 | Aceptar un pedido del cliente y ver cómo cambian las métricas; cierre CSV cuadra con las ventas (prueba) | A | L | en revisión |
 | T86 | Datos ficticios (8 restaurantes) y pedidos simulados con las reglas del dominio | RF-36 | `src/data/semilla.ts`, `src/domain/simulacion.ts` | T82 | Prueba: la semilla nunca deja porciones negativas | B | M | en revisión |
 | T87 | Página principal como pitch: por qué mediodía, datos con fuente, por qué de los precios y modelo de ingresos con GSAP | Defensa | `src/components/landing`, `src/data/pitch.ts`, `src/domain/proyeccion.ts`, `docs/07-pitch.md` | T81 | Cada cifra tiene fuente; la proyección tiene pruebas; se recorre en 2 minutos | A (lidera), todos | L | en revisión |
-| T83 | Revisión de accesibilidad y rendimiento (contraste, teclado, `prefers-reduced-motion`, peso) | RNF-06 | Todo el frontend | T81, T82 | Lista de verificación en `docs/05-validacion.md` | A | S | ☐ |
+| T83 | Revisión de accesibilidad y rendimiento (contraste, teclado, `prefers-reduced-motion`, peso) | RNF-01, RNF-02, RNF-08 | Todo el frontend | T81, T82 | Lista de verificación en `docs/05-validacion.md` | A | S | en revisión |
 | T84 | Conectar el frontend a la API real cuando exista (reemplazar `src/store` por llamadas a `api/`) | Integración | `src/store` | T14, T31 | Mismas pantallas funcionando con SQLite | B | M | ☑ |
 
 > Esta primera versión se adelantó para validar la experiencia con usuarios antes del backend. La lógica de `src/domain` ya tiene pruebas y la reutilizarán T14, T20 y T31.

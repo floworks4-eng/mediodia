@@ -61,7 +61,11 @@ export function Carta() {
           disabled={!r.menuAnterior?.platos.length}
           aria-describedby="ayuda-ayer"
           onClick={() => {
-            if (window.confirm(`¿Aplicar los precios y las porciones de ayer en ${r.nombre}? Se reemplazarán los ajustes de hoy en los platos que coincidan.`)) {
+            if (
+              window.confirm(
+                `¿Aplicar los precios y las porciones de ayer en ${r.nombre}? Se reemplazarán los ajustes de hoy en los platos que coincidan.`,
+              )
+            ) {
               void demo.reutilizarMenu();
             }
           }}
