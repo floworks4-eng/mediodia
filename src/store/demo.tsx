@@ -261,7 +261,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     const demoEnBase = async (metodo: string, cuerpo?: object) => {
       const r = await pedirApi("/api/demo", metodo, cuerpo);
       if (r.status !== 200)
-        return avisar("Con la base, el reloj y el reinicio están pendientes (T60)", "info");
+        return avisar("No se pudo cambiar la demo", "info");
       await refrescar();
     };
 
