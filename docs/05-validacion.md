@@ -77,6 +77,15 @@ Revisión local de la compilación de producción en Chrome con Playwright y axe
 
 **Comprobaciones del proyecto.** Pasaron `npm run lint` y `npm run build`. Con `npm test` pasaron 53 de 54 pruebas. El caso de servidor sin restaurantes tardó 6,4 s y excedió el límite de 5 s. Con `npm test -- --testTimeout=20000` pasaron las 54. Se mantuvo el límite original del repositorio.
 
+## Lado cliente y demo (16-dic-2026)
+
+| Tarea | Cómo se probó | Resultado |
+|---|---|---|
+| T17 avisos y T53 gasto | `tests/unit/avisos.test.ts` | Pasa. Los avisos se ven en «Tus pedidos» y se marcan como leídos. |
+| T22 doble toque | El botón «Confirmar pedido» se bloquea mientras envía; el servidor ya ignoraba repetidos (CA-13). | Pasa |
+| T60 reloj y reinicio con base | `tests/unit/validacion.test.ts` y `datos.test.ts` | Pasa en pruebas; con Supabase sin comprobar desde la app. |
+| T61 recorrido de la demo | `npm run test:e2e` a 360 px, con datos del navegador | Pasa |
+
 ## Prueba con personas reales
 
 | Fecha | Perfil | Qué hizo | Qué le costó | Qué cambiamos |
@@ -101,4 +110,5 @@ La copia del menú anterior se evalúa por separado en T12.
 
 | N.º | Quién | Pantalla | Qué pasa | Estado |
 |---|---|---|---|---|
-| | | | | |
+| 1 | Julia | Resumen del restaurante | La producción sumaba pedidos de otros días. | Corregido (T40) |
+| 2 | Julia | Finanzas | El cierre del día mezclaba ventas y comisiones de otros días. | Corregido (T42) |

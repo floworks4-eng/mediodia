@@ -48,11 +48,11 @@ Somos honestos con el proceso: una primera demo visual salió antes de que los t
 
 *(Mostrar GitHub: pull requests y ramas.)*
 
-**GitFlow.** Un repositorio, tres cuentas. `main` es la versión estable, `develop` la integración y cada tarea va en una rama `feature/*` con su pull request. Al final, `release/v1.0.0` y la etiqueta `v1.0.0`.
+**GitFlow.** Un repositorio, tres cuentas. `main` es la versión estable, `develop` la integración y cada tarea va en una rama `feature/*` con su pull request. Al final, las ramas `release/*` y las etiquetas, hoy `v1.1.0`.
 
 **Decisiones.** App web, porque entra con un enlace. Next.js y TypeScript, para tener pantallas y API en un proyecto. Las reglas de negocio son funciones separadas que usan igual el navegador y el servidor. Supabase, con PostgreSQL. Sin pagos reales: se simulan.
 
-**IA.** Usamos Claude Code como colaborador técnico. Las decisiones y la revisión son nuestras.
+**IA.** Usamos Claude Code como colaborador técnico. Las decisiones son nuestras.
 
 ---
 
@@ -84,7 +84,7 @@ Somos honestos con el proceso: una primera demo visual salió antes de que los t
 
 ## 11:00–13:00 · Validación y futuro · JULIA
 
-*(Abrir `docs/05-validacion.md`.)* Cada criterio de aceptación tiene su resultado y su evidencia. Tenemos 54 pruebas automáticas que pasan, la app se instaló desde cero y se revisó a 360 píxeles. Los criterios que no cumplimos están marcados como no implementados.
+*(Abrir `docs/05-validacion.md`.)* Cada criterio de aceptación tiene su resultado y su evidencia. Tenemos 67 pruebas automáticas que pasan, la app se instaló desde cero y se revisó a 360 píxeles. Los criterios que no cumplimos están marcados como no implementados.
 
 Aprendimos que una pantalla que se ve bien no garantiza que la regla funcione, y que hay que comprobar las cifras: algunas no pudimos verificarlas.
 
@@ -106,4 +106,4 @@ Cualquiera puede recibir preguntas de código, tecnología, SDD o GitFlow. Los t
 | ¿Por qué Bs 30 si algunos almuerzos cuestan Bs 35? | Es un supuesto de la demo, sin validar. |
 | ¿Ya lo probaron usuarios? | Todavía no. |
 
-> Antes de ensayar: actualizar las frases sobre pruebas, usuarios y versión `v1.0.0` según lo que de verdad se haya hecho.
+> Antes de ensayar: actualizar las frases sobre pruebas, usuarios y versión según lo que de verdad se haya hecho.

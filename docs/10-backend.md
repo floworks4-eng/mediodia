@@ -16,6 +16,7 @@ Pantallas (src/components) → estado (src/store) → API (app/api) → reglas (
 |---|---|
 | `POST /api/sesion` | Elegir el usuario de demostración (cookie firmada) |
 | `GET /api/estado?rol=` | Leer solo lo que ese rol puede ver |
+| `POST /api/demo` y `DELETE /api/demo` | Cambiar el reloj de la demo y reiniciar los datos |
 | `POST /api/acciones` | Pedir, aceptar, contratar, saltar, configurar… |
 | `GET /api/catalogo` | Catálogo con filtros `q`, `categoria`, `zona`, `max`, `modalidad` |
 
@@ -44,7 +45,7 @@ Es una solución pensada para el tamaño de la demo: lee y escribe todo el estad
 
 1. Aplicar en orden los archivos de `supabase/migrations/` (SQL Editor de Supabase).
 2. Copiar `.env.example` como `.env.local` y poner la clave secreta.
-3. Cargar restaurantes y platos (T04).
+3. Cargar restaurantes y platos: `select public.cargar_demo();` en el SQL Editor.
 
 ## Pruebas
 
