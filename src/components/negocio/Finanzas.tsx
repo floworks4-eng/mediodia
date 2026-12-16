@@ -18,12 +18,7 @@ export function Finanzas() {
   const r = buscarRestaurante(estado, estado.restauranteActivoId)!;
   const m = metricas(estado, r.id)!;
   const raiz = useRef<HTMLDivElement>(null);
-  const entregadas = estado.comisiones.filter((c) =>
-    c.paseId
-      ? estado.pases.some((p) => p.id === c.paseId && p.restauranteId === r.id)
-      : estado.pedidos.some((p) => p.id === c.pedidoId && p.restauranteId === r.id),
-  );
-  const registrada = entregadas.reduce((s, c) => s + c.montoBs, 0);
+  const registradas = m.comisionesHoy;
   const semana = m.semana.reduce((s, d) => s + d.ventasBs, 0);
 
   useGSAP(
@@ -61,17 +56,20 @@ export function Finanzas() {
           <dd>
             <Contador valor={m.ventasBs} formato={bsEntero} />
           </dd>
-          <dt>Comisión mediodía ({Math.round(TASA_COMISION * 100)} %)</dt>
+          <dt>Comisión estimada de pedidos ({Math.round(TASA_COMISION * 100)} %)</dt>
           <dd className={styles.resta}>− {bs(m.comisionBs)}</dd>
-          <dt className={styles.cuentaTotal}>Neto a recibir</dt>
+          <dt className={styles.cuentaTotal}>Neto estimado de pedidos</dt>
           <dd className={styles.cuentaTotal}>
-            <Contador valor={m.netoBs} formato={bsEntero} />
+            <Contador valor={m.netoBs} formato={bs} />
           </dd>
         </dl>
         <p className={styles.nota}>
-          Comisión ya registrada por entregas: <strong className="num">{bs(registrada)}</strong>. Pagos
-          simulados. Con pases la comisión baja al 8 % (semanal) y 6 % (mensual), porque la demanda está
-          asegurada.
+          Comisiones registradas por entregas de hoy <strong className="num">{bs(registradas.total)}</strong>
+          <br />
+          Pedidos (10 %) {bs(registradas.pedidos)} · Semanal (8 %) {bs(registradas.semanal)} · Mensual (6 %){" "}
+          {bs(registradas.mensual)}
+          <br />
+          Pagos simulados.
         </p>
       </section>
 
