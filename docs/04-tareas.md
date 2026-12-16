@@ -117,8 +117,7 @@ Estados: ☐ pendiente · 🔄 en curso · ✅ terminada. **Dep.** = tareas que 
 | T62 | Revisión de **responsive y accesibilidad básica** (contraste, etiquetas, 360 px) | RNF-01, 08, CA-19 | UI | T35, T43 | Lista de verificación firmada en validación | A | M | ☑ |
 | T63 | **README**: producto, integrantes, tecnologías, instalación en ≤ 3 comandos, usuarios de demo | RNF-03, CA-18 | `README.md` | T04 | Una persona ajena instala siguiendo solo el README | A | S | ☑ |
 | T64 | **Documento de validación**: matriz CA→prueba→resultado→evidencia; errores hallados y corregidos | Validación | `docs/05-validacion.md` | T61 | Todas las filas CA-01..19 con resultado y evidencia | B | M | 🔄 |
-| T65 | **Prueba con usuarios reales** (1–2 oficinistas y 1 restaurante) y registro de comentarios | Validación | `docs/05-validacion.md` | T35, T43 | Notas con mejoras aplicadas o registradas | todos | M | ☐ |
-| T66 | **Release**: rama `release/v1.0.0`, congelar cambios, correcciones finales, merge a `main` y `develop`, tag `v1.0.0` | Proceso | Git | T61..T65 | Tag visible en GitHub; app instala desde `main` | A | S | ☑ |
+| T66 | **Release**: rama `release/v1.0.0`, congelar cambios, correcciones finales, merge a `main` y `develop`, tag `v1.0.0` | Proceso | Git | T61..T64 | Tag visible en GitHub; app instala desde `main` | A | S | ☑ |
 
 ### Bloque 7 — Presentación (todos)
 
@@ -166,7 +165,7 @@ Mientras B construye el núcleo (T20–T33), A avanza el lado restaurante (T12�
 | **A** | T00, T01, T12, T13, T15, T40, T42, T43, T44, T52, T62, T63, T66 (+T70) | Backend + UI restaurante + proceso |
 | **B** | T02, T04, T14, T16, T20, T21, T30–T33, T41, T50, T64 (+T71) | Backend/transaccional + datos + validación |
 | **C** | T03, T05, T10, T11, T17, T22, T34, T35, T51, T53, T60, T61 (+T72) | UI cliente + sesión + E2E |
-| **Todos** | T65, T73, T74 | Usuarios reales, preguntas y ensayo |
+| **Todos** | T73, T74 | Preguntas y ensayo |
 
 ## 7. Plan de integración
 

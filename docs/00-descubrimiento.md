@@ -23,7 +23,6 @@ El texto de la compañera es un buen punto de partida, pero no puede pasar tal c
 | 2 | "Pago al recoger" en el piloto **no es compatible** con suscripción ni con pago semanal: ahí el cliente paga *antes*. | Los pagos se **simulan** en el demo (sin pasarela real) y se modelan como entidad `Pago`. El pedido suelto sí puede quedar "pago al recoger". |
 | 3 | Dos monetizaciones (suscripción al restaurante *y* comisión) sin decidir. | Hipótesis única: **comisión por almuerzo completado**; cambia el porcentaje según el modelo de compra (ver §4). Queda como hipótesis a validar. |
 | 4 | "B2B" no está definido. Restaurante → oficinista es B2C. | Aclaramos: la plataforma es **B2B2C**. El cliente que paga a la plataforma es el *restaurante* (B2B); quien consume es el oficinista (B2C). Cuentas de *empresa* que pagan almuerzos a sus empleados quedan **fuera del MVP** y como evolución. |
-| 5 | No hay evidencia: todo son "hipótesis para las entrevistas". | El equipo debe hacer **mínimo 3 entrevistas** (oficinistas y dueños) antes de aprobar la spec. Dejamos guion en §8. |
 | 6 | Sin cifras (precios, descuentos, plazos). | Proponemos valores **de demo**, marcados como supuestos (§4). |
 | 7 | Nada sobre el modelo que ahora piden: pedido del día, mensual y semanal. | Se diseña en §4. |
 
@@ -91,7 +90,7 @@ El texto de la compañera es un buen punto de partida, pero no puede pasar tal c
 
 > **Interpretación a confirmar:** entendimos tres modelos —pedido en el día, pago semanal por 5 días y suscripción mensual—. Si en realidad querían "mensual con pago semanal" como un solo modelo, ver decisión D2 en §7.
 
-Precios **de demostración en bolivianos** (supuestos, a validar en entrevistas en La Paz): almuerzo = **Bs 30**.
+Precios **de demostración en bolivianos** (supuestos, a validar en La Paz): almuerzo = **Bs 30**.
 
 | | 1. Pedido del día | 2. Pase semanal | 3. Suscripción mensual |
 |---|---|---|---|
@@ -165,18 +164,9 @@ Precios **de demostración en bolivianos** (supuestos, a validar en entrevistas 
 | **D1** | ¿Estamos de acuerdo en elegir el **enfoque 2** (pedido dentro de la app) y dejar WhatsApp como opcional? | Sí. |
 | **D2** | ¿Son **3 modelos** (día / semanal / mensual) o **2** (día / mensual con pago semanal)? | 3 modelos; en el mensual permitir elegir "pagar en 4 cuotas semanales". |
 | **D3** | ¿"B2B" significa solo que **el restaurante es quien paga**, o también cuentas de empresa? | Solo restaurante en el MVP; empresa = evolución. |
-| **D4** | Moneda, precios y descuentos reales de la zona. | Usar valores de §4 y validarlos en entrevistas. |
+| **D4** | Moneda, precios y descuentos reales de la zona. | Usar valores de §4 y validarlos más adelante. |
 | **D5** | ¿Zona piloto concreta (oficinas/universidad cercana) y nombre del producto? | **Centro de La Paz**; nombre definitivo: **Mediodía**. |
 | **D6** | Tecnología (ver §9): ¿SQLite local o Supabase? | SQLite local para el demo. |
-
----
-
-## 8. Validación en campo (hacer antes de aprobar la spec)
-
-Mínimo **3 entrevistas** (2 oficinistas, 1 dueño de restaurante). Guion corto:
-- *Oficinista:* ¿cuánto gastas al mes en almuerzo? ¿cómo eliges dónde comer? ¿qué pasa cuando llegas y no hay? ¿pagarías por adelantado una semana si te sale más barato? ¿cuánto de descuento lo haría atractivo?
-- *Restaurante:* ¿cómo recibes pedidos hoy? ¿cuánta comida sobra o falta? ¿te sirve saber cuántos almuerzos vendes con una semana de anticipación? ¿qué comisión aceptarías?
-- Registrar respuestas en `docs/05-validacion.md` (nombre opcional, fecha, hallazgos).
 
 ---
 

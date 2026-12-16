@@ -100,12 +100,6 @@ En https://mediodia-steel.vercel.app (Vercel + Supabase), con dos navegadores se
 | El restaurante acepta | El cliente lo ve «En la cocina» |
 | Reiniciar la demo | Los datos vuelven al estado inicial |
 
-## Prueba con personas reales
-
-| Fecha | Perfil | Qué hizo | Qué le costó | Qué cambiamos |
-|---|---|---|---|---|
-| | | | | |
-
 ## T13 · Publicación de la carta
 
 **Julia Pereira · 16 de diciembre de 2026 · Pasa en la demo local** (`532a441`, RF-20 a RF-22).

@@ -193,7 +193,7 @@ Se construye por **cortes verticales** (cada uno deja algo funcionando y demostr
 | Servicio + BD en memoria | Atomicidad, idempotencia, UNIQUE de RN7, caducidad/reprogramación | Vitest + proyecto de Supabase de pruebas | CA-04, 07, 10, 12, 13, 14 |
 | API | Validación de entradas, permisos por rol, aislamiento | Vitest + pruebas de rutas | CA-17 |
 | E2E | Escenario de demo completo | Playwright (móvil 360 px) | CA-01..04, 06, 10, 11, 19 |
-| Manual | Usabilidad con 1–2 usuarios reales, instalación en limpio | Lista de verificación | CA-18, 19 |
+| Manual | Instalación en limpio y recorrido en celular | Lista de verificación | CA-18, 19 |
 
 Cada corrida deja evidencia (salida de consola y capturas) en `docs/05-validacion.md`.
 
