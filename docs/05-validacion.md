@@ -33,6 +33,24 @@
 - [x] Con "reducir movimiento" activado, la página se entiende. Las animaciones tienen alternativa completa mediante `MOVIMIENTO_COMPLETO`.
 - [x] En un celular no hay scroll horizontal. Probado en 360×800 px en catálogo y detalle.
 
+## T83 · Accesibilidad y rendimiento (Julia Pereira)
+
+Revisión local de la compilación de producción en Chrome con Playwright y axe-core 4.14.1. Se usó un contexto nuevo por ruta, datos de demostración del navegador y movimiento reducido. Cada pantalla se examinó 900 ms después de la carga.
+
+- [x] **Contraste y nombres accesibles.** Se corrigieron los enlaces móviles sin nombre, las etiquetas del reloj y el logotipo, y el contraste de estados, notas, platos agotados y pedidos entregados. El segundo análisis de las diez vistas no detectó infracciones automáticas. Queda fuera de esta medición la experiencia con lector de pantalla.
+- [x] **Teclado.** En 360 × 800, usar Tab y Enter para abrir La Olla de Doña Tere, agregar una sajta y abrir «Ver tu pedido». El foco pasó al botón Cerrar del diálogo. Escape cerró el carrito y devolvió el foco a «Ver tu pedido».
+- [x] **Movimiento reducido.** Emular `prefers-reduced-motion: reduce` antes de navegar. Se omitieron animaciones del panel y del carrito. Los anillos se dibujan directamente con su valor final. Chrome no registró animaciones CSS activas al tomar las muestras.
+- [x] **Ancho.** El contenido no superó el ancho de la ventana en la muestra. En Carta y stock, el ancho pasó de 1417 a 1366 px al permitir que los campos del formulario se ajusten a su columna.
+- [x] **Tiempo de respuesta.** Del Enter al siguiente control visible, abrir el restaurante tardó 285 ms, agregar el plato 284 ms y abrir el carrito 83 ms. Los tres casos quedaron por debajo de 2 s (RNF-02) en esta ejecución local.
+- [x] **Peso inicial.** Suma de `encodedBodySize` de navegación y recursos en Performance antes de cargar axe, redondeada a KiB. Incluye recursos precargados y puede variar entre ejecuciones.
+
+| Ventana | Rutas en orden | KiB por ruta |
+|---|---|---|
+| 360 × 800 | `/`, `/app`, `/app/restaurante/olla-tere`, `/app/pedidos`, `/app/pase` | 318, 291, 327, 283, 319 |
+| 1366 × 800 | `/negocio`, `/negocio/pedidos`, `/negocio/carta`, `/negocio/clientes`, `/negocio/finanzas` | 353, 350, 352, 349, 349 |
+
+**Comprobaciones del proyecto.** Pasaron `npm run lint` y `npm run build`. Con `npm test` pasaron 53 de 54 pruebas. El caso de servidor sin restaurantes tardó 6,4 s y excedió el límite de 5 s. Con `npm test -- --testTimeout=20000` pasaron las 54. Se mantuvo el límite original del repositorio.
+
 ## Prueba con personas reales
 
 | Fecha | Perfil | Qué hizo | Qué le costó | Qué cambiamos |
