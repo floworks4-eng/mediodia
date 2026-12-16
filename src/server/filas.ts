@@ -28,6 +28,7 @@ export function aEstado(f: Filas): EstadoDemo {
       id: r.id,
       nombre: r.nombre,
       categoria: r.categoria,
+      menuAnterior: r.menu_anterior ?? undefined,
       etiquetas: r.etiquetas,
       zona: r.zona,
       direccion: r.direccion,

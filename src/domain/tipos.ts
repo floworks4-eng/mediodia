@@ -66,6 +66,10 @@ export interface Restaurante {
   /** Degradado de la portada. */
   colores: [string, string];
   platos: Plato[];
+  menuAnterior?: {
+    dia: Dia;
+    platos: Pick<Plato, "id" | "precioBs" | "porcionesTotal">[];
+  };
   /** Ventas de los días anteriores (para métricas del negocio). */
   historial: VentaDia[];
 }
