@@ -1,6 +1,6 @@
 # 02 · Especificación del producto (SPECIFY)
 
-> **Estado:** BORRADOR v0.3 — pendientes P1–P7 cerrados con valores por defecto; cambios de alcance de v0.3 en el recuadro de abajo; falta la firma de revisión de los tres integrantes (§14).
+> **Estado:** v0.3, **aprobada por los tres integrantes** (§14). Pendientes P1–P7 cerrados con valores por defecto; cambios de alcance en el recuadro de abajo.
 > **Regla SDD:** no se programa hasta aprobar este documento y cerrar los puntos de la §11.
 > Antecedentes: `00-descubrimiento.md` (problema, Canvas de propuesta de valor) y `01-enfoque-canvas-competencia.md` (modelo de negocio y competidores).
 > Decisiones ya cerradas: D1 pedidos dentro de la app · D2 tres modelos de compra · D3 el restaurante es quien paga · D6 Next.js + TypeScript + SQLite · D7 La Paz, Bolivia · D8 pase semanal como modelo central.
@@ -223,7 +223,7 @@ Formato *Dado / Cuando / Entonces*. Cada criterio será una prueba (automática 
 | Integrante | Revisó | Fecha | Comentarios |
 |---|---|---|---|
 | Julia | ☑ | 2026-12-14 | |
-| Leo (`floworks4-eng`) | ☐ | | |
+| Leo (`floworks4-eng`) | ☑ | 16-dic-2026 | |
 | Vale (`valevaldeza1707-del`) | ☑ | 14-dic-2026 | Revisa los requisitos del lado cliente y el alcance actual de `/app`. |
 
 > Al aprobar: se cierran los pendientes P1–P7 (o se dejan con el valor por defecto) y se pasa a `03-plan-tecnico.md`.

@@ -1,6 +1,6 @@
 # 00 · Descubrimiento y propuesta de valor
 
-> Estado: **BORRADOR para aprobación del equipo** (Fases 1–3 del reto: problema, alcance y tecnologías).
+> Estado: **vigente** (Fases 1–3 del reto: problema, alcance y tecnologías). Describe el alcance de la versión entregada.
 > Metodología: Value Proposition Canvas. Siguiente paso tras la aprobación: `01-especificacion.md` (SPECIFY).
 
 ---

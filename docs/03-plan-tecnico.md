@@ -1,6 +1,6 @@
 # 03 · Plan técnico (PLAN)
 
-> **Estado:** BORRADOR v0.2 — deriva de `02-especificacion.md` v0.2. Cambios de v0.2: estilos con CSS Modules, animación con GSAP y una primera versión solo frontend (§1.1). Debe ser entendido y aprobado por los tres integrantes.
+> **Estado:** v0.2, **vigente** — deriva de `02-especificacion.md`. Cambios de v0.2: estilos con CSS Modules, animación con GSAP y una primera versión solo frontend (§1.1).
 > Principio rector: **la solución más simple que cumpla los criterios de aceptación.** Si algo parece demasiado complejo, se recorta.
 
 ---
