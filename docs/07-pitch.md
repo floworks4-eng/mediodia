@@ -106,14 +106,15 @@ Todas las animaciones son SVG y código (GSAP): no hay fotos ni imágenes genera
 
 ## 7. Parte de Vale (apertura y secciones 01 a 05)
 
-**Qué voy a decir:**
+> Borrador preparado con ayuda de IA el 16-dic-2026. **Vale tiene que leerlo, cambiarlo con sus palabras y ensayarlo.**
 
-- (escribir)
+**Qué voy a decir:** el texto de «0:00–2:00 · Elevator Pitch» de [09-guion-15-min.md](09-guion-15-min.md).
 
-**Guion de la demo en vivo:**
-
-- (escribir)
+**Guion de la demo en vivo:** el bloque «5:00–7:00 · VALE · Cliente» del mismo guion.
 
 **Preguntas posibles y respuestas:**
 
-- (escribir)
+1. **¿Qué problema resuelven?** El oficinista pierde tiempo y a veces no encuentra su plato; el restaurante cocina sin saber cuántos vendrán.
+2. **¿En qué se diferencian del delivery?** El delivery resuelve el transporte; aquí la porción queda asegurada y el restaurante conoce la demanda antes.
+3. **¿Lo probaron con usuarios?** Todavía no.
+4. **¿Qué pasa si no voy un día?** Salto el día antes de la hora límite y puedo pasarlo a otro día de la semana con cupo.

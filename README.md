@@ -1,6 +1,6 @@
 # Mediodía
 
-> **Estado:** v1.0.1, versión de demostración. Las pantallas usan una API con las reglas en el servidor y Postgres (Supabase) como base opcional; sin configurarla, los datos viven en el navegador. Los restaurantes son ficticios y los pagos se simulan.
+> **Estado:** v1.1.0, versión de demostración. Las pantallas usan una API con las reglas en el servidor y Postgres (Supabase) como base opcional; sin configurarla, los datos viven en el navegador. Los restaurantes son ficticios y los pagos se simulan.
 > **Nombre definitivo:** Mediodía.
 
 Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restaurantes publican su menú del día** y **oficinistas aseguran su almuerzo** con tres formas de compra: pedido del día, pase semanal y suscripción mensual. El restaurante conoce con anticipación cuántas porciones cocinar y gestiona todos sus pedidos en un solo panel, sin sobreventa.
@@ -15,7 +15,7 @@ Plataforma web para el piloto del **Centro de La Paz**, donde **pequeños restau
 
 ## Tecnologías (ver justificación en `docs/03-plan-tecnico.md`)
 
-Next.js · TypeScript · CSS Modules · GSAP · Vitest · Supabase (Postgres). Las pruebas de punta a punta con Playwright están pendientes.
+Next.js · TypeScript · CSS Modules · GSAP · Vitest · Supabase (Postgres). Playwright recorre la demo de punta a punta.
 
 ## Instalación y ejecución
 
@@ -38,12 +38,13 @@ Abre http://localhost:3000. Hay tres zonas:
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
 | `npm test` | Pruebas de reglas y de la base (Vitest) |
+| `npm run test:e2e` | Recorrido de la demo en un navegador de 360 px (Playwright; la primera vez: `npx playwright install chromium`) |
 | `npm run lint` | Revisión de código (ESLint) |
 | `npm run build` | Compilación de producción |
 
 ### Con base de datos (opcional)
 
-Sin configurar nada, los datos viven en el navegador. Para usar Supabase: copia `.env.example` como `.env.local`, pon la clave secreta, aplica `supabase/migrations/` y carga los restaurantes (T04). El detalle está en [docs/10-backend.md](docs/10-backend.md).
+Sin configurar nada, los datos viven en el navegador. Para usar Supabase: copia `.env.example` como `.env.local`, pon la clave secreta, aplica `supabase/migrations/` y carga los restaurantes con `select public.cargar_demo();`. El detalle está en [docs/10-backend.md](docs/10-backend.md).
 
 ### Cómo recorrer la demo
 
