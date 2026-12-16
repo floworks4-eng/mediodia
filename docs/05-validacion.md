@@ -83,12 +83,22 @@ Revisión local de la compilación de producción en Chrome con Playwright y axe
 |---|---|---|
 | T17 avisos y T53 gasto | `tests/unit/avisos.test.ts` | Pasa. Los avisos se ven en «Tus pedidos» y se marcan como leídos. |
 | T22 doble toque | El botón «Confirmar pedido» se bloquea mientras envía; el servidor ya ignoraba repetidos (CA-13). | Pasa |
-| T60 reloj y reinicio con base | `tests/unit/validacion.test.ts` y `datos.test.ts` | Pasa en pruebas; con Supabase sin comprobar desde la app. |
+| T60 reloj y reinicio con base | `tests/unit/validacion.test.ts` y `datos.test.ts` | Pasa en pruebas y en la web en línea (reinicio). |
 | T61 recorrido de la demo | `npm run test:e2e` a 360 px, con datos del navegador | Pasa |
 
 ## Portada como presentación (16-dic-2026)
 
 Recorrida en Brave a 1366×768 y 1920×1080, con animaciones y con movimiento reducido. Se corrigieron frases encimadas con movimiento reducido y los rayos del sol sobre los botones.
+
+## Web en línea con base de datos (16-dic-2026)
+
+En https://mediodia-steel.vercel.app (Vercel + Supabase), con dos navegadores separados:
+
+| Paso | Resultado |
+|---|---|
+| El cliente confirma un pedido | Aparece en el panel del restaurante del otro navegador |
+| El restaurante acepta | El cliente lo ve «En la cocina» |
+| Reiniciar la demo | Los datos vuelven al estado inicial |
 
 ## Prueba con personas reales
 
