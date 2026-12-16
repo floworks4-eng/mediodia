@@ -10,6 +10,7 @@ export interface Metricas {
   pedidos: number;
   ticketPromedioBs: number;
   comisionBs: number;
+  comisionesHoy: { pedidos: number; semanal: number; mensual: number; total: number };
   netoBs: number;
   pendientes: number;
   enPreparacion: number;
@@ -52,10 +53,36 @@ export function variacion(ventasHoyBs: number, anterior: VentaDia | undefined, h
   return Math.round(((ventasHoyBs - esperado) / esperado) * 100);
 }
 
+function pedidosDeHoy(estado: EstadoDemo, restauranteId: string) {
+  const hoy = estado.reloj.dia;
+  return estado.pedidos.filter((p) => p.restauranteId === restauranteId && (p.creadoDia ?? hoy) === hoy);
+}
+
+// La comisión corresponde al día de entrega, aunque el pedido se haya creado antes.
+function comisionesDeHoy(estado: EstadoDemo, restauranteId: string): Metricas["comisionesHoy"] {
+  const pedidos = new Set(estado.pedidos.filter((p) => p.restauranteId === restauranteId).map((p) => p.id));
+  const pases = new Map(
+    estado.pases.filter((p) => p.restauranteId === restauranteId).map((p) => [p.id, p.tipo]),
+  );
+  const suma = { pedidos: 0, semanal: 0, mensual: 0, total: 0 };
+  for (const c of estado.comisiones) {
+    if (c.dia !== estado.reloj.dia) continue;
+    const tipo = c.paseId
+      ? pases.get(c.paseId)
+      : c.pedidoId && pedidos.has(c.pedidoId)
+        ? "pedidos"
+        : undefined;
+    if (!tipo) continue;
+    suma[tipo] = redondear(suma[tipo] + c.montoBs);
+    suma.total = redondear(suma.total + c.montoBs);
+  }
+  return suma;
+}
+
 export function metricas(estado: EstadoDemo, restauranteId: string): Metricas | null {
   const r = buscarRestaurante(estado, restauranteId);
   if (!r) return null;
-  const pedidos = estado.pedidos.filter((p) => p.restauranteId === r.id);
+  const pedidos = pedidosDeHoy(estado, r.id);
   const ventas = pedidos.filter(esVenta);
   const ventasBs = redondear(ventas.reduce((s, p) => s + p.totalBs, 0));
   const comisionBs = comision(ventasBs, "suelto");
@@ -86,6 +113,7 @@ export function metricas(estado: EstadoDemo, restauranteId: string): Metricas | 
     pedidos: ventas.length,
     ticketPromedioBs: ventas.length ? redondear(ventasBs / ventas.length) : 0,
     comisionBs,
+    comisionesHoy: comisionesDeHoy(estado, r.id),
     netoBs: redondear(ventasBs - comisionBs),
     pendientes: pedidos.filter((p) => p.estado === "pendiente").length,
     enPreparacion: pedidos.filter((p) => p.estado === "confirmado").length,
@@ -153,7 +181,7 @@ export function cierreCsv(estado: EstadoDemo, restauranteId: string): string {
   const filas = [
     ["codigo", "hora", "cliente", "platos", "modalidad", "pago", "total_bs", "comision_bs", "neto_bs"],
   ];
-  for (const p of estado.pedidos.filter((x) => x.restauranteId === r.id && esVenta(x))) {
+  for (const p of pedidosDeHoy(estado, r.id).filter(esVenta)) {
     const platos = p.items
       .map((i) => `${i.cantidad}x ${r.platos.find((x) => x.id === i.platoId)?.nombre}`)
       .join(" + ");
