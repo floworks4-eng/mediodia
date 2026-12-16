@@ -94,7 +94,7 @@ Prioridad: **M** = obligatorio MVP · **D** = deseable.
 | ID | Requisito | Prio |
 |---|---|---|
 | RF-20 | Consultar en `/negocio` el resumen de ventas, pedidos y porciones. La edición del perfil queda pendiente. | M |
-| RF-21 | En `/negocio/carta`, agregar platos y ajustar precios y porciones sin reducir el total por debajo de lo vendido. Quedan pendientes los ajustes de cupo, hora límite y plato por defecto. | M |
+| RF-21 | En `/negocio/carta`, agregar platos y ajustar precios y porciones sin reducir el total por debajo de lo vendido. En «Pases y precios», configurar el cupo diario de pases, la hora límite y el plato por defecto. | M |
 | RF-22 | Consultar si un plato está agotado y reponer porciones desde la carta. La copia del menú anterior queda pendiente. | M |
 | RF-23 | Recibir y ver en una **bandeja** los pedidos del día con su estado; **aceptar o rechazar** pedidos sueltos. | M |
 | RF-24 | Avanzar un pedido confirmado a `listo` y luego a `entregado`. | M |

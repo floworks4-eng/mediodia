@@ -800,7 +800,7 @@
   font-weight: 600;
 }
 
-.agotado {
+.agotado .filaPlatoImagen {
   opacity: 0.55;
 }
 
@@ -1004,7 +1004,19 @@
 }
 
 /* ---------- Hoja del carrito ---------- */
+.hojaRaiz::backdrop {
+  background: transparent;
+}
+
 .hojaRaiz {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   align-items: end;
   justify-items: center;
 }
@@ -1522,4 +1534,26 @@
   gap: 4px;
   color: #6f6a5f;
   font-size: 12px;
+}
+
+/* ---------- Avisos y gasto (RF-10, RF-11) ---------- */
+.resumenGasto {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.avisos {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 6px 16px;
+  border-radius: 18px;
+}
+
+.avisos li {
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.avisos li + li {
+  border-top: 1px solid rgb(17 17 17 / 0.08);
 }

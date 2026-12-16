@@ -97,6 +97,7 @@ interface DemoApi {
     seccion: Plato["seccion"];
   }) => Promise<boolean>;
   alternarAbierto: () => void;
+  reutilizarMenu: () => Promise<void>;
   configurar: (ajustes: op.Ajustes) => void;
 }
 
@@ -260,7 +261,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     const demoEnBase = async (metodo: string, cuerpo?: object) => {
       const r = await pedirApi("/api/demo", metodo, cuerpo);
       if (r.status !== 200)
-        return avisar("Con la base, el reloj y el reinicio están pendientes (T60)", "info");
+        return avisar("No se pudo cambiar la demo", "info");
       await refrescar();
     };
 
@@ -281,7 +282,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       cambiarRestauranteActivo: (id) => elegirSesion({ restauranteActivoId: id }),
       cambiarReloj: (dia, hora) => {
         if (conBaseRef.current) return void demoEnBase("POST", { dia, hora });
-        aplicar(op.vencerPedidos({ ...actual(), reloj: { dia, hora } }));
+        aplicar(op.vencerPedidos({ ...op.cambiarDia(actual(), dia), reloj: { dia, hora } }));
       },
       reiniciar: () => {
         if (conBaseRef.current) return void demoEnBase("DELETE");
@@ -381,6 +382,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         if (!r) return;
         const efecto = await hacer({ tipo: "abrir", abierto: !r.abierto });
         if (!efecto.error) avisar(r.abierto ? "Pausaste los pedidos" : "Vuelves a recibir pedidos", "info");
+      },
+      reutilizarMenu: async () => {
+        if (!(await hacer({ tipo: "reutilizarMenu" })).error) avisar("Carta de ayer aplicada");
       },
       configurar: async (ajustes) => {
         if (!(await hacer({ tipo: "configurar", ajustes })).error) avisar("Cambios guardados");

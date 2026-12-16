@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { EASE, gsap, useGSAP } from "@/lib/gsap";
+import { EASE, gsap, reducirMovimiento, useGSAP } from "@/lib/gsap";
 import styles from "./negocio.module.css";
 
 // Gráficos en SVG con animaciones de GSAP. Sin librerías de gráficos.
@@ -27,6 +27,7 @@ export function Barras({
 
   useGSAP(
     () => {
+      if (reducirMovimiento()) return;
       gsap.fromTo(
         "[data-barra]",
         { scaleY: 0 },
@@ -77,6 +78,7 @@ export function Linea({ datos, formato }: { datos: Dato[]; formato: (n: number) 
 
   useGSAP(
     () => {
+      if (reducirMovimiento()) return;
       const tl = gsap.timeline();
       tl.fromTo("[data-linea]", { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.4, ease: EASE.suave })
         .fromTo("[data-area]", { opacity: 0 }, { opacity: 1, duration: 0.8 }, "-=0.6")
@@ -136,6 +138,10 @@ export function Anillo({ valor, total, etiqueta }: { valor: number; total: numbe
   const pct = total ? Math.round((valor / total) * 100) : 0;
   useGSAP(
     () => {
+      if (reducirMovimiento()) {
+        gsap.set("[data-anillo]", { drawSVG: `${pct}%` });
+        return;
+      }
       gsap.fromTo(
         "[data-anillo]",
         { drawSVG: "0%" },
@@ -182,6 +188,10 @@ export function Dona({ partes }: { partes: { etiqueta: string; valor: number; co
     () => {
       gsap.utils.toArray<SVGCircleElement>("[data-segmento]").forEach((el, i) => {
         const s = segmentos[i];
+        if (reducirMovimiento()) {
+          gsap.set(el, { drawSVG: `${s.inicio}% ${s.fin}%` });
+          return;
+        }
         gsap.fromTo(
           el,
           { drawSVG: `${s.inicio}% ${s.inicio}%` },

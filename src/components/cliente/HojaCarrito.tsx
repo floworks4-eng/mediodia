@@ -7,7 +7,7 @@ import { IlustracionPlato } from "@/components/ui/IlustracionPlato";
 import { buscarPlato, buscarRestaurante } from "@/domain/operaciones";
 import type { MetodoPago, Modalidad } from "@/domain/tipos";
 import { bs, nuevoId } from "@/lib/formato";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, reducirMovimiento, useGSAP } from "@/lib/gsap";
 import { useDemo } from "@/store/demo";
 import { Contador } from "@/components/ui/Contador";
 import styles from "./cliente.module.css";
@@ -28,9 +28,10 @@ export function HojaCarrito({ alCerrar }: { alCerrar: () => void }) {
   const demo = useDemo();
   const { estado } = demo;
   const router = useRouter();
-  const raiz = useRef<HTMLDivElement>(null);
+  const raiz = useRef<HTMLDialogElement>(null);
   const carrito = estado.carrito;
   const r = carrito ? buscarRestaurante(estado, carrito.restauranteId) : undefined;
+  const [enviando, setEnviando] = useState(false);
   const [modalidad, setModalidad] = useState<Modalidad>(r?.aceptaRecoger ? "recoger" : "entrega");
   const opciones = horarios(estado.reloj.hora, r?.tiempoMin[0] ?? 15);
   const [hora, setHora] = useState(opciones[0]);
@@ -40,14 +41,21 @@ export function HojaCarrito({ alCerrar }: { alCerrar: () => void }) {
 
   const { contextSafe } = useGSAP(
     () => {
+      const dialogo = raiz.current;
+      if (!dialogo) return;
+      dialogo.showModal();
+      const limpiar = () => dialogo.close();
+      if (reducirMovimiento()) return limpiar;
       gsap.fromTo("[data-velo]", { opacity: 0 }, { opacity: 1, duration: 0.35 });
       gsap.fromTo("[data-hoja]", { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "expo.out" });
       gsap.from("[data-linea-hoja]", { y: 20, opacity: 0, stagger: 0.05, duration: 0.5, delay: 0.2 });
+      return limpiar;
     },
     { scope: raiz },
   );
 
   const cerrar = contextSafe(() => {
+    if (reducirMovimiento()) return alCerrar();
     gsap.to("[data-velo]", { opacity: 0, duration: 0.3 });
     gsap.to("[data-hoja]", { yPercent: 100, duration: 0.45, ease: "power3.in", onComplete: alCerrar });
   });
@@ -63,15 +71,26 @@ export function HojaCarrito({ alCerrar }: { alCerrar: () => void }) {
   const entrega = modalidad === "entrega" ? r.costoEntregaBs : 0;
 
   const confirmar = async () => {
+    // Un doble toque no debe mandar dos veces (T22); el servidor además ignora repetidos.
+    if (enviando) return;
+    setEnviando(true);
     const pedido = await demo.confirmarPedido({ modalidad, hora, pago, idempotencyKey: intento });
     if (pedido) {
       alCerrar();
       router.push(`/app/pedidos/${pedido.id}?nuevo=1`);
-    }
+    } else setEnviando(false);
   };
 
   return (
-    <div ref={raiz} className={styles.hojaRaiz} role="dialog" aria-modal="true" aria-labelledby="hoja-titulo">
+    <dialog
+      ref={raiz}
+      className={styles.hojaRaiz}
+      aria-labelledby="hoja-titulo"
+      onCancel={(evento) => {
+        evento.preventDefault();
+        cerrar();
+      }}
+    >
       <div data-velo="" className={styles.velo} onClick={cerrar} />
       <div data-hoja="" className={`${styles.hoja} vidrio`}>
         <button className={styles.asa} onClick={cerrar} aria-label="Cerrar" />
@@ -177,10 +196,10 @@ export function HojaCarrito({ alCerrar }: { alCerrar: () => void }) {
           </strong>
         </div>
 
-        <button data-linea-hoja="" className={`btn btn-primario ${styles.confirmar}`} onClick={confirmar}>
+        <button data-linea-hoja="" className={`btn btn-primario ${styles.confirmar}`} onClick={confirmar} disabled={enviando}>
           Confirmar pedido · {bs(subtotal + entrega)}
         </button>
       </div>
-    </div>
+    </dialog>
   );
 }

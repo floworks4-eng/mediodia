@@ -55,6 +55,7 @@ const accion = z.discriminatedUnion("tipo", [
     porciones: numero,
     seccion,
   }),
+  z.object({ tipo: z.literal("reutilizarMenu") }),
   z.object({ tipo: z.literal("abrir"), abierto: z.boolean() }),
   z.object({
     tipo: z.literal("configurar"),
@@ -77,5 +78,12 @@ const sesion = z.object({ rol: z.enum(["oficinista", "restaurante"]), id: z.stri
 
 export function validarSesion(cuerpo: unknown) {
   const r = sesion.safeParse(cuerpo);
+  return r.success ? r.data : null;
+}
+
+const reloj = z.object({ dia, hora });
+
+export function validarReloj(cuerpo: unknown) {
+  const r = reloj.safeParse(cuerpo);
   return r.success ? r.data : null;
 }

@@ -99,7 +99,7 @@ export function HeroPitch({ activo }: { activo: boolean }) {
         <p data-etiqueta="" className={styles.etiqueta}>
           Elevator pitch · La Paz, Bolivia
         </p>
-        <div data-reloj="" className={styles.reloj} aria-label="Son las 12:00">
+        <div data-reloj="" className={styles.reloj} role="img" aria-label="Son las 12:00">
           {DESDE.split("").map((c, i) => (
             <span key={i} className={styles.digito} aria-hidden="true">
               <span data-digito-desde={c !== HASTA[i] ? "" : undefined}>{c}</span>

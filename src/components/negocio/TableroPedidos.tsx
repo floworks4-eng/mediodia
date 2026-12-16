@@ -5,7 +5,7 @@ import { Icono } from "@/components/ui/Icono";
 import { buscarPlato, buscarRestaurante } from "@/domain/operaciones";
 import type { EstadoPedido, Modalidad, Pedido } from "@/domain/tipos";
 import { bs } from "@/lib/formato";
-import { EASE, entrar, Flip, gsap, MOVIMIENTO_COMPLETO, useGSAP } from "@/lib/gsap";
+import { EASE, entrar, Flip, gsap, MOVIMIENTO_COMPLETO, reducirMovimiento, useGSAP } from "@/lib/gsap";
 import { useDemo } from "@/store/demo";
 import styles from "./negocio.module.css";
 
@@ -44,6 +44,10 @@ export function TableroPedidos() {
 
   useGSAP(
     () => {
+      if (reducirMovimiento()) {
+        estadoFlip.current = null;
+        return;
+      }
       if (estadoFlip.current) {
         Flip.from(estadoFlip.current, {
           targets: "[data-pedido]",

@@ -8,7 +8,7 @@ import { DemoControl } from "@/components/ui/DemoControl";
 import { Icono, type NombreIcono } from "@/components/ui/Icono";
 import { buscarRestaurante } from "@/domain/operaciones";
 import { DIAS } from "@/domain/tipos";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, reducirMovimiento, useGSAP } from "@/lib/gsap";
 import { useDemo } from "@/store/demo";
 import styles from "./negocio.module.css";
 
@@ -48,6 +48,7 @@ export function ShellNegocio({ children }: { children: ReactNode }) {
 
   useGSAP(
     () => {
+      if (reducirMovimiento()) return;
       if (pendientes.length === 0 || !campana.current) return;
       gsap.fromTo(
         campana.current,
@@ -61,7 +62,7 @@ export function ShellNegocio({ children }: { children: ReactNode }) {
   return (
     <div className={styles.shell}>
       <aside className={styles.lateral}>
-        <Link href="/" className={styles.lateralLogo} aria-label="mediodía, inicio">
+        <Link href="/" className={styles.lateralLogo}>
           <Logotipo tono="oscuro" animacion="nav" />
           <span className={styles.paraNegocios}>Negocios</span>
         </Link>

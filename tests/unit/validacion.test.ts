@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validarAccion } from "@/server/validacion";
+import { validarAccion, validarReloj } from "@/server/validacion";
 
 describe("validación de entradas (T52)", () => {
   it("acepta una acción bien formada y descarta campos de más", () => {
@@ -24,5 +24,13 @@ describe("validación de entradas (T52)", () => {
         idempotencyKey: "k",
       }),
     ).toBeNull();
+  });
+});
+
+describe("reloj de la demo (T60)", () => {
+  it("acepta un día y hora de la semana y rechaza lo demás", () => {
+    expect(validarReloj({ dia: 2, hora: "10:45" })).toEqual({ dia: 2, hora: "10:45" });
+    expect(validarReloj({ dia: 7, hora: "10:45" })).toBeNull();
+    expect(validarReloj({ dia: 1, hora: "25:00" })).toBeNull();
   });
 });
